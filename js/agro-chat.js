@@ -177,18 +177,19 @@
 
         containerElement.innerHTML = `
             <div class="diag-card about-tab-animate">
-                <div class="diag-header">
+                <div class="diag-header diag-result-head">
+                    <span class="diag-result-kicker"><i class="fa-solid fa-sparkles"></i> AI Agronom xulosasi</span>
                     <span class="diag-badge">✓ ${window.formatAgroBold(data.source || "Bog'Bon AI Kompleks Diagnostika")}</span>
                     <span class="diag-badge">📊 Ishonchlilik: ${window.formatAgroBold(data.confidence || 'Yuqori')}</span>
                 </div>
-                <div class="diag-section">🌿 <b>Ekin / O'simlik:</b> ${window.formatAgroBold(data.crop)}</div>
-                <div class="diag-section">🔍 <b>Tashxis:</b> ${window.formatAgroBold(data.problem)}</div>
+                <div class="diag-section diag-crop diag-result-crop">🌿 <b>Ekin / O'simlik:</b> ${window.formatAgroBold(data.crop)}</div>
+                <div class="diag-section diag-problem">🔍 <b>Tashxis:</b> ${window.formatAgroBold(data.problem)}</div>
                 <div class="diag-section">⚠️ <b>Sabablari:</b> ${window.formatAgroBold(data.causes)}</div>
                 <div class="diag-section">💊 <b>Davolash rejasi:</b> ${window.formatAgroBold(data.treatment)}</div>
-                <div style="margin-top: 12px;">
-                    <strong style="color: #402022;">📦 Bog'Bon Agromarket tavsiya etgan vositalar:</strong>
-                    ${productsHTML || '<div style="color:#746767; margin-top:6px;">Ombordan mos mahsulot topilmadi. Mutaxassis bilan bog‘laning: <b>+998 93 889 88 08</b></div>'}
-                </div>
+                <section class="diag-products-section">
+                    <div class="diag-products-heading"><span class="diag-section-label"><i class="fa-solid fa-box-open"></i> Bog‘Bon tavsiya etgan vositalar</span><span>${(data.products || []).length} ta</span></div>
+                    <div class="diag-products-list">${productsHTML || '<div class="diag-empty-products"><i class="fa-solid fa-circle-info"></i><span>Ombordan mos mahsulot topilmadi. Mutaxassis bilan bog‘laning: <b>+998 93 889 88 08</b></span></div>'}</div>
+                </section>
                 <div class="ai-chat-footer">
                     <span>Yakuniy qarorni agronom bilan tasdiqlang</span>
                     <span>Agronom: <strong>+998 93 889 88 08</strong></span>

@@ -428,17 +428,17 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const retryAfter = await consumeDiagnoseRateLimit(req);
-  if (retryAfter > 0) {
-    res.setHeader?.('Retry-After', String(retryAfter));
-    return res.status(429).json({ error: 'Juda ko‘p so‘rov yuborildi. Biroz kutib qayta urinib ko‘ring.' });
-  }
-
   try {
     const body = req.body || {};
     const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
     const ADMIN_ID = process.env.TELEGRAM_ADMIN_ID || process.env.TELEGRAM_CHAT_ID;
     if (body?.action === 'order_smeta' && body?.telegramOrderMessage) {
+      const retryAfter = await consumeDiagnoseRateLimit(req);
+      if (retryAfter > 0) {
+        res.setHeader?.('Retry-After', String(retryAfter));
+        return res.status(429).json({ error: 'Juda ko‘p so‘rov yuborildi. Biroz kutib qayta urinib ko‘ring.' });
+      }
+
       const clientName = String(body.clientName || '').trim().slice(0, 120);
       const clientPhone = String(body.clientPhone || '').trim().slice(0, 40);
       if (clientName.length < 2 || clientPhone.replace(/\D/g, '').length < 9) {
@@ -520,11 +520,6 @@ export default async function handler(req, res) {
     if (parsedImages.length === 0) {
       return res.status(400).json({ error: 'Kamida 1 ta rasm yuboring' });
     }
-    const encodedImageLength = parsedImages.reduce((total, image) => total + image.base64.length, 0);
-    if (encodedImageLength > 8 * 1024 * 1024) {
-      return res.status(413).json({ error: 'Rasmlarning umumiy hajmi 8 MB dan oshmasligi kerak.' });
-    }
-
     const GEMINI_API_KEY =
       process.env.GEMINI_API_KEY ||
       process.env.GOOGLE_API_KEY ||
