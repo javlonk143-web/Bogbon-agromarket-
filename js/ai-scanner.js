@@ -1585,6 +1585,12 @@ async function analyzePlantAI() {
     if (typeof window.renderDiagnosisResult === 'function' && output) {
       window.renderDiagnosisResult(data, output);
       enhanceDiagnosisWithQuantities(data, output);
+      if (data.telegramNotification?.sent) {
+        if (typeof window.showToast === 'function') window.showToast('AI Agronom xulosasi Telegram botga yuborildi.');
+      } else if (data.telegramNotification?.error) {
+        console.error('[AI Agronom] Telegram yuborish xatosi:', data.telegramNotification.error);
+        if (typeof window.showToast === 'function') window.showToast('Tahlil tayyor, Telegramga yuborilmadi: ' + data.telegramNotification.error);
+      }
     }
   } catch (err) {
     if (output) {

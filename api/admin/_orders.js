@@ -100,14 +100,25 @@ export default async function handler(req, res) {
     let telegramSent = false;
     try {
       const botToken = String(process.env.TELEGRAM_BOT_TOKEN || "").trim();
-      const chatId = String(process.env.TELEGRAM_CHAT_ID || "").trim();
-      if (!botToken || !chatId) {
-        return res.status(503).json({ ok: false, error: "Telegram bot sozlamalari topilmadi." });
-      }
-
+      let chatId = String(process.env.TELEGRAM_CHAT_ID || process.env.TELEGRAM_ADMIN_ID || "").trim();
       const { supabaseUrl, serviceRoleKey } = getSupabaseServerConfig();
       if (!supabaseUrl || !serviceRoleKey) {
-        return res.status(503).json({ ok: false, error: "Serverda Supabase muhit o‘zgaruvchilari sozlanmagan." });
+        return res.status(503).json({ ok: false, error: "Serverda Supabase muhit o'zgaruvchilari sozlanmagan." });
+      }
+      if (!botToken) {
+        return res.status(503).json({ ok: false, error: "TELEGRAM_BOT_TOKEN sozlanmagan." });
+      }
+      if (!chatId) {
+        const settingsRes = await fetch(`${supabaseUrl}/rest/v1/system_settings?id=eq.1&select=telegram_chat_id&limit=1`, {
+          headers: { apikey: serviceRoleKey, Authorization: `Bearer ${serviceRoleKey}` },
+        });
+        if (settingsRes.ok) {
+          const settingsRows = await settingsRes.json().catch(() => []);
+          chatId = String(settingsRows?.[0]?.telegram_chat_id || "").split(",")[0].trim();
+        }
+      }
+      if (!chatId) {
+        return res.status(503).json({ ok: false, error: "Telegram Chat ID admin sozlamalarida yoki TELEGRAM_CHAT_ID muhitida kiritilmagan." });
       }
 
       const authHeader = req.headers.authorization || "";

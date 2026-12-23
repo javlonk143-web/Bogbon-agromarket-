@@ -431,7 +431,22 @@ export default async function handler(req, res) {
   try {
     const body = req.body || {};
     const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-    const ADMIN_ID = process.env.TELEGRAM_ADMIN_ID || process.env.TELEGRAM_CHAT_ID;
+    let ADMIN_ID = process.env.TELEGRAM_ADMIN_ID || process.env.TELEGRAM_CHAT_ID;
+    if (BOT_TOKEN && !ADMIN_ID) {
+      const supabaseUrl = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+      const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+      if (supabaseUrl && serviceRoleKey) {
+        try {
+          const settingsRes = await fetch(`${supabaseUrl}/rest/v1/system_settings?id=eq.1&select=telegram_chat_id&limit=1`, {
+            headers: { apikey: serviceRoleKey, Authorization: `Bearer ${serviceRoleKey}` },
+          });
+          if (settingsRes.ok) {
+            const settingsRows = await settingsRes.json().catch(() => []);
+            ADMIN_ID = String(settingsRows?.[0]?.telegram_chat_id || '').split(',')[0].trim();
+          }
+        } catch (_) {}
+      }
+    }
     if (body?.action === 'order_smeta' && body?.telegramOrderMessage) {
       const retryAfter = await consumeDiagnoseRateLimit(req);
       if (retryAfter > 0) {
@@ -734,77 +749,78 @@ ${storeProductsList || 'Bo‘sh'}`;
       }
     }
 
-    // TELEGRAMGA BARCHA YUKLANGAN RASMLAR + TO'LIQ TASHXIS HISOBOTINI YUBORISH
-    if (BOT_TOKEN && ADMIN_ID) {
+    const telegramNotification = { sent: false, photosSent: 0, error: '' };
+    if (!BOT_TOKEN || !ADMIN_ID) {
+      telegramNotification.error = 'Telegram bot muhiti sozlanmagan.';
+    } else {
+      const productsReport = productsArr.length
+        ? productsArr.map((p, i) =>
+            (i + 1) + '. <b>' + escapeHtml(p.name) + '</b> (' + escapeHtml(p.group || 'Preparat') + ')\n' +
+            '   • Kerakli miqdor: <b>' + escapeHtml(p.calculated_amount || '-') + '</b> (' + escapeHtml(p.water_volume || '-') + ')\n' +
+            '   • Nima uchun: ' + escapeHtml(p.reason || '-') + '\n' +
+            '   • Qo‘llash me’yori: ' + escapeHtml(p.dosage || '-')
+          ).join('\n')
+        : 'Agrotexnik parvarish tavsiya etildi.';
+      const fullReport = [
+        '📋 <b>AI AGRONOM XULOSASI</b>',
+        '👤 <b>Mijoz:</b> ' + escapeHtml(cleanName) + ' (' + escapeHtml(cleanPhone) + ')',
+        '🌿 <b>O‘simlik:</b> ' + escapeHtml(parsedResult.crop),
+        '🏡 <b>Sharoit:</b> ' + escapeHtml(cleanConditionLabel),
+        '📐 <b>Maydon:</b> ' + areaValue + ' ' + escapeHtml(areaUnit) + ' (' + areaSqm + ' m²)',
+        notes ? '📝 <b>Izoh:</b> ' + escapeHtml(notes) : '',
+        '🔎 <b>Tashxis:</b> ' + escapeHtml(parsedResult.problem),
+        '📊 <b>Ishonchlilik:</b> ' + escapeHtml(parsedResult.confidence),
+        '',
+        '⚠️ <b>Sabablari va belgilari:</b>',
+        formatForTelegramHtml(parsedResult.causes),
+        '',
+        '💊 <b>Davolash rejasi:</b>',
+        formatForTelegramHtml(parsedResult.treatment),
+        '',
+        '📦 <b>Tavsiya etilgan vositalar:</b>',
+        productsReport
+      ].filter(function (line) { return line !== ''; }).join('\n');
+
       try {
-        for (let idx = 0; idx < parsedImages.length; idx++) {
-          const imgObj = parsedImages[idx];
-          const photoCaption =
-            idx === 0
-              ? `🔬 <b>AI Rasm Diagnostika (${parsedImages.length} ta rasm)</b>\n` +
-                `👤 <b>Mijoz:</b> ${escapeHtml(cleanName)} (<code>${escapeHtml(cleanPhone)}</code>)\n` +
-                `🌿 <b>O'simlik:</b> ${escapeHtml(parsedResult.crop)}\n` +
-                `🏡 <b>Sharoit:</b> ${escapeHtml(cleanConditionLabel)} (${areaValue} ${escapeHtml(areaUnit)} / ${areaSqm} m²)\n` +
-                `🔍 <b>Tashxis:</b> ${escapeHtml(parsedResult.problem)}`
-              : `📸 Rasm #${idx + 1} (${escapeHtml(cleanName)})`;
-
-          const imgBuffer = Buffer.from(imgObj.base64, 'base64');
-          const imgBlob = new Blob([imgBuffer], { type: imgObj.mime });
-          const formData = new FormData();
-          formData.append('chat_id', ADMIN_ID);
-          formData.append('photo', imgBlob, `plant-scan-${idx + 1}.jpg`);
-          formData.append('caption', photoCaption.slice(0, 1000));
-          formData.append('parse_mode', 'HTML');
-
-          await fetchWithTimeout(
-            `https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`,
-            { method: 'POST', body: formData },
-            2000
-          );
-        }
-
-        const productsReport =
-          productsArr.length > 0
-            ? productsArr
-                .map(
-                  (p, i) =>
-                    `${i + 1}. <b>${escapeHtml(p.name)}</b> (${escapeHtml(p.group || 'Preparat')})\n` +
-                    `   • <i>Kerakli miqdor:</i> <b>${escapeHtml(p.calculated_amount || '-')}</b> (${escapeHtml(p.water_volume || '-')})\n` +
-                    `   • <i>Nima uchun:</i> ${escapeHtml(p.reason || '-')}\n` +
-                    `   • <i>Qo‘llash me’yori:</i> ${escapeHtml(p.dosage || '-')}`
-                )
-                .join('\n')
-            : 'Agrotexnik parvarish tavsiya etildi.';
-
-        const fullReport =
-          `📋 <b>TO‘LIQ DIAGNOSTIKA HISOBOTI</b>\n` +
-          `👤 <b>Mijoz:</b> ${escapeHtml(cleanName)} (<code>${escapeHtml(cleanPhone)}</code>)\n` +
-          `🌿 <b>O‘simlik:</b> ${escapeHtml(parsedResult.crop)}\n` +
-          `🏡 <b>Sharoit:</b> ${escapeHtml(cleanConditionLabel)}\n` +
-          `📐 <b>Maydon:</b> ${areaValue} ${escapeHtml(areaUnit)} (${areaSqm} m²)\n` +
-          (notes ? `📝 <b>Mijoz izohi:</b> ${escapeHtml(notes)}\n` : '') +
-          `🔍 <b>Tashxis:</b> ${escapeHtml(parsedResult.problem)}\n` +
-          `📊 <b>Ishonchlilik:</b> ${escapeHtml(parsedResult.confidence)}\n\n` +
-          `⚠️ <b>Sabablari va belgilari:</b>\n${formatForTelegramHtml(parsedResult.causes)}\n\n` +
-          `💊 <b>Oldini olish va davolash rejasi:</b>\n${formatForTelegramHtml(parsedResult.treatment)}\n\n` +
-          `📦 <b>Bog‘bon Agromarket tavsiya etgan vositalar:</b>\n${productsReport}`;
-
-        await fetchWithTimeout(
-          `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
+        const messageRes = await fetchWithTimeout(
+          'https://api.telegram.org/bot' + BOT_TOKEN + '/sendMessage',
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              chat_id: ADMIN_ID,
-              text: fullReport.slice(0, 4050),
-              parse_mode: 'HTML',
-            }),
+            body: JSON.stringify({ chat_id: ADMIN_ID, text: fullReport.slice(0, 4050), parse_mode: 'HTML' }),
           },
-          2000
+          9000
         );
-      } catch (_) {}
-    }
+        const messageData = await messageRes.json().catch(function () { return {}; });
+        if (!messageRes.ok || !messageData.ok) {
+          throw new Error(messageData.description || ('Telegram HTTP ' + messageRes.status));
+        }
+        telegramNotification.sent = true;
+      } catch (error) {
+        telegramNotification.error = String(error && error.message || 'Telegram xabarini yuborib bo‘lmadi.');
+      }
 
+      if (telegramNotification.sent && parsedImages.length) {
+        const photoResults = await Promise.all(parsedImages.map(async function (imgObj, idx) {
+          try {
+            const imgBlob = new Blob([Buffer.from(imgObj.base64, 'base64')], { type: imgObj.mime });
+            const formData = new FormData();
+            formData.append('chat_id', ADMIN_ID);
+            formData.append('photo', imgBlob, 'plant-scan-' + (idx + 1) + '.jpg');
+            const photoRes = await fetchWithTimeout(
+              'https://api.telegram.org/bot' + BOT_TOKEN + '/sendPhoto',
+              { method: 'POST', body: formData },
+              6500
+            );
+            const photoData = await photoRes.json().catch(function () { return {}; });
+            return photoRes.ok && Boolean(photoData.ok);
+          } catch (_) {
+            return false;
+          }
+        }));
+        telegramNotification.photosSent = photoResults.filter(Boolean).length;
+      }
+    }
     return res.status(200).json({
       source: parsedResult.source || 'Bog‘bon AI Kompleks Diagnostika',
       confidence: parsedResult.confidence || 'Yuqori',
@@ -813,6 +829,7 @@ ${storeProductsList || 'Bo‘sh'}`;
       areaValue,
       areaUnit,
       areaSqm,
+      telegramNotification,
       problem: parsedResult.problem,
       causes: parsedResult.causes,
       treatment: parsedResult.treatment,

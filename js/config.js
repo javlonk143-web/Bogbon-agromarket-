@@ -325,6 +325,12 @@ var I18N = window.I18N || {
     }
 };
 window.I18N = I18N;
+I18N.uz.feed_featured = "Mavsumiy tavsiyalar";
+I18N.ru.feed_featured = "Сезонные рекомендации";
+I18N.en.feed_featured = "Seasonal recommendations";
+I18N.uz.feed_sale = "Aksiyalar";
+I18N.ru.feed_sale = "Акции";
+I18N.en.feed_sale = "Deals";
 
 var CAT_DICT = window.CAT_DICT || {
     "Barchasi": { uz: "Barchasi", ru: "Все", en: "All" },

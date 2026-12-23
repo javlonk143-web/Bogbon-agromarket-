@@ -1128,6 +1128,7 @@
                             <h2 class="sf-hero-title">Assalomu alaykum, <span id="dashWelcomeName">Foydalanuvchi</span>!</h2>
                             <p class="sf-hero-sub">Bogbon Smart Farmer platformasiga xush kelibsiz.</p>
                             <div class="sf-hero-meta">
+                                <button type="button" class="sf-hero-pill" style="border:0;cursor:pointer;" onclick="openDashboardAiAgronom()"><i data-lucide="bot"></i><span>AI Agronomni ochish</span></button>
                                 <span class="sf-hero-pill"><i data-lucide="calendar-days"></i><span id="sfTodayDateText">—</span></span>
                                 <span class="sf-hero-pill"><i data-lucide="map-pinned"></i><span id="dashUserMetaLine">Hudud aniqlanmoqda...</span></span>
                             </div>
@@ -3191,6 +3192,15 @@
 
     async function toggleFavoriteProduct(productId) {
         const key = String(productId);
+        const product = dbProductsById[key];
+        if (product && window.BogbonFavorites?.toggle) {
+            const result = await window.BogbonFavorites.toggle(product);
+            if (activeDbProfile) activeDbProfile.favorites = result.items;
+            renderRecommendedProducts();
+            renderFavorites();
+            window.showToast(result.added ? 'Sevimlilarga qo‘shildi!' : 'Sevimlilardan o‘chirildi.');
+            return;
+        }
         const current = getFavoritesArray();
         const exists = current.some(item => getFavKey(item) === key);
         const next = exists ? current.filter(item => getFavKey(item) !== key) : [...current, key];
@@ -3433,6 +3443,12 @@
 
     document.addEventListener('keydown', e => {
         if (e.key === 'Escape') { toggleSfDrawer(false); closeSfProfileMenu(); closeAccountCartDrawer(); }
+    });
+
+    window.addEventListener('bogbon:favorites-changed', e => {
+        if (activeDbProfile && Array.isArray(e.detail)) activeDbProfile.favorites = e.detail;
+        renderRecommendedProducts();
+        renderFavorites();
     });
 
     window.addEventListener('storage', e => {

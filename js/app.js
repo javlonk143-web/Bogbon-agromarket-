@@ -12,7 +12,7 @@ const HERO_SLIDES = [
         ctaLabel: { uz: "Mineral o‘g‘itlar katalogi", ru: "Каталог удобрений", en: "Fertilizers Catalog" },
         ctaTab: "fertilizers",
         ctaIcon: "fa-cubes-stacked",
-        image: "/images/hero-4.webp"
+        image: "/images/fertilizer-hero.webp"
     },
     {
         badge: "TIMIRYAZEVKA 150 • GRAF • ALEKSEYVICH • YELANCHIK",
@@ -36,7 +36,7 @@ const HERO_SLIDES = [
         ctaLabel: { uz: "Suv kalkulyatori", ru: "Калькулятор полива", en: "Irrigation Calculator" },
         ctaAction: "calculator",
         ctaIcon: "fa-droplet",
-        image: "/images/hero-1.jpg"
+        image: "/images/tomchilatib%20sugorish%20home.png"
     },
     {
         badge: "BOG‘BON GULLARI VA QISHLOQ XO‘JALIGI TOVARLARI",
@@ -48,7 +48,7 @@ const HERO_SLIDES = [
         ctaLabel: { uz: "Bog‘bon gullari", ru: "Цветы Bog'bon", en: "Bog'bon Flowers" },
         ctaTab: "flowers",
         ctaIcon: "fa-spa",
-        image: "/images/hero-3..webp"
+        image: "/images/ai%20agranom.png"
     }
 ];
 

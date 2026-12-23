@@ -435,10 +435,37 @@ function selectCatalogCategory(cat) {
 }
 
 function selectCatalogFeed(feed) {
-    const allowed = ['all', 'featured', 'sale', 'new'];
+    const allowed = ['all', 'featured', 'new'];
     catalogFeedFilter = allowed.includes(feed) ? feed : 'all';
     visibleLimit = typeof PAGE_SIZE !== 'undefined' ? PAGE_SIZE : 24;
     renderCatalogGrid();
+}
+
+function getDailySeasonalRecommendations(products) {
+    const month = new Date().getMonth() + 1;
+    const seasonTerms = month >= 3 && month <= 5
+        ? ['urug', 'fert', 'ogit', 'ekin', 'seed']
+        : month >= 6 && month <= 8
+            ? ['sugor', 'irrig', 'himoya', 'fung', 'insekt', 'o\'simlik']
+            : month >= 9 && month <= 11
+                ? ['urug', 'bugdoy', 'fert', 'ogit', 'bog']
+                : ['fert', 'ogit', 'asbob', 'jihoz', 'gul', 'issiqxona'];
+    const score = (item) => {
+        const text = normalizeName([item.category, item.sub_category, item.name, item._tab].join(' '));
+        return seasonTerms.some(term => text.includes(normalizeName(term)));
+    };
+    let eligible = products.filter(score);
+    if (!eligible.length) eligible = [...products];
+    const adminFeatured = eligible.filter(item => item.isFeatured);
+    if (adminFeatured.length) eligible = adminFeatured;
+
+    const day = Math.floor(Date.now() / 86400000);
+    const ordered = [...eligible].sort((a, b) => String(a.id).localeCompare(String(b.id)));
+    if (!ordered.length) return new Set();
+    const offset = day % ordered.length;
+    const rotated = [...ordered.slice(offset), ...ordered.slice(0, offset)];
+    const dailyCount = Math.min(16, rotated.length);
+    return new Set(rotated.slice(0, dailyCount).map(item => String(item.id)));
 }
 
 function clearSearch() {
@@ -523,13 +550,14 @@ function renderCatalogGrid() {
     const source = useGlobalSource ? DB_PRODUCTS : getActiveDataSource();
     const catNorm = normalizeName(catalogCategory);
 
+    const seasonalFeedIds = catalogFeedFilter === 'featured' ? getDailySeasonalRecommendations(source) : null;
+
     let filtered = source.filter(item => {
         const okCat = useGlobalSource || catalogCategory === 'Barchasi' || normalizeName(item.category) === catNorm;
         const okSearch = !catalogSearch || (typeof window.smartMatchProduct === 'function' ? window.smartMatchProduct(item, catalogSearch) : true);
         const okPrice = sortMode !== 'priced_only' || Number(item.priceNum || 0) > 0;
         const okFeed = catalogFeedFilter === 'all'
-            || (catalogFeedFilter === 'featured' && item.isFeatured)
-            || (catalogFeedFilter === 'sale' && (item.isSale || Number(item.oldPriceNum || 0) > Number(item.priceNum || 0)))
+            || (catalogFeedFilter === 'featured' && seasonalFeedIds.has(String(item.id)))
             || (catalogFeedFilter === 'new' && item.isNew);
         return okCat && okSearch && okPrice && okFeed;
     });
@@ -567,7 +595,7 @@ function renderCatalogGrid() {
     }
     if (empty) empty.classList.add('hidden');
 
-    const fallbackImg = "/images/hero-4.webp";
+    const fallbackImg = "";
 
     grid.innerHTML = visibleItems.map((item, idx) => {
         const displayName = getLocalizedItemName(item);
@@ -587,7 +615,7 @@ function renderCatalogGrid() {
                     : '';
         const unitText = item.unit || item.weight || 'dona';
         const displayPrice = priceNum > 0 ? `${priceNum.toLocaleString('uz-UZ')} so‘m` : 'Kelishiladi';
-        const imgSrc = item.image_url ? safeEscapeHTML(item.image_url) : fallbackImg;
+        const imgSrc = item.image_url ? safeEscapeHTML(item.image_url) : '';
         const itemTab = item._tab || catalogTab;
         const qtyInputId = `qty_card_${safeEscapeHTML(item.id).replace(/[^a-zA-Z0-9_-]/g, '_')}_${idx}`;
 
@@ -600,11 +628,11 @@ function renderCatalogGrid() {
                                 class="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-white/95 hover:bg-rose-50 text-slate-500 hover:text-rose-500 border border-slate-200/80 flex items-center justify-center shadow-xs transition">
                             <i class="fa-regular fa-heart text-xs"></i>
                         </button>
-                        <img src="${imgSrc}"
+                        ${imgSrc ? `<img src="${imgSrc}"
                              alt="${safeEscapeHTML(displayName)}"
                              loading="lazy"
-                             onerror="this.onerror=null;this.src='${fallbackImg}'"
-                             class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300">
+                             onerror="this.remove()"
+                             class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300">` : '<span class="text-slate-300 text-4xl" aria-label="Rasm mavjud emas"><i class="fa-regular fa-image"></i></span>'}
                     </div>
 
                     <div class="p-3.5 pb-2 space-y-1">
@@ -799,7 +827,14 @@ function checkoutTelegram() {
     const msg = `Assalomu alaykum, Javlon Kamolov!\nBog‘Bon Agromarket saytidan yangi buyurtma:\nMijoz: ${name}\nTelefon: ${phone}\n\nMahsulotlar:\n${itemsText}`;
     window.open(`https://t.me/Mr_kamolov_571?text=${encodeURIComponent(msg)}`, '_blank');
 }
-function openCartModal() { renderCartDrawer(); document.getElementById('cartModal')?.classList.remove('hidden'); }
+function openCartModal() {
+    if (document.getElementById('dashCartModal') && typeof window.openAccountCartDrawer === 'function') {
+        window.openAccountCartDrawer();
+        return;
+    }
+    try { localStorage.setItem('bogbon_open_cart', '1'); } catch (_) {}
+    window.location.href = '/account/dashboard.html#cart';
+}
 function closeCartModal() { document.getElementById('cartModal')?.classList.add('hidden'); }
 
 // ==========================================================================

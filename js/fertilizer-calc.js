@@ -73,6 +73,13 @@
         cursor: pointer; display: flex; align-items: center; justify-content: center;
       }
       .fc-close-x:hover { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+      .fc-back-to-input {
+        display: inline-flex; align-items: center; gap: 7px; margin-bottom: 10px;
+        padding: 8px 12px; border: 1px solid #EADFCD; border-radius: 999px;
+        background: #FBF7F0; color: #402022; font-size: 12px; font-weight: 800;
+        cursor: pointer; touch-action: manipulation;
+      }
+      .fc-back-to-input:hover { background: #F2E9DB; }
 
       .fc-hero-stage {
         position: relative;
@@ -674,6 +681,7 @@
           <!-- O'NG TARAF: SOF + FIZIK O'G'ITLAR JADVALI VA MUDDATLAR -->
           <div id="fc-right-result-slot" style="display:none;">
             <div class="fc-result-card">
+              <button type="button" id="fc-back-to-input" class="fc-back-to-input"><i class="fa-solid fa-arrow-left"></i> Parametrlarni o‘zgartirish</button>
               <div class="fc-tabs">
                 <button type="button" class="fc-tab active" data-tab="smeta">📦 Smeta (Sof va Fizik)</button>
                 <button type="button" class="fc-tab" data-tab="schedule">📅 Muddatlar (Sof / Fizik)</button>
@@ -696,6 +704,13 @@
 
   function bindEvents() {
     document.getElementById("fc-submit-btn")?.addEventListener("click", runCalculation);
+    document.getElementById("fc-back-to-input")?.addEventListener("click", () => {
+      const slot = document.getElementById("fc-right-result-slot");
+      if (slot) slot.style.display = "none";
+      const formCard = document.querySelector("#fc-modal-window .fc-form-card");
+      formCard?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("fc-crop")?.focus({ preventScroll: true });
+    });
     document.getElementById("fc-reset-btn")?.addEventListener("click", () => {
       document.getElementById("fc-area").value = "1";
       document.getElementById("fc-n-supply").value = "1.00";
@@ -1148,6 +1163,7 @@
     const modal = document.getElementById("fc-modal-backdrop");
     if (modal) {
       modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
     }
     if (!state.isLoaded) {
@@ -1159,6 +1175,7 @@
     const modal = document.getElementById("fc-modal-backdrop");
     if (modal) {
       modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
     }
   };
