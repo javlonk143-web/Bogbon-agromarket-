@@ -99,7 +99,7 @@ function initHeroCarousel() {
     wrapper.innerHTML = HERO_SLIDES.map((s, i) => `
         <div class="hero-slide absolute inset-0 transition-opacity duration-700 ease-in-out ${i === 0 ? 'opacity-100 z-[2]' : 'opacity-0 z-[1] pointer-events-none'}">
             <img ${i === 0 ? `src="${s.image}" fetchpriority="high" loading="eager"` : `data-src="${s.image}" loading="lazy"`}
-                 onerror="if(this.src.includes('hero-3..webp')){this.onerror=null;this.src='/images/hero-3.webp';}"
+                 onerror="if(this.src.includes('hero-3..webp')){this.onerror=null;this.src='/images/hero-2.webp';}"
                  alt="Bog'Bon Agromarket"
                  class="hero-img w-full h-full object-cover ${i === 0 ? 'animate-ken-burns' : ''}">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-slate-950/25"></div>
