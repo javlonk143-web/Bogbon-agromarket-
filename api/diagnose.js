@@ -440,8 +440,10 @@ export default async function handler(req, res) {
 
   try {
     const body = req.body || {};
-    const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-    let ADMIN_ID = process.env.TELEGRAM_ADMIN_ID || process.env.TELEGRAM_CHAT_ID;
+    const BOT_TOKEN = String(process.env.TELEGRAM_BOT_TOKEN || process.env.TG_BOT_TOKEN || '').trim();
+    let ADMIN_ID = String(
+      process.env.TELEGRAM_CHAT_ID || process.env.TELEGRAM_ADMIN_ID || process.env.TG_CHAT_ID || process.env.TELEGRAM_ADMIN_CHAT_ID || ''
+    ).split(/[,;\s]+/)[0].trim();
     if (BOT_TOKEN && !ADMIN_ID) {
       const supabaseUrl = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
       const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -452,7 +454,7 @@ export default async function handler(req, res) {
           });
           if (settingsRes.ok) {
             const settingsRows = await settingsRes.json().catch(() => []);
-            ADMIN_ID = String(settingsRows?.[0]?.telegram_chat_id || '').split(',')[0].trim();
+            ADMIN_ID = String(settingsRows?.[0]?.telegram_chat_id || '').split(/[,;\s]+/)[0].trim();
           }
         } catch (_) {}
       }
@@ -811,18 +813,21 @@ ${storeProductsList || 'Bo‘sh'}`;
       ].filter(function (line) { return line !== ''; }).join('\n');
 
       try {
-        const messageRes = await fetchWithTimeout(
-          'https://api.telegram.org/bot' + BOT_TOKEN + '/sendMessage',
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ chat_id: ADMIN_ID, text: fullReport.slice(0, 4050), parse_mode: 'HTML' }),
-          },
-          9000
-        );
-        const messageData = await messageRes.json().catch(function () { return {}; });
-        if (!messageRes.ok || !messageData.ok) {
-          throw new Error(messageData.description || ('Telegram HTTP ' + messageRes.status));
+        const reportChunks = splitTelegramText(telegramPlainText(fullReport));
+        for (let i = 0; i < reportChunks.length; i += 1) {
+          const messageRes = await fetchWithTimeout(
+            'https://api.telegram.org/bot' + BOT_TOKEN + '/sendMessage',
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ chat_id: ADMIN_ID, text: reportChunks[i] }),
+            },
+            9000
+          );
+          const messageData = await messageRes.json().catch(function () { return {}; });
+          if (!messageRes.ok || !messageData.ok) {
+            throw new Error(messageData.description || ('Telegram HTTP ' + messageRes.status));
+          }
         }
         telegramNotification.sent = true;
       } catch (error) {
@@ -888,4 +893,28 @@ function formatForTelegramHtml(text) {
   return escapeHtml(text)
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
     .replace(/\*(.+?)\*/g, '<i>$1</i>');
+}
+
+function splitTelegramText(text, maxLength = 3800) {
+  const chunks = [];
+  let remaining = String(text || '').trim();
+  while (remaining.length > maxLength) {
+    let splitAt = remaining.lastIndexOf('\n', maxLength);
+    if (splitAt < Math.floor(maxLength * 0.6)) splitAt = maxLength;
+    chunks.push(remaining.slice(0, splitAt).trim());
+    remaining = remaining.slice(splitAt).trim();
+  }
+  if (remaining) chunks.push(remaining);
+  return chunks;
+}
+
+function telegramPlainText(html) {
+  return String(html || '')
+    .replace(/<br\s*\/?\s*>/gi, '\n')
+    .replace(/<\/(?:b|i|u|s|code|pre)>/gi, '')
+    .replace(/<(?:b|i|u|s|code|pre)(?:\s[^>]*)?>/gi, '')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
 }
