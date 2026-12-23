@@ -254,6 +254,7 @@ button.w-9.rounded-xl, button.w-8.rounded-xl { border-radius: 999px !important; 
 .diag-result-crop { margin: 0; color: #746767; font-size: 12px; font-weight: 650; }
 .diag-result-crop i { margin-right: 5px; color: #ff6800; }
 .diag-header { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.diag-header.diag-result-head { align-items: center; justify-content: space-between; }
 .diag-badge {
     display: inline-flex;
     align-items: center;
@@ -318,6 +319,7 @@ button.w-9.rounded-xl, button.w-8.rounded-xl { border-radius: 999px !important; 
     .diag-card { padding: 12px; border-radius: 18px; }
     .diag-result-head { display: block; }
     .diag-header { justify-content: flex-start; margin-top: 10px; }
+    .diag-header.diag-result-head { justify-content: flex-start; }
     .diag-badge { max-width: 100%; }
     .ai-chat-footer { flex-direction: column; gap: 4px; }
 }
