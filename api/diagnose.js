@@ -149,30 +149,40 @@ function isProductClinicallyCompatible(problemText, causesText, product) {
 
 function normalizeAreaSqm(body) {
   const explicitSqm = parseFloat(body?.areaSqm);
-  if (!isNaN(explicitSqm) && explicitSqm > 0) {
-    const rawVal = parseFloat(body?.areaValue);
-    const areaValue = !isNaN(rawVal) && rawVal > 0 ? rawVal : explicitSqm;
-    const areaUnit = String(body?.areaUnit || 'm2').trim() || 'm2';
-    return { areaSqm: explicitSqm, areaValue, areaUnit };
-  }
-
   const rawVal = parseFloat(body?.areaValue);
-  const areaValue = !isNaN(rawVal) && rawVal > 0 ? rawVal : 100;
-  const areaUnit = String(body?.areaUnit || 'm2').toLowerCase().trim();
-
-  let areaSqm = areaValue;
-  if (areaUnit.includes('sot') || areaUnit === 'ar') {
-    areaSqm = areaValue * 100;
-  } else if (areaUnit.includes('ga') || areaUnit.includes('ha') || areaUnit.includes('gektar')) {
-    areaSqm = areaValue * 10000;
+  const rawUnit = String(body?.areaUnit || '').toLowerCase().trim();
+  if (!Number.isFinite(rawVal) || rawVal <= 0) {
+    return { areaSqm: null, areaValue: null, areaUnit: '' };
   }
 
-  return { areaSqm, areaValue, areaUnit: body?.areaUnit || 'm2' };
+  let areaSqm = null;
+  let areaUnit = rawUnit;
+  if (Number.isFinite(explicitSqm) && explicitSqm > 0) {
+    areaSqm = explicitSqm;
+  } else if (['m2', 'm?', 'sqm'].includes(rawUnit)) {
+    areaSqm = rawVal;
+    areaUnit = 'm2';
+  } else if (rawUnit.includes('sot') || rawUnit === 'ar') {
+    areaSqm = rawVal * 100;
+  } else if (rawUnit.includes('ga') || rawUnit.includes('ha') || rawUnit.includes('gektar')) {
+    areaSqm = rawVal * 10000;
+    areaUnit = 'gektar';
+  }
+
+  return areaSqm > 0 ? { areaSqm, areaValue: rawVal, areaUnit } : { areaSqm: null, areaValue: null, areaUnit: '' };
 }
 
 function computeProductQuantityForArea(product, problemText, causesText, areaSqm, conditionType) {
-  const safeSqm = areaSqm > 0 ? areaSqm : 100;
-  const cond = String(conditionType || 'issiqxona').toLowerCase();
+  if (!(Number(areaSqm) > 0) || !conditionType) {
+    return {
+      calculated_amount: 'Maydon va sharoitni tanlang',
+      water_volume: '',
+      recommended_cart_qty: 1,
+      dosage: 'Aniq sarf uchun maydon va yetishtirish sharoitini tanlang.',
+    };
+  }
+  const safeSqm = Number(areaSqm);
+  const cond = String(conditionType).toLowerCase();
   const pText = `${product.name || ''} ${product.group || ''} ${product.reason || ''} ${product.mechanism || ''} ${product.dosage || ''}`.toLowerCase();
   const diag = `${problemText || ''} ${causesText || ''}`.toLowerCase();
 
@@ -490,7 +500,7 @@ export default async function handler(req, res) {
       mimeType = 'image/jpeg',
       notes = '',
       plantName = '',
-      condition = 'issiqxona',
+      condition = '',
       conditionLabel = '',
       clientName = '',
       clientPhone = '',
@@ -501,15 +511,22 @@ export default async function handler(req, res) {
     const cleanPhone = String(clientPhone || '').trim();
     const phoneDigits = cleanPhone.replace(/[^0-9]/g, '');
     const cleanPlantName = String(plantName || '').trim();
-    const cleanConditionLabel =
-      String(conditionLabel || '').trim() ||
-      (String(condition).toLowerCase().includes('dala')
-        ? 'Dala (ochiq maydon)'
-        : String(condition).toLowerCase().includes('uy')
-          ? 'Uy / Tomorqa'
-          : 'Issiqxona');
-
+    const cleanConditionType = ['issiqxona', 'dala', 'uy'].includes(String(condition || '').toLowerCase())
+      ? String(condition).toLowerCase()
+      : '';
+    const cleanConditionLabel = String(conditionLabel || '').trim() || (
+      cleanConditionType === 'dala' ? 'Dala (ochiq maydon)' :
+      cleanConditionType === 'uy' ? 'Uy / Tomorqa' :
+      cleanConditionType === 'issiqxona' ? 'Issiqxona' : 'Ko‘rsatilmagan'
+    );
     const { areaSqm, areaValue, areaUnit } = normalizeAreaSqm(body);
+    const hasQuantityContext = Boolean(cleanConditionType && Number(areaSqm) > 0);
+    const areaDescription = hasQuantityContext
+      ? `${areaValue} ${areaUnit} (${areaSqm} m2)`
+      : 'Ko‘rsatilmagan';
+    const quantityInstruction = hasQuantityContext
+      ? `Maydon va sharoit ma’lum: dozani faqat ${areaDescription}, ${cleanConditionLabel} uchun hisobla.`
+      : 'Maydon yoki sharoit tanlanmagan: preparat miqdori, ishchi eritma va qop sonini taxmin qilma; miqdor ko‘rsatilmasligini yoz.';
 
     if (cleanName.length < 2) {
       return res.status(400).json({ error: 'Iltimos, tahlil uchun ismingizni kiriting!' });
@@ -564,11 +581,11 @@ export default async function handler(req, res) {
     const promptText = `Sen "Bog'bon Agromarket" (Jomboy, Samarqand) bosh agronomi va fitopatologisan. Mijoz (${cleanName}) jami ${parsedImages.length} ta rasm yukladi.
 Mijoz kiritgan ma'lumotlar:
 - O'simlik nomi: ${cleanPlantName || 'Rasmdan aniqlansin'}
-- Yetishtirish sharoiti: ${cleanConditionLabel}
-- Maydon o'lchami: ${areaValue} ${areaUnit} (${areaSqm} m²)
+- Yetishtirish sharoiti: ${cleanConditionType ? cleanConditionLabel : 'Tanlanmagan'}
+- Maydon o'lchami: ${hasQuantityContext ? areaDescription : 'Tanlanmagan'}
 - Izoh: ${notes || 'Yo‘q'}
 
-Barcha yuklangan rasmlarni hamda o'simlik nomi, sharoit (${cleanConditionLabel}) va maydon (${areaSqm} m²) ma'lumotlarini birgalikda tahlil qilib kompleks tashxis qo‘y.
+Barcha yuklangan rasmlarni va foydalanuvchi kiritgan o'simlik nomi hamda izohni tahlil qilib kompleks tashxis qo‘y. Sharoit va maydon faqat foydalanuvchi tanlagan bo‘lsa hisobga olinsin.
 
 ENG MUHIM FILTR (O‘SIMLIK EMAS / BUYUM RASMI):
 - Agar rasmlarda tirik o‘simlik, barg, poya, ildiz, urug‘ yoki meva BO‘LMASA (masalan: sug‘orish krani, shlang, truba, qadoq, texnika, odam yoki boshqa buyum bo‘lsa):
@@ -576,9 +593,10 @@ ENG MUHIM FILTR (O‘SIMLIK EMAS / BUYUM RASMI):
 
 TIL VA MAYDON HISOBI QOIDALARI:
 - Barcha matnlarni FAQAT sof, tushunarli adabiy o‘zbek tilida yoz (faqat o‘simlik va qo‘zg‘atuvchining ilmiy lotincha nomi qavsda bo‘lsin).
-- Har bir tavsiya etilgan preparat uchun "dosage" va "calculated_amount" maydonlarida **${areaSqm} m² (${areaValue} ${areaUnit}) maydon va ${cleanConditionLabel} sharoiti** uchun aniq hisoblangan preparat miqdori (ml, g, l yoki kg) va ishchi eritma (litr suv) hajmini ko‘rsat.
+- ${quantityInstruction}
+- Maydon yoki sharoit tanlanmagan bo‘lsa "calculated_amount", "water_volume" va "dosage" qiymatlarini bo‘sh qoldir. Hech qanday miqdor, suv hajmi yoki qop sonini taxmin qilma.
 - "mechanism" maydoniga preparat qanday ta'sir qilishini aniq tushuntir.
-- "treatment" maydoniga HECH QACHON "Omborda bunday mahsulot mavjud emas" deb yozma — faqat ${cleanConditionLabel} sharoitiga mos agrotexnik davolash va parvarish rejasini yoz.
+- "treatment" maydoniga HECH QACHON "Omborda bunday mahsulot mavjud emas" deb yozma — sharoit tanlangan bo‘lsa shu sharoitga mos, aks holda umumiy agrotexnik davolash va parvarish rejasini yoz.
 - Ombordagi ("OMBOR") ro‘yxatdan aniqlangan muammoga eng mos **3 tadan 5 tagacha** preparat yoki o‘g‘itni tanla.
 
 FAQAT sof JSON qaytar:
@@ -597,9 +615,9 @@ FAQAT sof JSON qaytar:
       "group": "Guruhi",
       "reason": "Nima uchun tavsiya etilgani",
       "mechanism": "Qanday ta'sir qilishi",
-      "calculated_amount": "Hisoblangan miqdor (masalan: 75 ml)",
-      "water_volume": "Ishchi eritma (masalan: 18 l suv)",
-      "dosage": "${areaSqm} m² maydon uchun aniq sarf me'yori"
+      "calculated_amount": "${hasQuantityContext ? 'Hisoblangan miqdor' : ''}",
+      "water_volume": "${hasQuantityContext ? 'Hisoblangan suv hajmi' : ''}",
+      "dosage": "${hasQuantityContext ? `${areaDescription} maydon uchun sarf me'yori` : ''}"
     }
   ]
 }
@@ -720,19 +738,20 @@ ${storeProductsList || 'Bo‘sh'}`;
                 ? `${matchedCatalog.comp} faol moddasi orqali o‘simlikdagi muammoga ta’sir ko‘rsatadi`
                 : 'O‘simlik to‘qimalariga singib, muammoni bartaraf etishga yordam beradi'),
           };
-          const qtyCalc = computeProductQuantityForArea(
-            enriched,
-            parsedResult.problem,
-            parsedResult.causes,
-            areaSqm,
-            condition
-          );
+          const qtyCalc = hasQuantityContext
+            ? computeProductQuantityForArea(enriched, parsedResult.problem, parsedResult.causes, areaSqm, cleanConditionType)
+            : {
+                calculated_amount: 'Maydon va sharoitni tanlang',
+                water_volume: '',
+                recommended_cart_qty: 1,
+                dosage: 'Aniq sarf uchun maydon va yetishtirish sharoitini tanlang.',
+              };
           return {
             ...enriched,
-            calculated_amount: p.calculated_amount || qtyCalc.calculated_amount,
-            water_volume: p.water_volume || qtyCalc.water_volume,
-            recommended_cart_qty: p.recommended_cart_qty || qtyCalc.recommended_cart_qty,
-            dosage: p.dosage && p.dosage.includes('m²') ? p.dosage : qtyCalc.dosage,
+            calculated_amount: hasQuantityContext ? (p.calculated_amount || qtyCalc.calculated_amount) : qtyCalc.calculated_amount,
+            water_volume: hasQuantityContext ? (p.water_volume || qtyCalc.water_volume) : '',
+            recommended_cart_qty: hasQuantityContext ? (p.recommended_cart_qty || qtyCalc.recommended_cart_qty) : 1,
+            dosage: hasQuantityContext && p.dosage && p.dosage.includes('m²') ? p.dosage : qtyCalc.dosage,
           };
         });
 
@@ -744,9 +763,19 @@ ${storeProductsList || 'Bo‘sh'}`;
         !isIrrigationHardware &&
         /noto'g'ri parvarish|yorug'lik|ortiqcha namlik|ortiqcha sug'orish|ozuqa yetishmas|xloroz|stress/.test(diagCombined);
 
-      if (productsArr.length === 0 && isCareOrNutrientStress) {
+      if (hasQuantityContext && productsArr.length === 0 && isCareOrNutrientStress) {
         productsArr = findFallbackBioOrFertilizer(catalogItems, areaSqm, condition);
       }
+    }
+
+    if (!hasQuantityContext) {
+      productsArr = productsArr.map((product) => ({
+        ...product,
+        calculated_amount: 'Maydon va sharoitni tanlang',
+        water_volume: '',
+        recommended_cart_qty: 1,
+        dosage: 'Aniq sarf uchun maydon va yetishtirish sharoitini tanlang.',
+      }));
     }
 
     const telegramNotification = { sent: false, photosSent: 0, error: '' };
@@ -766,7 +795,7 @@ ${storeProductsList || 'Bo‘sh'}`;
         '👤 <b>Mijoz:</b> ' + escapeHtml(cleanName) + ' (' + escapeHtml(cleanPhone) + ')',
         '🌿 <b>O‘simlik:</b> ' + escapeHtml(parsedResult.crop),
         '🏡 <b>Sharoit:</b> ' + escapeHtml(cleanConditionLabel),
-        '📐 <b>Maydon:</b> ' + areaValue + ' ' + escapeHtml(areaUnit) + ' (' + areaSqm + ' m²)',
+        '📐 <b>Maydon:</b> ' + escapeHtml(hasQuantityContext ? areaDescription : 'Tanlanmagan'),
         notes ? '📝 <b>Izoh:</b> ' + escapeHtml(notes) : '',
         '🔎 <b>Tashxis:</b> ' + escapeHtml(parsedResult.problem),
         '📊 <b>Ishonchlilik:</b> ' + escapeHtml(parsedResult.confidence),

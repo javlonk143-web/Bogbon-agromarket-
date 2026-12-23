@@ -4,11 +4,11 @@ window.uploadedLeafImages = uploadedLeafImages;
 
 let lastScannerContext = {
   plantName: '',
-  conditionType: 'issiqxona',
-  conditionLabel: 'Issiqxona',
-  areaValue: 100,
-  areaUnit: 'm2',
-  areaSqm: 100,
+  conditionType: '',
+  conditionLabel: '',
+  areaValue: null,
+  areaUnit: '',
+  areaSqm: null,
   clientName: '',
   clientPhone: '',
   problem: '',
@@ -336,7 +336,7 @@ function ensureScannerAgronomyInputs() {
         <span>Maydon va sharoit ma’lumotlari</span>
       </span>
       <span id="aiAreaSqmPreview" class="px-2.5 py-0.5 rounded-full bg-[#FBF7F0] border border-[#EADFCD] text-[11px] font-black text-[#C24E00]">
-        100 m²
+        Maydon tanlanmagan
       </span>
     </div>
 
@@ -351,11 +351,12 @@ function ensureScannerAgronomyInputs() {
 
       <div>
         <label for="aiConditionSelect" class="block text-[11px] font-extrabold text-[#402022] mb-1">
-2. Sharoit
+2. Sharoit (ixtiyoriy)
         </label>
         <select id="aiConditionSelect"
                 class="w-full px-3 py-2 rounded-xl bg-white border border-[#EADFCD] text-xs font-bold text-[#402022] outline-none">
-          <option value="issiqxona" selected>Issiqxona</option>
+          <option value="" selected>Tanlash (ixtiyoriy)</option>
+          <option value="issiqxona">Issiqxona</option>
           <option value="dala">Dala (ochiq maydon)</option>
           <option value="uy">Uy / Tomorqa / Dibek</option>
         </select>
@@ -363,14 +364,15 @@ function ensureScannerAgronomyInputs() {
 
       <div>
         <label for="aiAreaValueInput" class="block text-[11px] font-extrabold text-[#402022] mb-1">
-3. Maydon (qo‘lda yozing)
+3. Maydon (ixtiyoriy)
         </label>
         <div class="flex items-center gap-1.5">
-          <input type="number" id="aiAreaValueInput" min="0.1" step="any" value="100" placeholder="Maydon"
+          <input type="number" id="aiAreaValueInput" min="0.1" step="any" value="" placeholder="Maydonni kiriting"
                  class="w-full px-2.5 py-2 rounded-xl bg-white border border-[#EADFCD] text-xs font-extrabold text-[#402022] outline-none">
           <select id="aiAreaUnitSelect"
                   class="px-2 py-2 rounded-xl bg-white border border-[#EADFCD] text-xs font-extrabold text-[#402022] outline-none">
-            <option value="m2" selected>m²</option>
+            <option value="" selected>Birlik</option>
+            <option value="m2">m²</option>
             <option value="sotix">sotix</option>
             <option value="gektar">ga</option>
           </select>
@@ -388,16 +390,20 @@ function ensureScannerAgronomyInputs() {
   const updateSqmBadge = () => {
     const info = getScannerPlotInfo();
     const badge = document.getElementById('aiAreaSqmPreview');
-    if (badge) {
-      const formattedSqm = Number.isInteger(info.areaSqm)
-        ? info.areaSqm.toLocaleString('uz-UZ')
-        : info.areaSqm.toLocaleString('uz-UZ', { maximumFractionDigits: 1 });
-      badge.textContent = `${formattedSqm} m²`;
+    if (!badge) return;
+    if (!(Number(info.areaSqm) > 0)) {
+      badge.textContent = 'Maydon tanlanmagan';
+      return;
     }
+    const formattedSqm = Number.isInteger(info.areaSqm)
+      ? info.areaSqm.toLocaleString('uz-UZ')
+      : info.areaSqm.toLocaleString('uz-UZ', { maximumFractionDigits: 1 });
+    badge.textContent = `${formattedSqm} m²`;
   };
 
   panel.querySelector('#aiAreaValueInput')?.addEventListener('input', updateSqmBadge);
   panel.querySelector('#aiAreaUnitSelect')?.addEventListener('change', updateSqmBadge);
+  panel.querySelector('#aiConditionSelect')?.addEventListener('change', updateSqmBadge);
   updateSqmBadge();
 }
 
@@ -407,53 +413,48 @@ function getScannerPlotInfo() {
     document.getElementById('aiPlantName')?.value.trim() ||
     '';
 
-  const rawCond = (
-    document.getElementById('aiConditionSelect')?.value ||
-    document.getElementById('aiGrowingCondition')?.value ||
-    'issiqxona'
-  ).toLowerCase();
+  const rawCond = String(
+    document.getElementById('aiConditionSelect')?.value ??
+    document.getElementById('aiGrowingCondition')?.value ??
+    ''
+  ).toLowerCase().trim();
 
-  let conditionType = 'issiqxona';
-  let conditionLabel = 'Issiqxona';
+  let conditionType = '';
+  let conditionLabel = '';
   if (rawCond.includes('dala') || rawCond.includes('field') || rawCond.includes('ochiq')) {
     conditionType = 'dala';
     conditionLabel = 'Dala (ochiq maydon)';
   } else if (rawCond.includes('uy') || rawCond.includes('home') || rawCond.includes('tomorqa') || rawCond.includes('dibek')) {
     conditionType = 'uy';
     conditionLabel = 'Uy / Tomorqa';
+  } else if (rawCond.includes('issiq')) {
+    conditionType = 'issiqxona';
+    conditionLabel = 'Issiqxona';
   }
 
-  const rawArea = parseFloat(
-    document.getElementById('aiAreaValueInput')?.value ||
-    document.getElementById('aiAreaSize')?.value ||
-    '100'
-  );
-  const areaValue = !isNaN(rawArea) && rawArea > 0 ? rawArea : 100;
+  const rawAreaValue = document.getElementById('aiAreaValueInput')?.value ?? document.getElementById('aiAreaSize')?.value ?? '';
+  const parsedArea = parseFloat(rawAreaValue);
+  const areaValue = Number.isFinite(parsedArea) && parsedArea > 0 ? parsedArea : null;
+  const rawUnit = String(
+    document.getElementById('aiAreaUnitSelect')?.value ??
+    document.getElementById('aiAreaUnit')?.value ??
+    ''
+  ).toLowerCase().trim();
 
-  const rawUnit = (
-    document.getElementById('aiAreaUnitSelect')?.value ||
-    document.getElementById('aiAreaUnit')?.value ||
-    'm2'
-  ).toLowerCase();
-
-  let areaUnit = 'm2';
-  let areaSqm = areaValue;
-  if (rawUnit.includes('sot') || rawUnit === 'ar') {
+  let areaUnit = rawUnit;
+  let areaSqm = null;
+  if (areaValue && ['m2', 'm?', 'sqm'].includes(rawUnit)) {
+    areaUnit = 'm2';
+    areaSqm = areaValue;
+  } else if (areaValue && (rawUnit.includes('sot') || rawUnit === 'ar')) {
     areaUnit = 'sotix';
     areaSqm = areaValue * 100;
-  } else if (rawUnit.includes('ga') || rawUnit.includes('ha') || rawUnit.includes('gektar')) {
+  } else if (areaValue && (rawUnit.includes('ga') || rawUnit.includes('ha') || rawUnit.includes('gektar'))) {
     areaUnit = 'gektar';
     areaSqm = areaValue * 10000;
   }
 
-  return {
-    plantName: customPlant,
-    conditionType,
-    conditionLabel,
-    areaValue,
-    areaUnit,
-    areaSqm,
-  };
+  return { plantName: customPlant, conditionType, conditionLabel, areaValue, areaUnit, areaSqm };
 }
 
 function openScannerModal() {
@@ -1305,17 +1306,17 @@ function enhanceDiagnosisWithQuantities(data, containerEl) {
     banner.className =
       'mb-3 p-3 rounded-2xl bg-[#FBF7F0] border border-[#EADFCD] flex flex-wrap items-center justify-between gap-2 text-xs';
 
-    const sqmTxt = Number.isInteger(info.areaSqm)
-      ? info.areaSqm.toLocaleString('uz-UZ')
-      : info.areaSqm.toLocaleString('uz-UZ', { maximumFractionDigits: 1 });
+    const sqmTxt = Number(info.areaSqm) > 0
+      ? (Number.isInteger(info.areaSqm) ? info.areaSqm.toLocaleString('uz-UZ') : info.areaSqm.toLocaleString('uz-UZ', { maximumFractionDigits: 1 }))
+      : 'kiritilmagan';
 
     banner.innerHTML = `
       <div class="flex flex-wrap items-center gap-2 font-bold text-[#402022]">
         <span><i class="fa-solid fa-leaf text-[#FF6800]"></i> O‘simlik: <strong>${escapeScannerHtml(info.plantName || data?.crop || 'Rasmdan aniqlandi')}</strong></span>
-        <span>•</span>
-        <span><i class="fa-solid fa-house-chimney-window text-[#FF6800]"></i> Sharoit: <strong>${escapeScannerHtml(info.conditionLabel)}</strong></span>
-        <span>•</span>
-        <span><i class="fa-solid fa-ruler-combined text-[#FF6800]"></i> Maydon: <strong>${escapeScannerHtml(String(info.areaValue))} ${escapeScannerHtml(info.areaUnit)} (${sqmTxt} m²)</strong></span>
+        <span>·</span>
+        <span><i class="fa-solid fa-house-chimney-window text-[#FF6800]"></i> Sharoit: <strong>${escapeScannerHtml(info.conditionLabel || 'tanlanmagan')}</strong></span>
+        <span>·</span>
+        <span><i class="fa-solid fa-ruler-combined text-[#FF6800]"></i> Maydon: <strong>${escapeScannerHtml(Number(info.areaSqm) > 0 ? `${info.areaValue} ${info.areaUnit} (${sqmTxt} m²)` : 'tanlanmagan')}</strong></span>
       </div>
     `;
     containerEl.prepend(banner);
@@ -1328,6 +1329,14 @@ function enhanceDiagnosisWithQuantities(data, containerEl) {
       : Array.isArray(data?.treatments)
         ? data.treatments
         : [];
+
+  if (!info.conditionType || !(Number(info.areaSqm) > 0)) {
+    const contextNotice = document.createElement('div');
+    contextNotice.className = 'mt-3 p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold leading-relaxed';
+    contextNotice.textContent = 'Aniq preparat miqdori va suv sarfini hisoblash uchun sharoitni hamda maydon qiymati va birligini tanlang. Hozirgi xulosa faqat rasm va kiritilgan izohga asoslanadi.';
+    containerEl.appendChild(contextNotice);
+    return;
+  }
 
   if (!recs.length || containerEl.querySelector('#aiCalculatedDosageList')) return;
 
@@ -1528,13 +1537,11 @@ async function analyzePlantAI() {
   }
 
   const enrichedNotes = [
-    plotInfo.plantName ? `O'simlik nomi: ${plotInfo.plantName}` : '',
-    `Sharoit: ${plotInfo.conditionLabel}`,
-    `Maydon: ${plotInfo.areaValue} ${plotInfo.areaUnit} (${plotInfo.areaSqm} m²)`,
-    rawNotes ? `Qo'shimcha izoh: ${rawNotes}` : '',
-  ]
-    .filter(Boolean)
-    .join(' | ');
+    plotInfo.plantName ? `O‘simlik nomi: ${plotInfo.plantName}` : '',
+    plotInfo.conditionLabel ? `Sharoit: ${plotInfo.conditionLabel}` : '',
+    plotInfo.areaSqm ? `Maydon: ${plotInfo.areaValue} ${plotInfo.areaUnit} (${plotInfo.areaSqm} m²)` : '',
+    rawNotes ? `Qo‘shimcha izoh: ${rawNotes}` : '',
+  ].filter(Boolean).join(' | ');
 
   if (btn) {
     btn.disabled = true;
@@ -1542,10 +1549,13 @@ async function analyzePlantAI() {
   }
   if (output) {
     output.classList.remove('hidden');
+    const contextText = plotInfo.conditionType && plotInfo.areaSqm
+      ? `Sharoit va ${plotInfo.areaSqm.toLocaleString('uz-UZ')} m² maydon bilan`
+      : 'Kiritilgan rasm va izoh asosida';
     output.innerHTML = `
       <div class="flex items-center justify-center gap-2 py-6 text-[#402022] font-bold bg-white/95 rounded-2xl border border-[#EADFCD]">
         <i class="fa-solid fa-microscope fa-bounce text-[#FF6800] text-lg"></i>
-        <span>${uploadedLeafImages.length} ta rasm va ${plotInfo.areaSqm} m² maydon asosida AI Agronom hisoblamoqda...</span>
+        <span>${uploadedLeafImages.length} ta rasm ${contextText} AI Agronom tomonidan tahlil qilinmoqda...</span>
       </div>
     `;
   }
