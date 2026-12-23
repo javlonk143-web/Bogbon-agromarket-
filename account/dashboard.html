@@ -2276,9 +2276,14 @@
 
             let tgErrorMsg = '';
             try {
+                const { data: sessionData } = await sb.auth.getSession();
+                const accessToken = sessionData?.session?.access_token || '';
                 const tgRes = await fetch('/api/admin/dashboard', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: 'Bearer ' + accessToken
+                    },
                     body: JSON.stringify({
                         action: 'notify_telegram',
                         order_id: createdOrder.id

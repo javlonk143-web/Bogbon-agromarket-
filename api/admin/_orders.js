@@ -1,7 +1,7 @@
 // api/admin/_orders.js
 // Bogbon Admin — Buyurtmalar boshqaruvi, tafsilotlar, holatlar tarixi, ombor va to'lovlar API (ESM)
 
-import { verifyAdminRequest, writeAuditLog } from "./_auth.js";
+import { getSupabaseServerConfig, verifyAdminRequest, writeAuditLog } from "./_auth.js";
 import { handleMyOrders } from "../../lib/orders/my-orders.js";
 
 const VALID_STATUSES = ["new", "confirmed", "processing", "shipped", "delivered", "cancelled"];
@@ -96,35 +96,40 @@ export default async function handler(req, res) {
 
   // Mijoz saytdan buyurtma berganda Telegramga yuborish (admin login talab qilmaydi, bazadagi buyurtmani tekshiradi)
   if (req.method === "POST" && body.action === "notify_telegram") {
+    let claimFilter = "";
+    let telegramSent = false;
     try {
       const botToken = String(process.env.TELEGRAM_BOT_TOKEN || "").trim();
       const chatId = String(process.env.TELEGRAM_CHAT_ID || "").trim();
+      if (!botToken || !chatId) {
+        return res.status(503).json({ ok: false, error: "Telegram bot sozlamalari topilmadi." });
+      }
+
+      const { supabaseUrl, serviceRoleKey } = getSupabaseServerConfig();
+      if (!supabaseUrl || !serviceRoleKey) {
+        return res.status(503).json({ ok: false, error: "Serverda Supabase muhit o‘zgaruvchilari sozlanmagan." });
+      }
+
+      const authHeader = req.headers.authorization || "";
+      const accessToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+      if (!accessToken) {
+        return res.status(401).json({ ok: false, error: "Buyurtmani tasdiqlash uchun akkauntga kiring." });
+      }
+
+      const userRes = await fetch(`${supabaseUrl}/auth/v1/user`, {
+        headers: { apikey: serviceRoleKey, Authorization: `Bearer ${accessToken}` },
+      });
+      if (!userRes.ok) {
+        return res.status(401).json({ ok: false, error: "Akkaunt sessiyasi tugagan. Qayta kiring." });
+      }
+      const authUser = await userRes.json();
+
       const rawOrderId = body.order_id;
       const orderId =
         rawOrderId !== undefined && rawOrderId !== null ? String(rawOrderId).trim() : "";
 
-      if (!orderId) {
+      if (!orderId || orderId.length > 128) {
         return res.status(400).json({ ok: false, error: "order_id yuborilmadi." });
-      }
-
-      if (!botToken || !chatId) {
-        return res.status(500).json({
-          ok: false,
-          skipped: true,
-          error: "TELEGRAM_BOT_TOKEN yoki TELEGRAM_CHAT_ID sozlanmagan.",
-        });
-      }
-
-      const supabaseUrl = String(
-        process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || ""
-      ).trim();
-      const serviceRoleKey = String(process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
-
-      if (!supabaseUrl || !serviceRoleKey) {
-        return res.status(500).json({
-          ok: false,
-          error: "Serverda Supabase muhit o‘zgaruvchilari sozlanmagan.",
-        });
       }
 
       const srvHeaders = {
@@ -134,7 +139,7 @@ export default async function handler(req, res) {
       };
 
       const ordRes = await fetch(
-        `${supabaseUrl}/rest/v1/orders?id=eq.${encodeURIComponent(orderId)}&select=*&limit=1`,
+        `${supabaseUrl}/rest/v1/orders?id=eq.${encodeURIComponent(orderId)}&user_id=eq.${encodeURIComponent(authUser.id)}&select=*&limit=1`,
         { headers: srvHeaders }
       );
 
@@ -151,6 +156,40 @@ export default async function handler(req, res) {
       if (!ord) {
         return res.status(404).json({ ok: false, error: "Buyurtma topilmadi." });
       }
+
+      if (ord.telegram_notified_at) {
+        return res.status(409).json({ ok: false, error: "Bu buyurtma Telegramga avval yuborilgan." });
+      }
+
+      const existingClaim = ord.telegram_notification_claimed_at;
+      const existingClaimTime = existingClaim ? Date.parse(existingClaim) : NaN;
+      if (Number.isFinite(existingClaimTime) && Date.now() - existingClaimTime < 10 * 60 * 1000) {
+        return res.status(409).json({ ok: false, error: "Telegram xabari yuborilmoqda. Birozdan keyin qayta tekshiring." });
+      }
+
+      const claimedAt = new Date().toISOString();
+      const claimPredicate = existingClaim
+        ? `telegram_notification_claimed_at=eq.${encodeURIComponent(existingClaim)}`
+        : "telegram_notification_claimed_at=is.null";
+      const claimRes = await fetch(
+        `${supabaseUrl}/rest/v1/orders?id=eq.${encodeURIComponent(orderId)}&user_id=eq.${encodeURIComponent(authUser.id)}&telegram_notified_at=is.null&${claimPredicate}`,
+        {
+          method: "PATCH",
+          headers: { ...srvHeaders, Prefer: "return=representation" },
+          body: JSON.stringify({ telegram_notification_claimed_at: claimedAt }),
+        }
+      );
+      if (!claimRes.ok) {
+        return res.status(503).json({
+          ok: false,
+          error: "Telegram xabari uchun Supabase migrationni qo‘llang va qayta urinib ko‘ring.",
+        });
+      }
+      const claimedRows = await claimRes.json().catch(() => []);
+      if (!Array.isArray(claimedRows) || claimedRows.length === 0) {
+        return res.status(409).json({ ok: false, error: "Bu buyurtma Telegramga avval yuborilgan." });
+      }
+      claimFilter = `id=eq.${encodeURIComponent(orderId)}&user_id=eq.${encodeURIComponent(authUser.id)}&telegram_notification_claimed_at=eq.${encodeURIComponent(claimedAt)}`;
 
       let itemsList = [];
       if (Array.isArray(ord.items)) {
@@ -232,6 +271,14 @@ export default async function handler(req, res) {
 
       const tgData = await tgRes.json().catch(() => ({}));
       if (!tgRes.ok || !tgData?.ok) {
+        if (claimFilter) {
+          await fetch(`${supabaseUrl}/rest/v1/orders?${claimFilter}`, {
+            method: "PATCH",
+            headers: srvHeaders,
+            body: JSON.stringify({ telegram_notification_claimed_at: null }),
+          }).catch(() => {});
+          claimFilter = "";
+        }
         return res.status(502).json({
           ok: false,
           error: tgData?.description || `Telegram API xatosi (${tgRes.status})`,
@@ -239,8 +286,24 @@ export default async function handler(req, res) {
         });
       }
 
+      telegramSent = true;
+      await fetch(`${supabaseUrl}/rest/v1/orders?${claimFilter}`, {
+        method: "PATCH",
+        headers: srvHeaders,
+        body: JSON.stringify({ telegram_notified_at: new Date().toISOString(), telegram_notification_claimed_at: null }),
+      }).catch((err) => console.error("Telegram xabari yuborildi, lekin Supabase holatini saqlab bo‘lmadi:", err));
       return res.status(200).json({ ok: true, telegram: tgData });
     } catch (err) {
+      if (claimFilter && !telegramSent) {
+        const { supabaseUrl, serviceRoleKey } = getSupabaseServerConfig();
+        if (supabaseUrl && serviceRoleKey) {
+          await fetch(`${supabaseUrl}/rest/v1/orders?${claimFilter}`, {
+            method: "PATCH",
+            headers: getAdminHeaders(serviceRoleKey),
+            body: JSON.stringify({ telegram_notification_claimed_at: null }),
+          }).catch(() => {});
+        }
+      }
       return res.status(500).json({
         ok: false,
         error: String(err?.message || "Telegram xabar yuborishda server xatosi."),

@@ -136,6 +136,58 @@
             opacity: 1;
             transform: scale(1);
         }
+        .hero-produce-burst {
+            position: absolute;
+            right: 4%;
+            bottom: 7%;
+            z-index: 2;
+            width: 138px;
+            height: 118px;
+            pointer-events: none;
+            filter: drop-shadow(0 8px 12px rgba(15, 23, 42, .22));
+        }
+        .hero-produce-basket {
+            position: absolute;
+            right: 8px;
+            bottom: 0;
+            font-size: 54px;
+            line-height: 1;
+            animation: basket-bob 2.4s ease-in-out infinite;
+        }
+        .hero-produce-fruit {
+            position: absolute;
+            right: 22px;
+            bottom: 34px;
+            font-size: 25px;
+            line-height: 1;
+            opacity: 0;
+            animation: fruit-burst 3.4s cubic-bezier(.2,.72,.22,1) infinite;
+        }
+        .hero-produce-fruit:nth-child(1) { --fruit-x: -74px; --fruit-y: -60px; --fruit-r: -34deg; animation-delay: -.2s; }
+        .hero-produce-fruit:nth-child(2) { --fruit-x: -37px; --fruit-y: -83px; --fruit-r: 22deg; animation-delay: -.9s; }
+        .hero-produce-fruit:nth-child(3) { --fruit-x: 0px; --fruit-y: -71px; --fruit-r: 31deg; animation-delay: -1.6s; }
+        .hero-produce-fruit:nth-child(4) { --fruit-x: 31px; --fruit-y: -52px; --fruit-r: -28deg; animation-delay: -2.3s; }
+        @keyframes fruit-burst {
+            0%, 100% { opacity: 0; transform: translate(0, 18px) scale(.35) rotate(0); }
+            12% { opacity: 1; }
+            54% { opacity: 1; transform: translate(var(--fruit-x), var(--fruit-y)) scale(1) rotate(var(--fruit-r)); }
+            76% { opacity: 0; transform: translate(calc(var(--fruit-x) * 1.15), calc(var(--fruit-y) + 16px)) scale(.82) rotate(calc(var(--fruit-r) * 1.4)); }
+        }
+        @keyframes basket-bob {
+            0%, 100% { transform: rotate(-2deg) translateY(0); }
+            50% { transform: rotate(2deg) translateY(-4px); }
+        }
+        @media (max-width: 639px) {
+            .hero-produce-burst { right: 1%; bottom: 7%; transform: scale(.76); transform-origin: bottom right; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-produce-fruit { animation: none; opacity: 1; transform: none; }
+            .hero-produce-fruit:nth-child(1) { right: 74px; bottom: 56px; }
+            .hero-produce-fruit:nth-child(2) { right: 47px; bottom: 75px; }
+            .hero-produce-fruit:nth-child(3) { right: 19px; bottom: 72px; }
+            .hero-produce-fruit:nth-child(4) { right: -2px; bottom: 49px; }
+            .hero-produce-basket { animation: none; }
+        }
         @keyframes heroTextFade {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
@@ -333,6 +385,13 @@
                     <div class="lg:col-span-7 hero-agro-card flex flex-col justify-between shadow-sm" id="heroBannerSlider">
                         <div id="heroSlidesWrapper" class="absolute inset-0 z-0 overflow-hidden"></div>
                         <div class="hero-agro-overlay absolute inset-0 z-[1]"></div>
+                        <div class="hero-produce-burst" aria-hidden="true">
+                            <span class="hero-produce-fruit">🍎</span>
+                            <span class="hero-produce-fruit">🍊</span>
+                            <span class="hero-produce-fruit">🍐</span>
+                            <span class="hero-produce-fruit">🍇</span>
+                            <span class="hero-produce-basket">🧺</span>
+                        </div>
 
                         <div class="relative z-10 flex-1 flex items-center p-5 sm:p-7">
                             <div id="heroTextContainer" class="max-w-xl space-y-2"></div>
@@ -558,6 +617,17 @@
                     <option value="price_asc" data-i18n="sort_asc">Narxi: Arzondan qimmatga</option>
                     <option value="price_desc" data-i18n="sort_desc">Narxi: Qimmatdan arzonga</option>
                 </select>
+            </div>
+
+            <div id="catalogFeedFilters" class="flex items-center gap-2 overflow-x-auto pb-0.5" aria-label="Mahsulot bo‘limlari">
+                <button type="button" data-catalog-feed="all" aria-pressed="true" onclick="selectCatalogFeed('all')" data-i18n="feed_all"
+                        class="catalog-feed-btn shrink-0 px-3.5 py-2 rounded-xl bg-[#198754] text-white text-xs font-extrabold shadow-sm transition">Barchasi</button>
+                <button type="button" data-catalog-feed="featured" aria-pressed="false" onclick="selectCatalogFeed('featured')" data-i18n="feed_featured"
+                        class="catalog-feed-btn shrink-0 px-3.5 py-2 rounded-xl bg-white border border-[#E2E8E2] text-[#202820] text-xs font-extrabold hover:border-[#198754] transition">Tavsiya etilganlar</button>
+                <button type="button" data-catalog-feed="sale" aria-pressed="false" onclick="selectCatalogFeed('sale')" data-i18n="feed_sale"
+                        class="catalog-feed-btn shrink-0 px-3.5 py-2 rounded-xl bg-white border border-[#E2E8E2] text-[#202820] text-xs font-extrabold hover:border-[#198754] transition">Aksiyalar</button>
+                <button type="button" data-catalog-feed="new" aria-pressed="false" onclick="selectCatalogFeed('new')" data-i18n="feed_new"
+                        class="catalog-feed-btn shrink-0 px-3.5 py-2 rounded-xl bg-white border border-[#E2E8E2] text-[#202820] text-xs font-extrabold hover:border-[#198754] transition">Yangi</button>
             </div>
 
             <!-- FILTR PANELI: 6 OTA KATEGORIYA (DEMO KATEGORIYALARSIZ) -->
@@ -792,12 +862,13 @@
                     <input type="text" id="custName" placeholder="Ismingiz" class="px-3 py-2.5 rounded-xl border border-[#E2E8E2] bg-white text-xs font-semibold outline-none focus:border-[#198754]">
                     <input type="tel" id="custPhone" placeholder="+998 90 123 45 67" class="px-3 py-2.5 rounded-xl border border-[#E2E8E2] bg-white text-xs font-semibold outline-none focus:border-[#198754]">
                 </div>
+                <input type="text" id="custAddress" placeholder="Yetkazib berish manzili (ixtiyoriy)" class="w-full px-3 py-2.5 rounded-xl border border-[#E2E8E2] bg-white text-xs font-semibold outline-none focus:border-[#198754]">
                 <div class="grid grid-cols-2 gap-2.5 mt-2">
                     <button type="button" id="btnOrderTelegram" onclick="window.handleBogbonCheckout?.('telegram')" class="w-full h-11 rounded-xl bg-[#0088cc] hover:bg-[#0070a8] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
-                        <i class="fa-brands fa-telegram"></i> <span>Telegram</span>
+                        <i class="fa-solid fa-bag-shopping"></i> <span>Buyurtma berish</span>
                     </button>
                     <button type="button" id="btnOrderSite" onclick="window.handleBogbonCheckout?.('site')" class="w-full h-11 rounded-xl bg-[#198754] hover:bg-[#126B43] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
-                        <i class="fa-solid fa-bag-shopping"></i> <span>Sayt orqali</span>
+                        <i class="fa-regular fa-user"></i> <span>Kabinetga o‘tish</span>
                     </button>
                 </div>
             </div>
@@ -1057,6 +1128,9 @@
 
             if (typeof window.switchCatalogTab === 'function') {
                 window.switchCatalogTab(parentKey);
+            }
+            if (typeof window.selectCatalogFeed === 'function') {
+                window.selectCatalogFeed('all');
             }
             const drawer = document.getElementById('catalogFilterDrawer');
             if (drawer) drawer.classList.remove('hidden');

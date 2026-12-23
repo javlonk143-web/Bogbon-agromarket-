@@ -1,5 +1,61 @@
 // api/diagnose.js — Bog'bon Agromarket AI Diagnostika (O'simlik, Sharoit, Maydon & Aniq Miqdor Hisobi)
 import { AGRONOMIC_KB, getRelevantKnowledgeBase } from './knowledge-base.js';
+import { createHash } from 'node:crypto';
+
+const diagnoseRateWindows = globalThis.__bogbonDiagnoseRateWindows || new Map();
+globalThis.__bogbonDiagnoseRateWindows = diagnoseRateWindows;
+
+function consumeLocalDiagnoseRateLimit(req) {
+  const now = Date.now();
+  const windowMs = 5 * 60 * 1000;
+  const forwarded = req.headers?.['x-vercel-forwarded-for'] || req.headers?.['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown';
+  const key = String(forwarded).split(',')[0].trim().slice(0, 96) || 'unknown';
+  const current = diagnoseRateWindows.get(key);
+  if (!current || now - current.startedAt >= windowMs) {
+    diagnoseRateWindows.set(key, { startedAt: now, count: 1 });
+    if (diagnoseRateWindows.size > 5000) {
+      for (const [oldKey, value] of diagnoseRateWindows) {
+        if (now - value.startedAt >= windowMs) diagnoseRateWindows.delete(oldKey);
+      }
+      while (diagnoseRateWindows.size > 5000) {
+        diagnoseRateWindows.delete(diagnoseRateWindows.keys().next().value);
+      }
+    }
+    return 0;
+  }
+  if (current.count >= 5) return Math.ceil((windowMs - (now - current.startedAt)) / 1000);
+  current.count += 1;
+  return 0;
+}
+
+async function consumeDiagnoseRateLimit(req) {
+  const forwarded = req.headers?.['x-vercel-forwarded-for'] || req.headers?.['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown';
+  const ip = String(forwarded).split(',')[0].trim().slice(0, 96) || 'unknown';
+  const rateKey = 'diagnose:' + createHash('sha256').update(ip).digest('hex');
+  const supabaseUrl = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (supabaseUrl && serviceRoleKey) {
+    try {
+      const response = await fetch(`${supabaseUrl}/rest/v1/rpc/consume_api_rate_limit`, {
+        method: 'POST',
+        headers: {
+          apikey: serviceRoleKey,
+          Authorization: 'Bearer ' + serviceRoleKey,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ p_rate_key: rateKey, p_limit: 5, p_window_seconds: 300 }),
+      });
+      if (response.ok) {
+        const data = await response.json();
+        const row = Array.isArray(data) ? data[0] : data;
+        return row?.allowed ? 0 : Math.max(1, Number(row?.retry_after) || 300);
+      }
+    } catch (_) {}
+  }
+
+  return consumeLocalDiagnoseRateLimit(req);
+}
 
 function getWordRoots(text) {
   return String(text || '')
@@ -372,23 +428,44 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  const retryAfter = await consumeDiagnoseRateLimit(req);
+  if (retryAfter > 0) {
+    res.setHeader?.('Retry-After', String(retryAfter));
+    return res.status(429).json({ error: 'Juda ko‘p so‘rov yuborildi. Biroz kutib qayta urinib ko‘ring.' });
+  }
+
   try {
     const body = req.body || {};
+    const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+    const ADMIN_ID = process.env.TELEGRAM_ADMIN_ID || process.env.TELEGRAM_CHAT_ID;
     if (body?.action === 'order_smeta' && body?.telegramOrderMessage) {
-      if (BOT_TOKEN && ADMIN_ID) {
-        await fetchWithTimeout(
+      const clientName = String(body.clientName || '').trim().slice(0, 120);
+      const clientPhone = String(body.clientPhone || '').trim().slice(0, 40);
+      if (clientName.length < 2 || clientPhone.replace(/\D/g, '').length < 9) {
+        return res.status(400).json({ ok: false, error: 'Ism va to‘g‘ri telefon raqami kerak.' });
+      }
+      if (!BOT_TOKEN || !ADMIN_ID) {
+        return res.status(503).json({ ok: false, error: 'Telegram bot sozlamalari topilmadi.' });
+      }
+
+      const message = String(body.telegramOrderMessage)
+        .replace(/<[^>]*>/g, '')
+        .slice(0, 3900);
+      const tgResponse = await fetchWithTimeout(
           `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               chat_id: ADMIN_ID,
-              text: String(body.telegramOrderMessage).slice(0, 4050),
-              parse_mode: 'HTML',
+              text: message,
             }),
           },
           3500
         );
+      const tgData = await tgResponse.json().catch(() => ({}));
+      if (!tgResponse.ok || !tgData?.ok) {
+        return res.status(502).json({ ok: false, error: tgData?.description || 'Telegramga yuborib bo‘lmadi.' });
       }
       return res.status(200).json({ ok: true, sent: true });
     }
@@ -443,6 +520,10 @@ export default async function handler(req, res) {
     if (parsedImages.length === 0) {
       return res.status(400).json({ error: 'Kamida 1 ta rasm yuboring' });
     }
+    const encodedImageLength = parsedImages.reduce((total, image) => total + image.base64.length, 0);
+    if (encodedImageLength > 8 * 1024 * 1024) {
+      return res.status(413).json({ error: 'Rasmlarning umumiy hajmi 8 MB dan oshmasligi kerak.' });
+    }
 
     const GEMINI_API_KEY =
       process.env.GEMINI_API_KEY ||
@@ -450,9 +531,6 @@ export default async function handler(req, res) {
       process.env.GEMINI_KEY;
     const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
     const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY || process.env.CLAUDE_API_KEY;
-
-    const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-    const ADMIN_ID = process.env.TELEGRAM_ADMIN_ID || process.env.TELEGRAM_CHAT_ID;
 
     const searchContextText = [cleanPlantName, cleanConditionLabel, notes].filter(Boolean).join(' ');
     const relevantKB = getRelevantKnowledgeBase(searchContextText);

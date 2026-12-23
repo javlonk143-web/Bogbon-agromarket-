@@ -126,9 +126,11 @@
     // 2. "TELEGRAM ORQALI" — ism va telefon raqam majburiy
     const nameEl = document.getElementById("custName");
     const phoneEl = document.getElementById("custPhone");
+    const addressEl = document.getElementById("custAddress");
 
     let name = nameEl ? nameEl.value.trim() : "";
     let phone = phoneEl ? phoneEl.value.trim() : "";
+    const address = addressEl ? addressEl.value.trim() : "";
 
     if (!nameEl && !name) {
       const enteredName = prompt("Buyurtma uchun ismingizni kiriting:");
@@ -142,7 +144,7 @@
     }
 
     if (!name && !phone) {
-      alert("Telegram orqali buyurtma berish uchun ism va telefon raqamingizni kiriting.");
+      alert("Buyurtma berish uchun ism va telefon raqamingizni kiriting.");
       nameEl?.focus();
       return;
     }
@@ -158,10 +160,8 @@
       alert("Iltimos, telefon raqamingizni to‘liq kiriting (masalan: +998 90 123 45 67).");
       phoneEl?.focus();
       return;
-      if (window.BogbonAuth?.normalizePhone) {
-    phone = window.BogbonAuth.normalizePhone(phone);
-}
     }
+    if (window.BogbonAuth?.normalizePhone) phone = window.BogbonAuth.normalizePhone(phone);
 
     if (!client) {
       alert("Tizim bilan aloqa (Supabase) topilmadi. Sahifani yangilab ko‘ring.");
@@ -171,9 +171,21 @@
     setBtnLoading("telegram", true);
     try {
       let user = null;
+      let accessToken = "";
       if (client.auth?.getSession) {
         const { data: sessionData } = await client.auth.getSession();
         user = sessionData?.session?.user || null;
+        accessToken = sessionData?.session?.access_token || "";
+      }
+
+      if (!user?.id || !accessToken) {
+        ensureV2CartSynced(items);
+        try {
+          localStorage.setItem("bogbon_pending_checkout", "1");
+          localStorage.setItem("bogbon_open_cart", "1");
+        } catch (_) {}
+        window.location.href = "/account/login.html?redirect=/account/dashboard.html%23cart";
+        return;
       }
 
       const normalizedItems = items.map((it) => {
@@ -196,9 +208,11 @@
       const { data: createdOrder, error } = await client
         .from("orders")
         .insert({
-          user_id: user?.id || null,
+          user_id: user.id,
           customer_name: name,
           customer_phone: phone,
+          shipping_address: address || null,
+          region: address || null,
           status: "new",
           payment_status: "pending",
           payment_method: "cash",
@@ -206,7 +220,7 @@
           total_amount: totalAmount,
           items: normalizedItems,
         })
-        .select("id")
+        .select("id,order_number")
         .single();
 
       if (error || !createdOrder?.id) {
@@ -220,7 +234,10 @@
       try {
         tgRes = await fetch("/api/admin/dashboard", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + accessToken,
+          },
           body: JSON.stringify({
             action: "notify_telegram",
             order_id: createdOrder.id,
@@ -232,9 +249,12 @@
       }
 
       clearBogbonCart();
+      if (nameEl) nameEl.value = "";
+      if (phoneEl) phoneEl.value = "";
+      if (addressEl) addressEl.value = "";
 
       if (tgRes?.ok && tgJson?.ok) {
-        alert("Buyurtmangiz qabul qilindi va Telegram orqali yuborildi!");
+        alert("Buyurtma " + (createdOrder.order_number || "") + " qabul qilindi, akkauntga saqlandi va Telegram botga yuborildi!");
       } else {
         const reason =
           tgJson?.error ||

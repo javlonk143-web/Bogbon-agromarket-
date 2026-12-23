@@ -648,6 +648,30 @@
 
   window.BogbonFavorites = BogbonFavorites;
 
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-fav-btn]');
+    if (!button) return;
+    event.preventDefault();
+    event.stopPropagation();
+
+    const id = String(button.getAttribute('data-fav-btn') || '').trim();
+    const product = findGlobalProductById(id);
+    if (!product) {
+      if (typeof window.showToast === 'function') window.showToast('Mahsulot topilmadi. Katalogni yangilang.');
+      return;
+    }
+
+    BogbonFavorites.toggle(product).then((result) => {
+      updateHeartButtons(result.items);
+      if (typeof window.showToast === 'function') {
+        window.showToast(result.added ? 'Mahsulot sevimlilarga qo‘shildi' : 'Sevimlilardan olib tashlandi');
+      }
+    }).catch((error) => {
+      console.error('[BogbonFavorites] toggle xatosi:', error);
+      if (typeof window.showToast === 'function') window.showToast('Sevimlilarni saqlashda xatolik yuz berdi.');
+    });
+  }, true);
+
   function renderAllFavoritesContainers() {
     const dashEl = document.getElementById('dashFavoritesList');
     if (dashEl) renderFavoritesInto(dashEl);

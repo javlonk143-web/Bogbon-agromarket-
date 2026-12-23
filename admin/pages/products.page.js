@@ -825,6 +825,7 @@
 
             <section class="prd-card">
               <h3 class="prd-section-title">E. Saytda ko‘rinishi va SEO</h3>
+              <p class="prd-hint">Tavsiya va Yangi bo‘limlari belgilarga qarab, Aksiyalar bo‘limi esa chegirmali narx asosida Supabase’dan avtomatik yangilanadi.</p>
               <div class="prd-form-grid-2">
                 <div class="prd-field">
                   <label class="prd-label" for="prdStatus">Saytga chiqarish holati</label>

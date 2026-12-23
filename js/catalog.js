@@ -9,6 +9,7 @@ let DB_PRODUCTS = [];
 let catalogCategory = 'Barchasi';
 let catalogSearch = '';
 let sortMode = 'default';
+let catalogFeedFilter = 'all';
 let visibleLimit = typeof PAGE_SIZE !== 'undefined' ? PAGE_SIZE : 24;
 let cart = JSON.parse(localStorage.getItem('bogbon_cart_v2') || '[]');
 let _supabaseSyncInFlight = null;
@@ -116,15 +117,18 @@ function rebuildBucketsFromSupabase(products, categories) {
     const normalizedProducts = [];
 
     (products || []).forEach((row, idx) => {
-        if (row.is_active === false) return;
+        if (row.is_active === false || ['inactive', 'archived', 'hidden'].includes(String(row.status || '').toLowerCase())) return;
         const name = String(row.name || row.title || '').trim();
         if (!name) return;
 
         const catObj = row.category_id ? catById.get(String(row.category_id)) : null;
         const categoryName = String(row.category || catObj?.name || 'Boshqa').trim();
         const tab = resolveProductTab(row, catById);
-        const priceNum = parseSupabaseRowPrice(row);
-        const oldPriceNum = parseSupabaseOldPrice(row, priceNum);
+        const basePriceNum = parseSupabaseRowPrice(row);
+        const discountPriceNum = parseNumericPrice(row.discount_price);
+        const hasDiscount = discountPriceNum > 0 && basePriceNum > discountPriceNum;
+        const priceNum = hasDiscount ? discountPriceNum : basePriceNum;
+        const oldPriceNum = hasDiscount ? basePriceNum : parseSupabaseOldPrice(row, priceNum);
         const unitLabel = String(row.unit || row.weight || 'dona').trim();
 
         const item = {
@@ -143,6 +147,9 @@ function rebuildBucketsFromSupabase(products, categories) {
             priceNum,
             price: priceNum,
             oldPriceNum,
+            discountPriceNum: hasDiscount ? discountPriceNum : 0,
+            isFeatured: Boolean(row.is_featured),
+            isSale: hasDiscount,
             isNew: Boolean(row.is_new),
             desc: row.description || row.desc || '',
             desc_ru: row.description_ru || '',
@@ -193,6 +200,7 @@ async function syncProductsFromSupabase(notify = false) {
             if (!client) {
                 throw new Error("Supabase ulanishi topilmadi (window.supabaseClient yo'q)");
             }
+            bindProductRealtime(client);
 
             const [{ data: prodRows, error: prodError }, { data: catRows, error: catError }] = await Promise.all([
                 client.from('products').select('*'),
@@ -245,6 +253,22 @@ async function syncProductsFromSupabase(notify = false) {
     })();
 
     return _supabaseSyncInFlight;
+}
+
+let productRealtimeRefreshTimer = null;
+function bindProductRealtime(client) {
+    if (!client?.channel || window._bogbonProductsRealtimeBound) return;
+    window._bogbonProductsRealtimeBound = true;
+    client.channel('public:products-live')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => {
+            clearTimeout(productRealtimeRefreshTimer);
+            productRealtimeRefreshTimer = setTimeout(() => syncProductsFromSupabase(false), 180);
+        })
+        .subscribe((status) => {
+            if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+                window._bogbonProductsRealtimeBound = false;
+            }
+        });
 }
 
 function getActiveDataSource(tab = catalogTab) {
@@ -404,8 +428,16 @@ function renderCatalogCategories() {
 
 function selectCatalogCategory(cat) {
     catalogCategory = cat;
+    catalogFeedFilter = 'all';
     visibleLimit = typeof PAGE_SIZE !== 'undefined' ? PAGE_SIZE : 24;
     renderCatalogCategories();
+    renderCatalogGrid();
+}
+
+function selectCatalogFeed(feed) {
+    const allowed = ['all', 'featured', 'sale', 'new'];
+    catalogFeedFilter = allowed.includes(feed) ? feed : 'all';
+    visibleLimit = typeof PAGE_SIZE !== 'undefined' ? PAGE_SIZE : 24;
     renderCatalogGrid();
 }
 
@@ -444,6 +476,7 @@ function resetCatalogFilters() {
     catalogTab = 'fertilizers';
     savedCatalogTab = 'fertilizers';
     sortMode = 'default';
+    catalogFeedFilter = 'all';
 
     const input = document.getElementById('catalogSearchInput');
     const topInput = document.getElementById('topNavbarSearchInput');
@@ -480,21 +513,38 @@ function renderCatalogGrid() {
         ? I18N[currentLang]
         : { showing_text: "Ko‘rsatilmoqda", items_word: "ta" };
 
+    const titleEl = document.getElementById('catalogViewTitle');
+    const titleKey = catalogFeedFilter === 'all' ? 'title_' + catalogTab : 'feed_' + catalogFeedFilter;
+    const titleText = dict[titleKey] || dict.feed_all;
+    if (titleEl && titleText) titleEl.textContent = titleText;
+
     const isGlobalSearch = Boolean(catalogSearch && catalogSearchAll);
-    const source = isGlobalSearch ? DB_PRODUCTS : getActiveDataSource();
+    const useGlobalSource = isGlobalSearch || catalogFeedFilter !== 'all';
+    const source = useGlobalSource ? DB_PRODUCTS : getActiveDataSource();
     const catNorm = normalizeName(catalogCategory);
 
     let filtered = source.filter(item => {
-        const okCat = isGlobalSearch || catalogCategory === 'Barchasi' || normalizeName(item.category) === catNorm;
+        const okCat = useGlobalSource || catalogCategory === 'Barchasi' || normalizeName(item.category) === catNorm;
         const okSearch = !catalogSearch || (typeof window.smartMatchProduct === 'function' ? window.smartMatchProduct(item, catalogSearch) : true);
         const okPrice = sortMode !== 'priced_only' || Number(item.priceNum || 0) > 0;
-        return okCat && okSearch && okPrice;
+        const okFeed = catalogFeedFilter === 'all'
+            || (catalogFeedFilter === 'featured' && item.isFeatured)
+            || (catalogFeedFilter === 'sale' && (item.isSale || Number(item.oldPriceNum || 0) > Number(item.priceNum || 0)))
+            || (catalogFeedFilter === 'new' && item.isNew);
+        return okCat && okSearch && okPrice && okFeed;
     });
 
     if (sortMode === 'price_asc') filtered = [...filtered].sort((a, b) => (Number(a.priceNum) || 999999999) - (Number(b.priceNum) || 999999999));
     else if (sortMode === 'price_desc') filtered = [...filtered].sort((a, b) => (Number(b.priceNum) || 0) - (Number(a.priceNum) || 0));
 
-    if (resetLink) resetLink.classList.toggle('hidden', catalogCategory === 'Barchasi' && !catalogSearch && sortMode === 'default');
+    if (resetLink) resetLink.classList.toggle('hidden', catalogCategory === 'Barchasi' && !catalogSearch && sortMode === 'default' && catalogFeedFilter === 'all');
+    document.querySelectorAll('[data-catalog-feed]').forEach((btn) => {
+        const active = btn.getAttribute('data-catalog-feed') === catalogFeedFilter;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.className = active
+            ? 'catalog-feed-btn shrink-0 px-3.5 py-2 rounded-xl bg-[#198754] text-white text-xs font-extrabold shadow-sm transition'
+            : 'catalog-feed-btn shrink-0 px-3.5 py-2 rounded-xl bg-white border border-[#E2E8E2] text-[#202820] text-xs font-extrabold hover:border-[#198754] transition';
+    });
 
     const visibleItems = filtered.slice(0, visibleLimit);
     const remaining = filtered.length - visibleItems.length;
@@ -524,6 +574,17 @@ function renderCatalogGrid() {
         const displayCat = typeof translateCategory === 'function' ? translateCategory(item.category) : item.category;
         const priceNum = Number(item.priceNum || 0);
         const oldPriceNum = Number(item.oldPriceNum || 0);
+        const isSale = Boolean(item.isSale) || oldPriceNum > priceNum;
+        const salePercent = isSale && oldPriceNum > priceNum
+            ? Math.round((1 - priceNum / oldPriceNum) * 100)
+            : 0;
+        const badgeLabel = item.isNew
+            ? (dict.badge_new || 'Yangi')
+            : isSale
+                ? '-' + salePercent + '%'
+                : item.isFeatured
+                    ? (dict.badge_featured || 'Tavsiya')
+                    : '';
         const unitText = item.unit || item.weight || 'dona';
         const displayPrice = priceNum > 0 ? `${priceNum.toLocaleString('uz-UZ')} so‘m` : 'Kelishiladi';
         const imgSrc = item.image_url ? safeEscapeHTML(item.image_url) : fallbackImg;
@@ -534,10 +595,8 @@ function renderCatalogGrid() {
             <article class="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-lg hover:border-[#FF6400]/50 transition-all duration-200 overflow-hidden flex flex-col justify-between group">
                 <div onclick="openProductDetail('${safeEscapeHTML(item.id)}', '${itemTab}')" class="cursor-pointer">
                     <div class="relative h-44 sm:h-48 w-full bg-slate-50 border-b border-slate-100 flex items-center justify-center p-2.5 overflow-hidden">
-                        <span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-[#FF6400] text-white text-[10px] font-extrabold shadow-xs">
-                            ${item.isNew ? 'Yangi' : (oldPriceNum > priceNum ? `-${Math.round((1 - priceNum / oldPriceNum) * 100)}%` : 'Yangi')}
-                        </span>
-                        <button type="button" onclick="event.stopPropagation(); showToast('Istaklarga qo‘shildi')" aria-label="Istaklarga"
+                        ${badgeLabel ? '<span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full ' + (isSale ? 'bg-[#E11D48]' : 'bg-[#FF6400]') + ' text-white text-[10px] font-extrabold shadow-xs">' + safeEscapeHTML(badgeLabel) + '</span>' : ''}
+                        <button type="button" data-fav-btn="${safeEscapeHTML(item.id)}" aria-pressed="false" onclick="event.stopPropagation()" aria-label="Istaklarga"
                                 class="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-white/95 hover:bg-rose-50 text-slate-500 hover:text-rose-500 border border-slate-200/80 flex items-center justify-center shadow-xs transition">
                             <i class="fa-regular fa-heart text-xs"></i>
                         </button>
@@ -595,6 +654,7 @@ function renderCatalogGrid() {
             </article>
         `;
     }).join('');
+    window.BogbonFavorites?.updateHeartButtons();
 }
 
 function openProductDetail(id, type) {
