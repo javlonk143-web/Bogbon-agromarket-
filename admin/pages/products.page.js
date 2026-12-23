@@ -551,10 +551,10 @@
           <section class="prd-card">
             ${
               loading
-                ? `<div style="padding:36px;text-align:center;color:#64748b;font-weight:700;">Mahsulotlar yuklanmoqda...</div>`
+                ? `<div style="padding:36px;text-align:center;color:#746767;font-weight:700;">Mahsulotlar yuklanmoqda...</div>`
                 : items.length === 0
-                ? `<div style="padding:36px;text-align:center;color:#64748b;">
-                     <strong style="display:block;color:#0f172a;margin-bottom:4px;">Mahsulotlar topilmadi</strong>
+                ? `<div style="padding:36px;text-align:center;color:#746767;">
+                     <strong style="display:block;color:#402022;margin-bottom:4px;">Mahsulotlar topilmadi</strong>
                      Tanlangan filter bo‘yicha mos mahsulot mavjud emas.
                    </div>`
                 : `
@@ -602,7 +602,7 @@
                           <td><strong>${formatPrice(p.price)}</strong></td>
                           <td>${
                             p.discount_price !== null && p.discount_price !== undefined
-                              ? `<span style="color:#16834a;font-weight:700;">${formatPrice(p.discount_price)}</span>`
+                              ? `<span style="color:#00774A;font-weight:700;">${formatPrice(p.discount_price)}</span>`
                               : "—"
                           }</td>
                           <td>${stockLabel}</td>
@@ -747,7 +747,7 @@
                 ${
                   formData.image_url
                     ? `<img src="${escapeHtml(formData.image_url)}" alt="Asosiy rasm" class="prd-main-preview" />`
-                    : `<div class="prd-main-preview" style="display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12px;">Rasm yo‘q</div>`
+                    : `<div class="prd-main-preview" style="display:flex;align-items:center;justify-content:center;color:#A39A97;font-size:12px;">Rasm yo‘q</div>`
                 }
                 <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:8px;">
                   <label class="prd-label">Asosiy mahsulot rasmi (JPG, PNG, WebP — max 5 MB)</label>
@@ -860,7 +860,7 @@
                 </div>
               </div>
 
-              <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid #f1f5f9;">
+              <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid #F6EFE3;">
                 <button id="prdCancelFormBtn" type="button" class="prd-btn">Bekor qilish</button>
                 <button type="submit" class="prd-btn prd-btn-primary" ${saving || uploadingImage ? "disabled" : ""}>
                   <i data-lucide="save" style="width:16px;height:16px;"></i>
@@ -889,7 +889,7 @@
               <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
                 ${
                   previewProduct.image_url
-                    ? `<img src="${escapeHtml(previewProduct.image_url)}" alt="" style="width:110px;height:110px;border-radius:12px;object-fit:cover;border:1px solid #e2e8f0;" />`
+                    ? `<img src="${escapeHtml(previewProduct.image_url)}" alt="" style="width:110px;height:110px;border-radius:12px;object-fit:cover;border:1px solid #EADFCD;" />`
                     : ""
                 }
                 <div style="flex:1;min-width:220px;font-size:13px;line-height:1.6;">
@@ -905,7 +905,7 @@
                   } • <span class="prd-badge ${st.cls}">${st.label}</span></div>
                 </div>
               </div>
-              <p style="margin:0;font-size:13px;color:#475569;line-height:1.5;">
+              <p style="margin:0;font-size:13px;color:#746767;line-height:1.5;">
                 ${escapeHtml(previewProduct.description || previewProduct.short_description || "Tavsif kiritilmagan.")}
               </p>
             </div>
@@ -921,7 +921,7 @@
               <h3 style="margin:0 0 8px;font-size:17px;font-weight:800;">
                 ${isDelete ? "Mahsulotni o‘chirishni tasdiqlang" : "Mahsulotni arxivlashni tasdiqlang"}
               </h3>
-              <p style="margin:0 0 18px;font-size:13px;color:#475569;line-height:1.5;">
+              <p style="margin:0 0 18px;font-size:13px;color:#746767;line-height:1.5;">
                 <strong>${escapeHtml(confirmDialog.product.name)}</strong> mahsulotini
                 ${
                   isDelete

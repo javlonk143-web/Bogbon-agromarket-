@@ -214,7 +214,7 @@ export function openOrderModal(detail) {
         <div>${itemsHtml || `<p style="font-size:13px; color:var(--bo-muted); margin:0;">Mahsulotlar topilmadi.</p>`}</div>
       </div>
 
-      <div class="bo-panel" style="background:rgba(20, 72, 53,0.03);">
+      <div class="bo-panel" style="background:rgba(64, 32, 34,0.03);">
         <h4 class="bo-panel-title"><i class="fa-solid fa-receipt"></i> Narxlar hisoboti</h4>
         <div class="bo-summary-row">
           <span>Mahsulotlar summasi</span>

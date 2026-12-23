@@ -424,9 +424,9 @@
 
       const c = this.draft.brand_colors;
       const colorFields = [
-        { key: "primary", label: "Asosiy yashil", hint: "Tugmalar, faol menyu va aksentlar." },
+        { key: "primary", label: "Asosiy rang", hint: "Tugmalar, faol menyu va aksentlar." },
         { key: "accent", label: "Yorqin aksent", hint: "Gradient va Dark mode highlight." },
-        { key: "forest_dark", label: "To‘q o‘rmon matni", hint: "Light mode yashil badj/matn kontrasti." },
+        { key: "forest_dark", label: "To‘q matn rangi", hint: "Yorug‘ rejimda sarlavha va matn." },
       ];
 
       return `
@@ -560,7 +560,7 @@
                         maxlength="7"
                         data-brand-color-hex="${f.key}"
                         value="${escapeHtml(c[f.key])}"
-                        placeholder="#16A34A"
+                        placeholder="#00774A"
                         ${disabledAttr}
                       />
                     </div>

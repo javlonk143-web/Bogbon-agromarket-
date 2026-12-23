@@ -168,7 +168,7 @@
                 ${alerts.length > 0 ? `<span class="db-notif-dot"></span>` : ""}
               </button>
               <div id="dbNotifPopover" class="db-notif-popover ${notifOpen ? "is-open" : ""}">
-                <div style="font-size:13px;font-weight:800;margin-bottom:8px;color:#0f172a;">
+                <div style="font-size:13px;font-weight:800;margin-bottom:8px;color:#402022;">
                   Tizim bildirishnomalari (${alerts.length})
                 </div>
                 ${
@@ -177,8 +177,8 @@
                         .map(
                           (a) => `
                         <div class="db-notif-item">
-                          <div style="font-weight:700;color:#0f172a;">${escapeHtml(a.title)}</div>
-                          <div style="color:#64748b;margin-top:2px;">${escapeHtml(a.message)}</div>
+                          <div style="font-weight:700;color:#402022;">${escapeHtml(a.title)}</div>
+                          <div style="color:#746767;margin-top:2px;">${escapeHtml(a.message)}</div>
                         </div>
                       `
                         )
@@ -189,7 +189,7 @@
             </div>
 
             <a href="/admin/security" data-db-route="/admin/security" class="db-profile-pill">
-              <i data-lucide="user-check" style="width:16px;height:16px;color:#16834a;"></i>
+              <i data-lucide="user-check" style="width:16px;height:16px;color:#FF6800;"></i>
               <span>Profil</span>
             </a>
           </div>
@@ -371,8 +371,8 @@
             const y = padY + plotH - h;
             return `
               <g class="db-chart-col" data-label="${escapeHtml(item.label)}" data-sales="${item.sales}" data-count="${item.count}">
-                <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="6" fill="#16834a" opacity="0.88" style="cursor:pointer;" />
-                <text x="${x + barW / 2}" y="${svgH - 6}" text-anchor="middle" font-size="10" fill="#64748b">${escapeHtml(
+                <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="6" fill="#FF6800" style="cursor:pointer;" />
+                <text x="${x + barW / 2}" y="${svgH - 6}" text-anchor="middle" font-size="10" fill="#746767">${escapeHtml(
               item.label.slice(-5)
             )}</text>
               </g>
@@ -384,7 +384,7 @@
           <div class="db-chart-box" id="dbSalesChartBox">
             <div id="dbChartTooltip" class="db-chart-tooltip"></div>
             <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" height="230" role="img" aria-label="Savdo statistikasi grafigi">
-              <line x1="${padX}" y1="${padY + plotH}" x2="${svgW - padX}" y2="${padY + plotH}" stroke="#e2e8f0" />
+              <line x1="${padX}" y1="${padY + plotH}" x2="${svgW - padX}" y2="${padY + plotH}" stroke="#EADFCD" />
               ${bars}
             </svg>
           </div>

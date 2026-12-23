@@ -69,9 +69,9 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
-    <script src="/js/brand-tailwind.js?v=20261223"></script>
-    <link rel="stylesheet" href="/css/main.css?v=20261223">
-    <link rel="stylesheet" href="/css/responsive.css?v=20261223">
+    <script src="/js/brand-tailwind.js?v=20261223-3"></script>
+    <link rel="stylesheet" href="/css/main.css?v=20261223-3">
+    <link rel="stylesheet" href="/css/responsive.css?v=20261223-3">
 
     <style>
         /* Headerda ortiqcha Kabinet va mini ob-havo vidjetini yashirish */
@@ -165,7 +165,7 @@
     </style>
     <link rel="icon" type="image/svg+xml" href="/images/brand/favicon.svg">
     <meta name="theme-color" content="#FF6800">
-    <link rel="stylesheet" href="/css/brand.css?v=20261223">
+    <link rel="stylesheet" href="/css/brand.css?v=20261223-3">
 </head>
 <body class="min-h-screen flex flex-col bg-white text-[#402022] antialiased selection:bg-[#FF6800] selection:text-white">
 
@@ -405,20 +405,20 @@
 
             <!-- YASHIRIN MA'LUMOT BO'LIMLARI (Havorang + Och yashil kombinatsiyasi) -->
             <section id="biz-haqimizda-section" class="hidden max-w-7xl mx-auto px-2 sm:px-4 pt-4 pb-6 space-y-6">
-                <div class="rounded-3xl border border-sky-200/90 bg-gradient-to-br from-sky-50 via-cyan-50/70 to-emerald-50 p-6 sm:p-8 shadow-sm grid lg:grid-cols-12 gap-7 items-center">
+                <div class="rounded-3xl border border-sky-200/90 bg-white p-6 sm:p-8 shadow-sm grid lg:grid-cols-12 gap-7 items-center">
                     <div class="lg:col-span-7 space-y-4">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-sky-100 to-emerald-100 border border-sky-200 text-[11px] font-extrabold uppercase tracking-wider text-sky-900">
-                            <i class="fa-solid fa-seedling text-emerald-600"></i> <span data-i18n="about_badge">Biz haqimizda</span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F2E9DB] border border-sky-200 text-[11px] font-extrabold uppercase tracking-wider text-[#402022]">
+                            <i class="fa-solid fa-seedling text-[#FF6800]"></i> <span data-i18n="about_badge">Biz haqimizda</span>
                         </span>
                         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="about_title">Bog‘Bon Agromarket — zamonaviy dehqonchilik ekotizimi</h2>
-                        <p class="text-xs sm:text-sm text-sky-900/75">Sertifikatlangan urug‘lar, mineral va suyuq o‘g‘itlar, o‘simlik himoya vositalari hamda tomchilatib sug‘orish tizimlari.</p>
+                        <p class="text-xs sm:text-sm text-[#402022]/75">Sertifikatlangan urug‘lar, mineral va suyuq o‘g‘itlar, o‘simlik himoya vositalari hamda tomchilatib sug‘orish tizimlari.</p>
                     </div>
                     <div class="lg:col-span-5">
-                        <div id="aboutVideoContainer" onclick="playAboutYoutubeVideo()" class="group relative w-full h-64 sm:h-72 rounded-2xl overflow-hidden shadow-md border-2 border-emerald-200/90 bg-sky-950 cursor-pointer">
+                        <div id="aboutVideoContainer" onclick="playAboutYoutubeVideo()" class="group relative w-full h-64 sm:h-72 rounded-2xl overflow-hidden shadow-md border-2 border-slate-200 bg-sky-950 cursor-pointer">
                             <img src="https://i.ytimg.com/vi/Jy9BrseE8y0/hqdefault.jpg" alt="Bog‘Bon Agromarket video" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500">
-                            <div class="absolute inset-0 bg-gradient-to-tr from-sky-900/25 via-transparent to-emerald-500/15"></div>
+                            <div class="absolute inset-0 bg-gradient-to-tr from-sky-900/25 via-transparent to-transparent"></div>
                             <div class="absolute inset-0 flex items-center justify-center">
-                                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-sky-500 to-emerald-500 text-white flex items-center justify-center shadow-lg"><i class="fa-solid fa-play text-xl ml-1"></i></div>
+                                <div class="w-16 h-16 rounded-full bg-[#FF6800] text-white flex items-center justify-center shadow-lg"><i class="fa-solid fa-play text-xl ml-1"></i></div>
                             </div>
                         </div>
                     </div>
@@ -428,29 +428,29 @@
             </section>
 
             <section id="ishonch-section" class="hidden max-w-7xl mx-auto px-2 sm:px-4 pb-6">
-                <div class="rounded-3xl border border-sky-200/90 bg-gradient-to-br from-sky-50 via-white to-emerald-50 p-6 sm:p-8 shadow-sm">
+                <div class="rounded-3xl border border-sky-200/90 bg-white p-6 sm:p-8 shadow-sm">
                     <h2 class="text-xl sm:text-2xl font-extrabold text-sky-950 mb-4">Rasmiy sertifikatlar va kafolat</h2>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-700">
-                        <div class="p-4 rounded-2xl bg-gradient-to-br from-sky-50/90 to-emerald-50/90 border border-sky-200/80"><strong class="block text-emerald-900 text-sm mb-1">Elita bug‘doy urug‘lari</strong>Timiryazevka 150, Yelanchik, Alekseyvich, Graf — laboratoriya tahlilidan o‘tgan.</div>
-                        <div class="p-4 rounded-2xl bg-gradient-to-br from-sky-50/90 to-emerald-50/90 border border-sky-200/80"><strong class="block text-sky-900 text-sm mb-1">Original o‘g‘itlar</strong>Zavod qadog‘idagi muhrlangan preparatlar va mikroo‘g‘itlar.</div>
-                        <div class="p-4 rounded-2xl bg-gradient-to-br from-sky-50/90 to-emerald-50/90 border border-sky-200/80"><strong class="block text-emerald-900 text-sm mb-1">Agronom nazorati</strong>Maslahat: +998 93 889 88 08 (Javlon Kamolov)</div>
+                        <div class="p-4 rounded-2xl bg-white border border-sky-200/80"><strong class="block text-[#402022] text-sm mb-1">Elita bug‘doy urug‘lari</strong>Timiryazevka 150, Yelanchik, Alekseyvich, Graf — laboratoriya tahlilidan o‘tgan.</div>
+                        <div class="p-4 rounded-2xl bg-white border border-sky-200/80"><strong class="block text-[#402022] text-sm mb-1">Original o‘g‘itlar</strong>Zavod qadog‘idagi muhrlangan preparatlar va mikroo‘g‘itlar.</div>
+                        <div class="p-4 rounded-2xl bg-white border border-sky-200/80"><strong class="block text-[#402022] text-sm mb-1">Agronom nazorati</strong>Maslahat: +998 93 889 88 08 (Javlon Kamolov)</div>
                     </div>
                 </div>
             </section>
 
             <section id="manzil-section" class="hidden max-w-7xl mx-auto px-2 sm:px-4 pb-6">
                 <div class="grid lg:grid-cols-12 gap-6">
-                    <div class="lg:col-span-5 rounded-2xl border border-sky-200/90 bg-gradient-to-br from-sky-50 via-white to-emerald-50 p-6 space-y-3 text-sm shadow-sm">
+                    <div class="lg:col-span-5 rounded-2xl border border-sky-200/90 bg-white p-6 space-y-3 text-sm shadow-sm">
                         <h3 class="text-xl font-extrabold text-sky-950">Bog‘Bon Agromarketi</h3>
                         <p class="text-sky-800/80 text-xs font-semibold">Bogbon Agrokompleks (Jomboy, Samarqand)</p>
                         <div class="space-y-2 text-xs font-bold">
-                            <a href="tel:+998915582323" class="block px-3 py-2 rounded-xl bg-gradient-to-r from-sky-100 to-emerald-100 border border-sky-200/80 text-emerald-900">+998 91 558 23 23 — Savdo bo‘limi</a>
-                            <a href="tel:+998557062323" class="block px-3 py-2 rounded-xl bg-gradient-to-r from-sky-100 to-emerald-100 border border-sky-200/80 text-sky-900">+998 55 706 23 23 — Agromarket</a>
-                            <a href="tel:+998938898808" class="block px-3 py-2 rounded-xl bg-gradient-to-r from-sky-100 to-emerald-100 border border-sky-200/80 text-emerald-900">+998 93 889 88 08 — Agronom: Javlon Kamolov</a>
+                            <a href="tel:+998915582323" class="block px-3 py-2 rounded-xl bg-[#F2E9DB] border border-sky-200/80 text-[#402022]">+998 91 558 23 23 — Savdo bo‘limi</a>
+                            <a href="tel:+998557062323" class="block px-3 py-2 rounded-xl bg-[#F2E9DB] border border-sky-200/80 text-[#402022]">+998 55 706 23 23 — Agromarket</a>
+                            <a href="tel:+998938898808" class="block px-3 py-2 rounded-xl bg-[#F2E9DB] border border-sky-200/80 text-[#402022]">+998 93 889 88 08 — Agronom: Javlon Kamolov</a>
                         </div>
                         <p class="text-xs text-slate-600">Har kuni: 08:00 — 18:00 (Dam olish kunlarisiz)</p>
                     </div>
-                    <div class="lg:col-span-7 rounded-2xl border border-sky-200/90 bg-gradient-to-br from-sky-50 to-emerald-50 p-2 min-h-[380px] shadow-sm">
+                    <div class="lg:col-span-7 rounded-2xl border border-sky-200/90 bg-white p-2 min-h-[380px] shadow-sm">
                         <div id="bogbonMap" style="height: 380px; width: 100%;" class="rounded-xl"></div>
                     </div>
                 </div>
@@ -812,22 +812,22 @@
     </div>
 
     <!-- MODULLASHTIRILGAN JS FAYLLAR -->
-    <script src="/js/config.js?v=20261223"></script>
-    <script src="/js/shared/category-renderer.js?v=20261223"></script>
-    <script src="/js/catalog-dynamic.js?v=20261223"></script>
-    <script src="/js/ai-scanner.js?v=20261223"></script>
-    <script src="/js/news.js?v=20261223"></script>
-    <script src="/js/app.js?v=20261223"></script>
-    <script src="/js/about-ui.js?v=20261223"></script>
-    <script src="/js/agro-chat.js?v=20261223"></script>
-    <script src="/js/crm.js?v=20261223"></script>
-    <script src="/js/scanner-multi-camera.js?v=20261223"></script>
-    <script src="/js/contact-chat.js?v=20261223"></script>
-    <script src="/js/fertilizer-calc.js?v=20261223"></script>
-    <script src="/js/agro-calendar.js?v=20261223"></script>
-    <script src="/js/account/auth.js?v=20261223"></script>
-    <script src="/js/favorites.js?v=20261223"></script>
-    <script src="/js/cart-checkout.js?v=20261223"></script>
+    <script src="/js/config.js?v=20261223-3"></script>
+    <script src="/js/shared/category-renderer.js?v=20261223-3"></script>
+    <script src="/js/catalog-dynamic.js?v=20261223-3"></script>
+    <script src="/js/ai-scanner.js?v=20261223-3"></script>
+    <script src="/js/news.js?v=20261223-3"></script>
+    <script src="/js/app.js?v=20261223-3"></script>
+    <script src="/js/about-ui.js?v=20261223-3"></script>
+    <script src="/js/agro-chat.js?v=20261223-3"></script>
+    <script src="/js/crm.js?v=20261223-3"></script>
+    <script src="/js/scanner-multi-camera.js?v=20261223-3"></script>
+    <script src="/js/contact-chat.js?v=20261223-3"></script>
+    <script src="/js/fertilizer-calc.js?v=20261223-3"></script>
+    <script src="/js/agro-calendar.js?v=20261223-3"></script>
+    <script src="/js/account/auth.js?v=20261223-3"></script>
+    <script src="/js/favorites.js?v=20261223-3"></script>
+    <script src="/js/cart-checkout.js?v=20261223-3"></script>
 
     <script>
         // 1. AGRO HUB (Faqat header tozalash + asl agro-calendar.js va ob-havo modullarini chaqirish)
@@ -1140,7 +1140,7 @@
     </script>
 
   <!-- Bog‘Bon Agromarket — Supabase-only katalog skriptlari -->
-    <script src="/js/catalog.js?v=20261223"></script>
+    <script src="/js/catalog.js?v=20261223-3"></script>
     <script>
     (() => {
       const getSearchEls = () => ({

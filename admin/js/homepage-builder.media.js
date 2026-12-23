@@ -71,7 +71,7 @@
         position: fixed;
         inset: 0;
         z-index: 9990;
-        background: rgba(15, 23, 42, 0.55);
+        background: rgba(64, 32, 34, 0.55);
         backdrop-filter: blur(4px);
         display: flex;
         align-items: center;
@@ -82,14 +82,14 @@
         width: min(1140px, 100%);
         height: min(84vh, 780px);
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #EADFCD;
         border-radius: 16px;
-        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+        box-shadow: 0 24px 60px rgba(64, 32, 34, 0.22);
         display: flex;
         flex-direction: column;
         overflow: hidden;
-        font-family: Inter, system-ui, sans-serif;
-        color: #0f172a;
+        font-family: Montserrat, system-ui, sans-serif;
+        color: #402022;
       }
       .hpb-media-head {
         display: flex;
@@ -97,19 +97,19 @@
         justify-content: space-between;
         gap: 12px;
         padding: 14px 20px;
-        border-bottom: 1px solid #e2e8f0;
-        background: #f8fafc;
+        border-bottom: 1px solid #EADFCD;
+        background: #FBF7F0;
       }
       .hpb-media-head h3 {
         margin: 0;
         font-size: 16px;
         font-weight: 700;
-        color: #0f172a;
+        color: #402022;
       }
       .hpb-media-head p {
         margin: 2px 0 0;
         font-size: 12px;
-        color: #64748b;
+        color: #746767;
       }
       .hpb-media-toolbar {
         display: flex;
@@ -118,7 +118,7 @@
         justify-content: space-between;
         gap: 10px;
         padding: 12px 20px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #EADFCD;
         background: #ffffff;
       }
       .hpb-media-tabs {
@@ -127,9 +127,9 @@
         gap: 6px;
       }
       .hpb-media-tab {
-        border: 1px solid #e2e8f0;
-        background: #f8fafc;
-        color: #475569;
+        border: 1px solid #EADFCD;
+        background: #FBF7F0;
+        color: #746767;
         font-size: 12.5px;
         font-weight: 600;
         padding: 6px 12px;
@@ -138,12 +138,12 @@
         transition: all 0.15s ease;
       }
       .hpb-media-tab:hover {
-        background: #f1f5f9;
-        color: #0f172a;
+        background: #F6EFE3;
+        color: #402022;
       }
       .hpb-media-tab.active {
-        background: #15803d;
-        border-color: #15803d;
+        background: #FF6800;
+        border-color: #FF6800;
         color: #ffffff;
       }
       .hpb-media-actions {
@@ -154,14 +154,14 @@
       .hpb-media-search {
         height: 34px;
         padding: 0 12px;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #DCCFBA;
         border-radius: 8px;
         font-size: 13px;
         width: 210px;
         outline: none;
       }
       .hpb-media-search:focus {
-        border-color: #15803d;
+        border-color: #FF6800;
         box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.12);
       }
       .hpb-media-body {
@@ -186,10 +186,10 @@
         gap: 14px;
       }
       .hpb-media-dropzone {
-        border: 2px dashed #cbd5e1;
+        border: 2px dashed #DCCFBA;
         border-radius: 12px;
         padding: 14px 16px;
-        background: #f8fafc;
+        background: #FBF7F0;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -198,8 +198,8 @@
         cursor: pointer;
       }
       .hpb-media-dropzone.dragover {
-        border-color: #15803d;
-        background: #f0fdf4;
+        border-color: #FF6800;
+        background: #E6F4EA;
       }
       .hpb-media-grid {
         display: grid;
@@ -207,7 +207,7 @@
         gap: 12px;
       }
       .hpb-media-card {
-        border: 2px solid #e2e8f0;
+        border: 2px solid #EADFCD;
         border-radius: 12px;
         overflow: hidden;
         background: #ffffff;
@@ -217,16 +217,16 @@
         flex-direction: column;
       }
       .hpb-media-card:hover {
-        border-color: #94a3b8;
+        border-color: #A39A97;
         transform: translateY(-1px);
       }
       .hpb-media-card.selected {
-        border-color: #15803d;
+        border-color: #FF6800;
         box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15);
       }
       .hpb-media-thumb {
         height: 112px;
-        background: repeating-conic-gradient(#f1f5f9 0% 25%, #ffffff 0% 50%) 50% / 14px 14px;
+        background: repeating-conic-gradient(#F6EFE3 0% 25%, #ffffff 0% 50%) 50% / 14px 14px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -244,19 +244,19 @@
       .hpb-media-name {
         font-size: 12px;
         font-weight: 600;
-        color: #0f172a;
+        color: #402022;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
       .hpb-media-sub {
         font-size: 11px;
-        color: #64748b;
+        color: #746767;
         margin-top: 2px;
       }
       .hpb-media-inspector {
-        border-left: 1px solid #e2e8f0;
-        background: #f8fafc;
+        border-left: 1px solid #EADFCD;
+        background: #FBF7F0;
         padding: 16px;
         overflow-y: auto;
         display: flex;
@@ -267,7 +267,7 @@
         width: 100%;
         height: 160px;
         border-radius: 10px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #EADFCD;
         background: #ffffff;
         overflow: hidden;
         display: flex;
@@ -283,7 +283,7 @@
         display: block;
         font-size: 11.5px;
         font-weight: 600;
-        color: #334155;
+        color: #5A3E3F;
         margin-bottom: 4px;
       }
       .hpb-media-field input,
@@ -291,7 +291,7 @@
         width: 100%;
         height: 32px;
         padding: 0 10px;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #DCCFBA;
         border-radius: 7px;
         font-size: 12.5px;
         background: #ffffff;
@@ -299,8 +299,8 @@
       }
       .hpb-media-foot {
         padding: 12px 20px;
-        border-top: 1px solid #e2e8f0;
-        background: #f8fafc;
+        border-top: 1px solid #EADFCD;
+        background: #FBF7F0;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -312,28 +312,28 @@
         border-radius: 8px;
         font-size: 13px;
         font-weight: 600;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #DCCFBA;
         background: #ffffff;
-        color: #0f172a;
+        color: #402022;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
         gap: 6px;
       }
       .hpb-m-btn:hover:not(:disabled) {
-        background: #f1f5f9;
+        background: #F6EFE3;
       }
       .hpb-m-btn:disabled {
         opacity: 0.55;
         cursor: not-allowed;
       }
       .hpb-m-btn-primary {
-        background: #15803d;
-        border-color: #15803d;
+        background: #FF6800;
+        border-color: #FF6800;
         color: #ffffff;
       }
       .hpb-m-btn-primary:hover:not(:disabled) {
-        background: #166534;
+        background: #144835;
       }
       .hpb-m-btn-danger {
         background: #fef2f2;
@@ -518,8 +518,8 @@
       state.statusType === "error"
         ? "#b91c1c"
         : state.statusType === "success"
-        ? "#15803d"
-        : "#0369a1";
+        ? "#00774A"
+        : "#004762";
 
     modalRoot.innerHTML = `
       <div class="hpb-media-dialog" role="dialog" aria-modal="true" aria-label="Media Manager">
@@ -567,10 +567,10 @@
           <div class="hpb-media-main">
             <div class="hpb-media-dropzone" data-role="dropzone">
               <div>
-                <strong style="font-size:13px;color:#0f172a;">
+                <strong style="font-size:13px;color:#402022;">
                   ${state.uploading ? "Yuklanmoqda, kuting..." : "Rasmlarni shu yerga tashlang yoki kompyuterdan tanlang"}
                 </strong>
-                <div style="font-size:12px;color:#64748b;margin-top:2px;">
+                <div style="font-size:12px;color:#746767;margin-top:2px;">
                   Tanlangan papka: <b>${escapeHtml(
                     FOLDERS.find((f) => f.id === state.activeFolder)?.label || "Umumiy"
                   )}</b>
@@ -581,9 +581,9 @@
 
             ${
               state.loading
-                ? `<div style="padding:36px;text-align:center;color:#64748b;font-size:13px;">Rasmlar yuklanmoqda...</div>`
+                ? `<div style="padding:36px;text-align:center;color:#746767;font-size:13px;">Rasmlar yuklanmoqda...</div>`
                 : filtered.length === 0
-                ? `<div style="padding:40px;text-align:center;color:#64748b;font-size:13px;border:1px dashed #e2e8f0;border-radius:12px;">
+                ? `<div style="padding:40px;text-align:center;color:#746767;font-size:13px;border:1px dashed #EADFCD;border-radius:12px;">
                     Ushbu bo‘limda rasmlar topilmadi. Yuqoridagi <b>+ Rasm yuklash</b> tugmasi orqali yangi rasm qo‘shing.
                    </div>`
                 : `<div class="hpb-media-grid">
@@ -618,14 +618,14 @@
           <aside class="hpb-media-inspector">
             ${
               !selected
-                ? `<div style="color:#64748b;font-size:12.5px;text-align:center;margin-top:40px;">
+                ? `<div style="color:#746767;font-size:12.5px;text-align:center;margin-top:40px;">
                     Tafsilotlarni ko‘rish va tahrirlash uchun chap tomondan rasm tanlang.
                    </div>`
                 : `
                 <div class="hpb-media-preview-box">
                   <img src="${escapeHtml(selected.public_url)}" alt="${escapeHtml(selected.file_name)}" />
                 </div>
-                <div style="font-size:12px;color:#475569;line-height:1.5;">
+                <div style="font-size:12px;color:#746767;line-height:1.5;">
                   <div><strong>Fayl:</strong> ${escapeHtml(selected.file_name)}</div>
                   <div><strong>Hajmi:</strong> ${formatBytes(selected.size_bytes)} (${escapeHtml(
                     selected.mime_type

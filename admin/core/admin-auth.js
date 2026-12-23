@@ -131,15 +131,15 @@
       const backdrop = document.createElement("div");
       backdrop.id = "bogbonAdminAuthModal";
       backdrop.style.cssText =
-        "position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.52);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;";
+        "position:fixed;inset:0;z-index:9999;background:rgba(64, 32, 34,0.52);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;";
 
       backdrop.innerHTML = `
-        <div style="width:100%;max-width:410px;background:#ffffff;border-radius:20px;padding:26px;box-shadow:0 24px 48px rgba(15,23,42,0.2);font-family:inherit;">
+        <div style="width:100%;max-width:410px;background:#ffffff;border-radius:20px;padding:26px;box-shadow:0 24px 48px rgba(64, 32, 34,0.2);font-family:inherit;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <h3 style="margin:0;font-size:20px;font-weight:800;color:#0f172a;">Administrator kirishi</h3>
-            <button id="bgAuthCloseBtn" type="button" style="border:none;background:none;font-size:22px;line-height:1;color:#64748b;cursor:pointer;">&times;</button>
+            <h3 style="margin:0;font-size:20px;font-weight:800;color:#402022;">Administrator kirishi</h3>
+            <button id="bgAuthCloseBtn" type="button" style="border:none;background:none;font-size:22px;line-height:1;color:#746767;cursor:pointer;">&times;</button>
           </div>
-          <p style="margin:0 0 16px;font-size:13px;color:#64748b;line-height:1.45;">
+          <p style="margin:0 0 16px;font-size:13px;color:#746767;line-height:1.45;">
             Bogbon Agromarket boshqaruv paneliga faqat ruxsat etilgan administratorlar kirishi mumkin.
           </p>
 
@@ -147,19 +147,19 @@
 
           <form id="bgAuthForm" style="display:flex;flex-direction:column;gap:12px;">
             <div>
-              <label style="display:block;font-size:13px;font-weight:700;color:#1e293b;margin-bottom:5px;">Email</label>
-              <input id="bgAuthEmail" type="email" required value="${defaultEmail}" style="width:100%;box-sizing:border-box;padding:11px 13px;border:1px solid #cbd5e1;border-radius:12px;font-size:14px;outline:none;" />
+              <label style="display:block;font-size:13px;font-weight:700;color:#402022;margin-bottom:5px;">Email</label>
+              <input id="bgAuthEmail" type="email" required value="${defaultEmail}" style="width:100%;box-sizing:border-box;padding:11px 13px;border:1px solid #DCCFBA;border-radius:12px;font-size:14px;outline:none;" />
             </div>
 
             <div>
-              <label style="display:block;font-size:13px;font-weight:700;color:#1e293b;margin-bottom:5px;">Parol</label>
+              <label style="display:block;font-size:13px;font-weight:700;color:#402022;margin-bottom:5px;">Parol</label>
               <div style="position:relative;">
-                <input id="bgAuthPassword" type="password" required placeholder="Parolingizni kiriting" style="width:100%;box-sizing:border-box;padding:11px 58px 11px 13px;border:1px solid #cbd5e1;border-radius:12px;font-size:14px;outline:none;" />
-                <button id="bgAuthTogglePwd" type="button" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);border:none;background:none;color:#64748b;cursor:pointer;font-size:12px;font-weight:700;">Ko‘rish</button>
+                <input id="bgAuthPassword" type="password" required placeholder="Parolingizni kiriting" style="width:100%;box-sizing:border-box;padding:11px 58px 11px 13px;border:1px solid #DCCFBA;border-radius:12px;font-size:14px;outline:none;" />
+                <button id="bgAuthTogglePwd" type="button" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);border:none;background:none;color:#746767;cursor:pointer;font-size:12px;font-weight:700;">Ko‘rish</button>
               </div>
             </div>
 
-            <button id="bgAuthSubmitBtn" type="submit" style="margin-top:4px;width:100%;padding:12px;border:none;border-radius:12px;background:#15803d;color:#ffffff;font-size:14px;font-weight:700;cursor:pointer;">
+            <button id="bgAuthSubmitBtn" type="submit" style="margin-top:4px;width:100%;padding:12px;border:none;border-radius:12px;background:#FF6800;color:#ffffff;font-size:14px;font-weight:700;cursor:pointer;">
               Tizimga kirish
             </button>
           </form>
@@ -256,14 +256,14 @@
     const active = !forceExpired && auth.isAuthenticated();
     if (active) {
       btn.textContent = "Admin faol";
-      btn.style.background = "#ecfdf5";
-      btn.style.color = "#15803d";
-      btn.style.border = "1px solid #bbf7d0";
+      btn.style.background = "#E6F4EA";
+      btn.style.color = "#00774A";
+      btn.style.border = "1px solid #B9E4C5";
     } else {
       btn.textContent = "Administrator kirishi";
-      btn.style.background = "#15803d";
+      btn.style.background = "#00774A";
       btn.style.color = "#ffffff";
-      btn.style.border = "1px solid #15803d";
+      btn.style.border = "1px solid #00774A";
     }
   }
 

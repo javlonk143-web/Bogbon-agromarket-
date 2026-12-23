@@ -447,21 +447,21 @@ function ensureWaterCalcModalDom() {
     modal = document.createElement('div');
     modal.id = 'calcModal';
     modal.className = 'hidden';
-    modal.style.cssText = 'position:fixed;inset:0;z-index:10040;background:rgba(12,28,58,0.48);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:14px;overflow-y:auto;';
+    modal.style.cssText = 'position:fixed;inset:0;z-index:10040;background:rgba(43,20,22,0.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:14px;overflow-y:auto;';
     modal.innerHTML = `
-        <div style="width:100%;max-width:980px;max-height:92vh;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,0.90),rgba(251,247,240,0.84));backdrop-filter:blur(24px) saturate(185%);-webkit-backdrop-filter:blur(24px) saturate(185%);border:1px solid rgba(255,255,255,0.92);box-shadow:0 24px 64px rgba(20, 72, 53,0.24),0 10px 26px rgba(0, 119, 74,0.14);">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:rgba(255,255,255,0.72);border-bottom:1px solid rgba(20, 72, 53,0.12);flex-wrap:wrap;">
+        <div style="width:100%;max-width:980px;max-height:92vh;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,0.90),rgba(251,247,240,0.84));backdrop-filter:blur(24px) saturate(185%);-webkit-backdrop-filter:blur(24px) saturate(185%);border:1px solid rgba(255,255,255,0.92);box-shadow:0 24px 64px rgba(64, 32, 34,0.24),0 10px 26px rgba(255, 104, 0,0.14);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:rgba(255,255,255,0.72);border-bottom:1px solid rgba(64, 32, 34,0.12);flex-wrap:wrap;">
                 <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-                    <button type="button" id="calcBackBtn" class="hidden" onclick="calcGoBack()" style="width:36px;height:36px;border-radius:11px;border:1px solid rgba(20, 72, 53,0.18);background:rgba(255,255,255,0.88);color:#144835;cursor:pointer;display:grid;place-items:center;flex-shrink:0;">
+                    <button type="button" id="calcBackBtn" class="hidden" onclick="calcGoBack()" style="width:36px;height:36px;border-radius:11px;border:1px solid rgba(64, 32, 34,0.18);background:rgba(255,255,255,0.88);color:#402022;cursor:pointer;display:grid;place-items:center;flex-shrink:0;">
                         <i class="fa-solid fa-arrow-left"></i>
                     </button>
                     <div>
-                        <div id="calcStepBadge" style="font-size:11px;font-weight:800;color:#144835;letter-spacing:0.04em;text-transform:uppercase;">Bog‘Bon Agromarket • 1-bosqich</div>
+                        <div id="calcStepBadge" style="font-size:11px;font-weight:800;color:#402022;letter-spacing:0.04em;text-transform:uppercase;">Bog‘Bon Agromarket • 1-bosqich</div>
                         <h3 id="calcModalTitle" style="margin:2px 0 0;font-size:18px;font-weight:900;color:#402022;">Sug‘orish va hovuz kalkulyatori</h3>
                     </div>
                 </div>
                 <div id="calcHeaderActions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <button type="button" onclick="window.closeCalcModal()" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(20, 72, 53,0.16);background:rgba(255,255,255,0.88);color:#402022;font-size:15px;font-weight:900;cursor:pointer;display:grid;place-items:center;">✕</button>
+                    <button type="button" onclick="window.closeCalcModal()" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(64, 32, 34,0.16);background:rgba(255,255,255,0.88);color:#402022;font-size:15px;font-weight:900;cursor:pointer;display:grid;place-items:center;">✕</button>
                 </div>
             </div>
             <div id="calcStageBody" style="padding:18px 20px 24px;overflow-y:auto;flex:1;"></div>
@@ -784,17 +784,17 @@ function renderCalcStage() {
         body.innerHTML = `
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 ${CALC_METHODS.map(m => `
-                    <button type="button" onclick="calcSelectMethod('${m.id}')" class="group text-left bg-white/90 rounded-2xl border border-slate-200/80 hover:border-[#00774A] overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
+                    <button type="button" onclick="calcSelectMethod('${m.id}')" class="group text-left bg-white/90 rounded-2xl border border-slate-200/80 hover:border-[#FF6800] overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
                         <div class="relative h-36 w-full bg-slate-900 overflow-hidden">
                             <img src="${m.image}" alt="${m.title}" onerror="${imgFallback}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                            <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-[#144835]/90 text-white text-[10px] font-extrabold backdrop-blur-sm">${m.badge}</span>
+                            <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-[#402022]/90 text-white text-[10px] font-extrabold backdrop-blur-sm">${m.badge}</span>
                         </div>
                         <div class="p-4 flex-1 flex flex-col justify-between">
                             <div>
-                                <h3 class="font-black text-[#402022] group-hover:text-[#144835] text-sm sm:text-base leading-snug transition">${m.title}</h3>
+                                <h3 class="font-black text-[#402022] group-hover:text-[#402022] text-sm sm:text-base leading-snug transition">${m.title}</h3>
                                 <p class="text-xs text-slate-600 mt-1 line-clamp-2">${m.desc}</p>
                             </div>
-                            <span class="mt-3 inline-flex items-center gap-1.5 text-xs font-extrabold text-[#00774A]">
+                            <span class="mt-3 inline-flex items-center gap-1.5 text-xs font-extrabold text-[#C24E00]">
                                 Tanlash <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1 transition"></i>
                             </span>
                         </div>
@@ -812,13 +812,13 @@ function renderCalcStage() {
         body.innerHTML = `
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 ${DRIP_CROPS.map(c => `
-                    <button type="button" onclick="calcSelectDripCrop('${c.id}')" class="group text-left bg-white/90 rounded-2xl border border-slate-200/80 hover:border-[#00774A] overflow-hidden shadow-sm hover:shadow-lg transition">
+                    <button type="button" onclick="calcSelectDripCrop('${c.id}')" class="group text-left bg-white/90 rounded-2xl border border-slate-200/80 hover:border-[#FF6800] overflow-hidden shadow-sm hover:shadow-lg transition">
                         <div class="relative h-36 w-full bg-slate-900 overflow-hidden">
                             <img src="${c.image}" alt="${c.name}" onerror="${imgFallback}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         </div>
                         <div class="p-3.5">
-                            <h4 class="font-extrabold text-[#402022] group-hover:text-[#144835] text-sm leading-snug">${c.name}</h4>
-                            <p class="text-[11px] font-bold text-[#144835] mt-1">1 ga taxminiy: ${formatSum(c.ratePerHa)}</p>
+                            <h4 class="font-extrabold text-[#402022] group-hover:text-[#402022] text-sm leading-snug">${c.name}</h4>
+                            <p class="text-[11px] font-bold text-[#402022] mt-1">1 ga taxminiy: ${formatSum(c.ratePerHa)}</p>
                         </div>
                     </button>
                 `).join('')}
@@ -834,12 +834,12 @@ function renderCalcStage() {
 
         body.innerHTML = `
             <div class="max-w-xl mx-auto bg-white/90 rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-sm space-y-5">
-                <div class="w-full py-2.5 px-4 rounded-2xl text-white text-center font-extrabold text-sm shadow-sm" style="background:linear-gradient(135deg,#144835,#00774A);">
+                <div class="w-full py-2.5 px-4 rounded-2xl text-white text-center font-extrabold text-sm shadow-sm" style="background:#402022;">
                     Tomchilatib sug‘orish tizimi
                 </div>
                 <div class="flex items-center justify-between gap-3 bg-blue-50/70 p-3.5 rounded-2xl border border-blue-200/70">
                     <div>
-                        <span class="text-[11px] font-bold uppercase text-[#144835]">Ekin turi:</span>
+                        <span class="text-[11px] font-bold uppercase text-[#402022]">Ekin turi:</span>
                         <p class="text-base font-black text-[#402022]">${c.name}</p>
                     </div>
                     <img src="${c.image}" alt="${c.name}" onerror="${imgFallback}" class="w-16 h-16 rounded-xl object-cover border border-white shadow-sm shrink-0">
@@ -849,7 +849,7 @@ function renderCalcStage() {
                         Ekin maydoni (GA)
                     </label>
                     <input id="dripHectaresInput" type="number" min="0.1" step="0.1" value="${CALC_STATE.hectares}" placeholder="Gektarni kiriting"
-                           class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-[#00774A] bg-white text-base font-extrabold text-[#402022] outline-none transition">
+                           class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-[#FF6800] bg-white text-base font-extrabold text-[#402022] outline-none transition">
                 </div>
                 <button type="button" onclick="calcComputeDrip()" class="w-full py-3.5 px-5 rounded-2xl text-white font-black text-sm shadow-md transition flex items-center justify-center gap-2 hover:brightness-105" style="background:#FF6800;">
                     <i class="fa-solid fa-calculator"></i> Hisoblash
@@ -869,7 +869,7 @@ function renderCalcStage() {
 
         body.innerHTML = `
             <div class="max-w-2xl mx-auto bg-white/90 rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-sm space-y-4">
-                <div class="w-full py-2.5 px-4 rounded-2xl text-white text-center font-black text-sm sm:text-base" style="background:linear-gradient(135deg,#144835,#00774A);">
+                <div class="w-full py-2.5 px-4 rounded-2xl text-white text-center font-black text-sm sm:text-base" style="background:#402022;">
                     Hisoblash natijalari
                 </div>
 
@@ -884,19 +884,19 @@ function renderCalcStage() {
                     </div>
                     <div class="flex justify-between items-center p-3 bg-slate-50">
                         <span class="font-bold text-slate-600">Quvurlar:</span>
-                        <strong class="font-extrabold text-[#144835]">${formatSum(r.pipes)}</strong>
+                        <strong class="font-extrabold text-[#402022]">${formatSum(r.pipes)}</strong>
                     </div>
                     <div class="flex justify-between items-center p-3 bg-white">
                         <span class="font-bold text-slate-600">Shlanglar:</span>
-                        <strong class="font-extrabold text-[#144835]">${formatSum(r.hoses)}</strong>
+                        <strong class="font-extrabold text-[#402022]">${formatSum(r.hoses)}</strong>
                     </div>
                     <div class="flex justify-between items-center p-3 bg-slate-50">
                         <span class="font-bold text-slate-600">Ulovchi quvurlar:</span>
-                        <strong class="font-extrabold text-[#144835]">${formatSum(r.collectorPipes)}</strong>
+                        <strong class="font-extrabold text-[#402022]">${formatSum(r.collectorPipes)}</strong>
                     </div>
                     <div class="flex justify-between items-center p-3 bg-white">
                         <span class="font-bold text-slate-600">Bosh inshootlar:</span>
-                        <strong class="font-extrabold text-[#144835]">${formatSum(r.headworks)}</strong>
+                        <strong class="font-extrabold text-[#402022]">${formatSum(r.headworks)}</strong>
                     </div>
                     <div class="flex justify-between items-center p-3 bg-slate-50">
                         <span class="font-bold text-slate-600">Qurilish xarajatlari:</span>
@@ -906,13 +906,13 @@ function renderCalcStage() {
                         <span class="font-bold text-slate-600">Boshqa xarajatlar:</span>
                         <strong class="font-extrabold text-[#402022]">${formatSum(r.otherCosts)}</strong>
                     </div>
-                    <div class="flex justify-between items-center p-3.5 bg-emerald-50">
+                    <div class="flex justify-between items-center p-3.5 bg-[#FFF1DE]">
                         <span class="font-black text-[#402022]">Umumiy narx:</span>
-                        <strong class="font-black text-[#00774A] text-sm sm:text-base">${formatSum(r.total)}</strong>
+                        <strong class="font-black text-[#C24E00] text-sm sm:text-base">${formatSum(r.total)}</strong>
                     </div>
                 </div>
 
-                <button type="button" onclick="calcShowDripSubsidy()" class="w-full py-3 px-4 rounded-2xl bg-[#144835] hover:bg-[#402022] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                <button type="button" onclick="calcShowDripSubsidy()" class="w-full py-3 px-4 rounded-2xl bg-[#FF6800] hover:bg-[#FF8F29] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
                     <i class="fa-solid fa-percent"></i> Subsidiya miqdorini hisoblash
                 </button>
 
@@ -941,13 +941,13 @@ function renderCalcStage() {
         body.innerHTML = `
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 ${SPRINKLER_CATS.map(cat => `
-                    <button type="button" onclick="calcSelectSprinklerCat('${cat.id}')" class="group text-left bg-white/90 rounded-2xl border border-slate-200/80 hover:border-[#00774A] overflow-hidden shadow-sm hover:shadow-lg transition">
+                    <button type="button" onclick="calcSelectSprinklerCat('${cat.id}')" class="group text-left bg-white/90 rounded-2xl border border-slate-200/80 hover:border-[#FF6800] overflow-hidden shadow-sm hover:shadow-lg transition">
                         <div class="relative h-36 w-full bg-slate-900 overflow-hidden">
                             <img src="${cat.image}" alt="${cat.name}" onerror="${imgFallback}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         </div>
                         <div class="p-3.5">
-                            <h4 class="font-extrabold text-[#402022] group-hover:text-[#144835] text-sm">${cat.name}</h4>
-                            <p class="text-[11px] font-bold text-[#144835] mt-1">1 ga taxminiy: ${formatSum(cat.ratePerHa)}</p>
+                            <h4 class="font-extrabold text-[#402022] group-hover:text-[#402022] text-sm">${cat.name}</h4>
+                            <p class="text-[11px] font-bold text-[#402022] mt-1">1 ga taxminiy: ${formatSum(cat.ratePerHa)}</p>
                         </div>
                     </button>
                 `).join('')}
@@ -963,12 +963,12 @@ function renderCalcStage() {
         body.innerHTML = `
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                 ${SPRINKLER_VEGGIES.map(veg => `
-                    <button type="button" onclick="calcSelectSprinklerVeggie('${veg.id}')" class="group text-left bg-white/90 rounded-2xl border border-slate-200/80 hover:border-[#00774A] overflow-hidden shadow-sm hover:shadow-lg transition">
+                    <button type="button" onclick="calcSelectSprinklerVeggie('${veg.id}')" class="group text-left bg-white/90 rounded-2xl border border-slate-200/80 hover:border-[#FF6800] overflow-hidden shadow-sm hover:shadow-lg transition">
                         <div class="relative h-32 w-full bg-slate-900 overflow-hidden">
                             <img src="${veg.image}" alt="${veg.name}" onerror="${imgFallback}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         </div>
                         <div class="p-3 text-center">
-                            <h4 class="font-extrabold text-[#402022] group-hover:text-[#144835] text-xs sm:text-sm">${veg.name}</h4>
+                            <h4 class="font-extrabold text-[#402022] group-hover:text-[#402022] text-xs sm:text-sm">${veg.name}</h4>
                         </div>
                     </button>
                 `).join('')}
@@ -984,12 +984,12 @@ function renderCalcStage() {
 
         body.innerHTML = `
             <div class="max-w-xl mx-auto bg-white/90 rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-sm space-y-5">
-                <div class="w-full py-2.5 px-4 rounded-2xl text-white text-center font-extrabold text-sm" style="background:linear-gradient(135deg,#144835,#00774A);">
+                <div class="w-full py-2.5 px-4 rounded-2xl text-white text-center font-extrabold text-sm" style="background:#402022;">
                     Yomg‘irlatib sug‘orish tizimi
                 </div>
                 <div class="flex items-center justify-between gap-3 bg-blue-50/70 p-3.5 rounded-2xl border border-blue-200/70">
                     <div>
-                        <span class="text-[11px] font-bold uppercase text-[#144835]">Ekin turi:</span>
+                        <span class="text-[11px] font-bold uppercase text-[#402022]">Ekin turi:</span>
                         <p class="text-base font-black text-[#402022]">${c.name}</p>
                     </div>
                     <img src="${c.image}" alt="${c.name}" onerror="${imgFallback}" class="w-16 h-16 rounded-xl object-cover border border-white shadow-sm shrink-0">
@@ -999,7 +999,7 @@ function renderCalcStage() {
                         Ekin maydoni (GA)
                     </label>
                     <input id="sprinklerHectaresInput" type="number" min="0.1" step="0.1" value="${CALC_STATE.hectares}" placeholder="Gektarni kiriting"
-                           class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-[#00774A] bg-white text-base font-extrabold text-[#402022] outline-none transition">
+                           class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-[#FF6800] bg-white text-base font-extrabold text-[#402022] outline-none transition">
                 </div>
                 <button type="button" onclick="calcComputeSprinkler()" class="w-full py-3.5 px-5 rounded-2xl text-white font-black text-sm shadow-md transition flex items-center justify-center gap-2 hover:brightness-105" style="background:#FF6800;">
                     <i class="fa-solid fa-calculator"></i> Hisoblash
@@ -1016,7 +1016,7 @@ function renderCalcStage() {
 
         body.innerHTML = `
             <div class="max-w-2xl mx-auto bg-white/90 rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-sm space-y-4">
-                <div class="w-full py-2.5 px-4 rounded-2xl text-white text-center font-black text-sm sm:text-base" style="background:linear-gradient(135deg,#144835,#00774A);">
+                <div class="w-full py-2.5 px-4 rounded-2xl text-white text-center font-black text-sm sm:text-base" style="background:#402022;">
                     Hisoblash natijalari
                 </div>
 
@@ -1031,19 +1031,19 @@ function renderCalcStage() {
                     </div>
                     <div class="flex justify-between items-center p-3 bg-slate-50">
                         <span class="font-bold text-slate-600">Quvurlar:</span>
-                        <strong class="font-extrabold text-[#144835]">${formatSum(r.pipes)}</strong>
+                        <strong class="font-extrabold text-[#402022]">${formatSum(r.pipes)}</strong>
                     </div>
                     <div class="flex justify-between items-center p-3 bg-white">
                         <span class="font-bold text-slate-600">Ulovchi qismlar:</span>
-                        <strong class="font-extrabold text-[#144835]">${formatSum(r.fittings)}</strong>
+                        <strong class="font-extrabold text-[#402022]">${formatSum(r.fittings)}</strong>
                     </div>
                     <div class="flex justify-between items-center p-3 bg-slate-50">
                         <span class="font-bold text-slate-600">Yomg‘irlatish moslamasi:</span>
-                        <strong class="font-extrabold text-[#144835]">${formatSum(r.sprinklers)}</strong>
+                        <strong class="font-extrabold text-[#402022]">${formatSum(r.sprinklers)}</strong>
                     </div>
                     <div class="flex justify-between items-center p-3 bg-white">
                         <span class="font-bold text-slate-600">Bosh inshootlar:</span>
-                        <strong class="font-extrabold text-[#144835]">${formatSum(r.headworks)}</strong>
+                        <strong class="font-extrabold text-[#402022]">${formatSum(r.headworks)}</strong>
                     </div>
                     <div class="flex justify-between items-center p-3 bg-slate-50">
                         <span class="font-bold text-slate-600">Qurilish xarajatlari:</span>
@@ -1053,20 +1053,20 @@ function renderCalcStage() {
                         <span class="font-bold text-slate-600">Boshqa xarajatlar:</span>
                         <strong class="font-extrabold text-[#402022]">${formatSum(r.otherCosts)}</strong>
                     </div>
-                    <div class="flex justify-between items-center p-3.5 bg-emerald-50">
+                    <div class="flex justify-between items-center p-3.5 bg-[#FFF1DE]">
                         <span class="font-black text-[#402022]">Umumiy narx:</span>
-                        <strong class="font-black text-[#00774A] text-sm sm:text-base">${formatSum(r.total)}</strong>
+                        <strong class="font-black text-[#C24E00] text-sm sm:text-base">${formatSum(r.total)}</strong>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    <button type="button" onclick="calcShowSprinklerSubsidy('comprehensive')" class="py-2.5 px-3 rounded-xl bg-[#144835] hover:bg-[#402022] text-white text-xs font-extrabold transition">
+                    <button type="button" onclick="calcShowSprinklerSubsidy('comprehensive')" class="py-2.5 px-3 rounded-xl bg-[#FF6800] hover:bg-[#FF8F29] text-white text-xs font-extrabold transition">
                         Keng qamrovli subsidiya
                     </button>
-                    <button type="button" onclick="calcShowSprinklerSubsidy('sprinkler')" class="py-2.5 px-3 rounded-xl bg-[#00774A] hover:bg-[#00774A] text-white text-xs font-extrabold transition">
+                    <button type="button" onclick="calcShowSprinklerSubsidy('sprinkler')" class="py-2.5 px-3 rounded-xl bg-[#FF6800] hover:bg-[#FF8F29] text-white text-xs font-extrabold transition">
                         Sprinkler subsidiya
                     </button>
-                    <button type="button" onclick="calcShowSprinklerSubsidy('mobile')" class="py-2.5 px-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold transition">
+                    <button type="button" onclick="calcShowSprinklerSubsidy('mobile')" class="py-2.5 px-3 rounded-xl bg-[#402022] hover:bg-[#5A3E3F] text-white text-xs font-extrabold transition">
                         Mobil subsidiya
                     </button>
                 </div>
@@ -1096,7 +1096,7 @@ function renderCalcStage() {
 
         body.innerHTML = `
             <div class="max-w-xl mx-auto bg-white/90 rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-sm space-y-5">
-                <div class="w-full py-2.5 px-4 rounded-2xl text-white text-center font-extrabold text-sm" style="background:linear-gradient(135deg,#144835,#00774A);">
+                <div class="w-full py-2.5 px-4 rounded-2xl text-white text-center font-extrabold text-sm" style="background:#402022;">
                     ${item.name}
                 </div>
                 <div class="rounded-2xl overflow-hidden border border-slate-200 h-40 bg-slate-900">
@@ -1107,7 +1107,7 @@ function renderCalcStage() {
                         Ekin maydoni (GA)
                     </label>
                     <input id="simpleHectaresInput" type="number" min="0.1" step="0.1" value="${CALC_STATE.hectares}" placeholder="Gektarni kiriting"
-                           class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-[#00774A] bg-white text-base font-extrabold text-[#402022] outline-none transition">
+                           class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-[#FF6800] bg-white text-base font-extrabold text-[#402022] outline-none transition">
                 </div>
                 <button type="button" onclick="calcComputeSimple()" class="w-full py-3.5 px-5 rounded-2xl text-white font-black text-sm shadow-md transition flex items-center justify-center gap-2 hover:brightness-105" style="background:#FF6800;">
                     <i class="fa-solid fa-calculator"></i> Hisoblash
@@ -1124,7 +1124,7 @@ function renderCalcStage() {
 
         body.innerHTML = `
             <div class="max-w-xl mx-auto bg-white/90 rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-sm space-y-4">
-                <div class="w-full py-2.5 px-4 rounded-2xl text-white text-center font-black text-sm" style="background:linear-gradient(135deg,#144835,#00774A);">
+                <div class="w-full py-2.5 px-4 rounded-2xl text-white text-center font-black text-sm" style="background:#402022;">
                     Hisoblash natijalari
                 </div>
                 <div class="divide-y divide-slate-200 border border-slate-200 rounded-2xl overflow-hidden text-xs sm:text-sm">
@@ -1136,9 +1136,9 @@ function renderCalcStage() {
                         <span class="font-bold text-slate-600">Maydon yuzasi (ga):</span>
                         <strong class="font-black text-[#402022]">${r.ha.toFixed(1)} GA</strong>
                     </div>
-                    <div class="flex justify-between p-3.5 bg-emerald-50">
+                    <div class="flex justify-between p-3.5 bg-[#FFF1DE]">
                         <span class="font-black text-[#402022]">Taxminiy umumiy narx:</span>
-                        <strong class="font-black text-[#00774A] text-base">${formatSum(r.total)}</strong>
+                        <strong class="font-black text-[#C24E00] text-base">${formatSum(r.total)}</strong>
                     </div>
                 </div>
                 <button type="button" onclick="calcSendEstimateByType('simple')" class="w-full py-3.5 px-4 rounded-2xl text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition hover:brightness-105" style="background:#FF6800;">
@@ -1205,15 +1205,15 @@ function renderCalcStage() {
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                         <label class="block text-[11px] font-extrabold text-[#402022] mb-1">Hovuz uzunligi (metr)</label>
-                        <input id="pondLengthInput" type="number" min="1" step="0.5" value="${p.length}" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#00774A] text-sm font-extrabold text-[#402022] outline-none">
+                        <input id="pondLengthInput" type="number" min="1" step="0.5" value="${p.length}" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#FF6800] text-sm font-extrabold text-[#402022] outline-none">
                     </div>
                     <div>
                         <label class="block text-[11px] font-extrabold text-[#402022] mb-1">Hovuz kengligi (metr)</label>
-                        <input id="pondWidthInput" type="number" min="1" step="0.5" value="${p.width}" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#00774A] text-sm font-extrabold text-[#402022] outline-none">
+                        <input id="pondWidthInput" type="number" min="1" step="0.5" value="${p.width}" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#FF6800] text-sm font-extrabold text-[#402022] outline-none">
                     </div>
                     <div>
                         <label class="block text-[11px] font-extrabold text-[#402022] mb-1">Hovuz chuqurligi (metr)</label>
-                        <input id="pondDepthInput" type="number" min="0.5" step="0.2" value="${p.depth}" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#00774A] text-sm font-extrabold text-[#402022] outline-none">
+                        <input id="pondDepthInput" type="number" min="0.5" step="0.2" value="${p.depth}" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#FF6800] text-sm font-extrabold text-[#402022] outline-none">
                     </div>
                 </div>
 
@@ -1231,29 +1231,29 @@ function renderCalcStage() {
                             <span class="font-bold text-slate-600">Beton hajmi:</span>
                             <strong class="font-black text-[#402022]">${p.concreteVolume} m³</strong>
                         </div>
-                        <div class="flex justify-between items-center p-3 bg-emerald-50">
-                            <span class="font-extrabold text-[#144835]">Hovuz hajmi:</span>
-                            <strong class="font-black text-[#00774A]">${p.waterVolume} m³</strong>
+                        <div class="flex justify-between items-center p-3 bg-[#FFF1DE]">
+                            <span class="font-extrabold text-[#402022]">Hovuz hajmi:</span>
+                            <strong class="font-black text-[#C24E00]">${p.waterVolume} m³</strong>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                         <div>
                             <label class="block text-[11px] font-extrabold text-[#402022] mb-1">Geomembrana narxi (m²)</label>
-                            <input id="pondGeoPriceInput" type="number" min="0" step="500" value="${p.geoPrice}" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#00774A] text-sm font-extrabold text-[#402022] outline-none">
+                            <input id="pondGeoPriceInput" type="number" min="0" step="500" value="${p.geoPrice}" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#FF6800] text-sm font-extrabold text-[#402022] outline-none">
                         </div>
                         <div>
                             <label class="block text-[11px] font-extrabold text-[#402022] mb-1">Geotekstil narxi (m²)</label>
-                            <input id="pondTextilePriceInput" type="number" min="0" step="500" value="${p.textilePrice}" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#00774A] text-sm font-extrabold text-[#402022] outline-none">
+                            <input id="pondTextilePriceInput" type="number" min="0" step="500" value="${p.textilePrice}" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#FF6800] text-sm font-extrabold text-[#402022] outline-none">
                         </div>
                     </div>
 
-                    <button type="button" onclick="calcComputePondPrices(true)" class="w-full py-3 px-4 rounded-2xl bg-[#144835] hover:bg-[#402022] text-white font-black text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                    <button type="button" onclick="calcComputePondPrices(true)" class="w-full py-3 px-4 rounded-2xl bg-[#FF6800] hover:bg-[#FF8F29] text-white font-black text-xs sm:text-sm transition flex items-center justify-center gap-2">
                         <i class="fa-solid fa-coins"></i> Summa
                     </button>
 
                     ${p.totalCost > 0 ? `
-                        <div class="divide-y divide-slate-200 border-2 border-[#00774A]/40 rounded-2xl overflow-hidden text-xs sm:text-sm">
+                        <div class="divide-y divide-slate-200 border-2 border-[#FF6800]/40 rounded-2xl overflow-hidden text-xs sm:text-sm">
                             <div class="flex justify-between items-center p-3 bg-white">
                                 <span class="font-bold text-slate-600">Geomembrana summasi:</span>
                                 <strong class="font-extrabold text-[#402022]">${formatSum(p.geoCost)}</strong>
@@ -1262,9 +1262,9 @@ function renderCalcStage() {
                                 <span class="font-bold text-slate-600">Geotekstil summasi:</span>
                                 <strong class="font-extrabold text-[#402022]">${formatSum(p.textileCost)}</strong>
                             </div>
-                            <div class="flex justify-between items-center p-3.5 bg-emerald-50">
+                            <div class="flex justify-between items-center p-3.5 bg-[#FFF1DE]">
                                 <span class="font-black text-[#402022]">Umumiy summa:</span>
-                                <strong class="font-black text-[#00774A] text-base">${formatSum(p.totalCost)}</strong>
+                                <strong class="font-black text-[#C24E00] text-base">${formatSum(p.totalCost)}</strong>
                             </div>
                         </div>
 
@@ -1562,7 +1562,7 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 // =========================================================================
-// AI AGRONOM MARKAZI — GLASSMORPHISM (#144835 + #00774A) & MODUL ULASH
+// AI AGRONOM MARKAZI — GLASSMORPHISM (#402022 + #C24E00) & MODUL ULASH
 // =========================================================================
 (function () {
     function showModalElement(el, mode = 'flex') {
@@ -1605,7 +1605,7 @@ window.addEventListener('scroll', () => {
                 width: 100%;
                 max-width: 1000px;
                 overflow: hidden;
-                box-shadow: 0 28px 70px rgba(20, 72, 53,0.24), 0 10px 28px rgba(0, 119, 74,0.16), inset 0 1px 0 rgba(255,255,255,0.95);
+                box-shadow: 0 28px 70px rgba(64, 32, 34,0.24), 0 10px 28px rgba(255, 104, 0,0.16), inset 0 1px 0 rgba(255,255,255,0.95);
                 border: 1px solid rgba(255,255,255,0.90);
                 animation: bahPopIn 0.22s ease-out;
             }
@@ -1619,8 +1619,8 @@ window.addEventListener('scroll', () => {
                 gap: 18px;
                 padding: 18px 22px 22px;
                 background:
-                    radial-gradient(circle at 10% 16%, rgba(20, 72, 53,0.16), transparent 52%),
-                    radial-gradient(circle at 90% 84%, rgba(0, 119, 74,0.18), transparent 52%);
+                    radial-gradient(circle at 10% 16%, rgba(64, 32, 34,0.16), transparent 52%),
+                    radial-gradient(circle at 90% 84%, rgba(255, 104, 0,0.18), transparent 52%);
             }
             .bah-cards-3 {
                 display: grid;
@@ -1640,7 +1640,7 @@ window.addEventListener('scroll', () => {
                 backdrop-filter: blur(18px) saturate(165%);
                 -webkit-backdrop-filter: blur(18px) saturate(165%);
                 border: 1px solid rgba(255,255,255,0.94);
-                box-shadow: 0 10px 26px rgba(20, 72, 53,0.09), inset 0 1px 0 rgba(255,255,255,0.96);
+                box-shadow: 0 10px 26px rgba(64, 32, 34,0.09), inset 0 1px 0 rgba(255,255,255,0.96);
                 border-radius: 22px;
                 padding: 18px 14px 14px;
                 display: flex;
@@ -1653,11 +1653,11 @@ window.addEventListener('scroll', () => {
             }
             .bah-tool-card:hover {
                 transform: translateY(-4px);
-                box-shadow: 0 16px 32px rgba(20, 72, 53,0.16), 0 6px 18px rgba(0, 119, 74,0.16);
-                border-color: rgba(0, 119, 74,0.68);
+                box-shadow: 0 16px 32px rgba(64, 32, 34,0.16), 0 6px 18px rgba(255, 104, 0,0.16);
+                border-color: rgba(255, 104, 0,0.68);
             }
             .bah-tool-card.featured {
-                border: 1.5px solid rgba(0, 119, 74,0.72);
+                border: 1.5px solid rgba(255, 104, 0,0.72);
             }
             .bah-glass-icon {
                 width: 48px;
@@ -1671,14 +1671,14 @@ window.addEventListener('scroll', () => {
                 backdrop-filter: blur(12px);
                 -webkit-backdrop-filter: blur(12px);
                 border: 1px solid rgba(255,255,255,0.92);
-                box-shadow: 0 8px 18px rgba(20, 72, 53,0.12), inset 0 1px 0 rgba(255,255,255,0.96);
+                box-shadow: 0 8px 18px rgba(64, 32, 34,0.12), inset 0 1px 0 rgba(255,255,255,0.96);
             }
             .bah-popular-pill {
                 position: absolute;
                 top: -12px;
                 left: 50%;
                 transform: translateX(-50%);
-                background: linear-gradient(135deg, #144835, #00774A);
+                background: #FF6800;
                 color: #FFFFFF;
                 font-size: 10.5px;
                 font-weight: 800;
@@ -1688,7 +1688,7 @@ window.addEventListener('scroll', () => {
                 align-items: center;
                 gap: 5px;
                 white-space: nowrap;
-                box-shadow: 0 4px 12px rgba(20, 72, 53,0.28);
+                box-shadow: 0 4px 12px rgba(64, 32, 34,0.28);
             }
             .bah-thumb-wrap {
                 position: relative;
@@ -1724,11 +1724,11 @@ window.addEventListener('scroll', () => {
             .bah-action-btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
             .bah-action-btn.green {
                 background: #FF6800;
-                box-shadow: 0 6px 14px rgba(0, 119, 74,0.30);
+                box-shadow: 0 6px 14px rgba(255, 104, 0,0.30);
             }
             .bah-action-btn.blue {
                 background: #FF6800;
-                box-shadow: 0 6px 14px rgba(20, 72, 53,0.30);
+                box-shadow: 0 6px 14px rgba(64, 32, 34,0.30);
             }
             .sf-sidebar #bogbonHeaderAgroWeatherBtn {
                 display: none !important;
@@ -1759,7 +1759,7 @@ window.addEventListener('scroll', () => {
         if (!modal) {
             modal = document.createElement('div');
             modal.id = 'agroAssistantHubModal';
-            modal.style.cssText = 'position:fixed;inset:0;z-index:9996;background:rgba(12,28,58,0.44);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:14px;overflow-y:auto;';
+            modal.style.cssText = 'position:fixed;inset:0;z-index:9996;background:rgba(43,20,22,0.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:14px;overflow-y:auto;';
             modal.onclick = function (e) {
                 if (e.target === modal) window.closeAgroAssistantHub();
             };
@@ -1768,14 +1768,14 @@ window.addEventListener('scroll', () => {
 
         modal.innerHTML = `
             <div id="bogbonAiHubCard">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;background:rgba(255,255,255,0.68);border-bottom:1px solid rgba(20, 72, 53,0.10);flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;background:rgba(255,255,255,0.68);border-bottom:1px solid rgba(64, 32, 34,0.10);flex-wrap:wrap;">
                     <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-                        <div style="display:flex;align-items:center;gap:9px;padding-right:16px;border-right:1.5px solid rgba(20, 72, 53,0.14);">
+                        <div style="display:flex;align-items:center;gap:9px;padding-right:16px;border-right:1.5px solid rgba(64, 32, 34,0.14);">
                             <img src="/images/brand/logo-orange.svg" alt="Bog‘Bon" width="126" height="23">
                         </div>
 
                         <div style="display:flex;align-items:center;gap:12px;">
-                            <span style="width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#144835,#00774A);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 6px 16px rgba(20, 72, 53,0.28);">
+                            <span style="width:42px;height:42px;border-radius:14px;background:#FF6800;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 6px 16px rgba(64, 32, 34,0.28);">
                                 <i class="fa-solid fa-robot"></i>
                             </span>
                             <div>
@@ -1787,15 +1787,15 @@ window.addEventListener('scroll', () => {
                         </div>
                     </div>
 
-                    <button type="button" onclick="window.closeAgroAssistantHub()" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(20, 72, 53,0.16);background:rgba(255,255,255,0.85);color:#402022;font-size:15px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;">
+                    <button type="button" onclick="window.closeAgroAssistantHub()" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(64, 32, 34,0.16);background:rgba(255,255,255,0.85);color:#402022;font-size:15px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;">
                         ✕
                     </button>
                 </div>
 
                 <div class="bah-body-grid">
-                    <div class="bah-left-banner" style="position:relative;border-radius:22px;overflow:hidden;min-height:390px;padding:24px 18px 18px;display:flex;flex-direction:column;justify-content:space-between;background:#144835 url('/images/brand/pattern-green.svg') center/cover;border:1px solid rgba(255,255,255,0.45);box-shadow:0 16px 34px rgba(20, 72, 53,0.24);">
+                    <div class="bah-left-banner" style="position:relative;border-radius:22px;overflow:hidden;min-height:390px;padding:24px 18px 18px;display:flex;flex-direction:column;justify-content:space-between;background:#FF6800 url('/images/brand/pattern-orange.svg') center/cover;border:1px solid rgba(255,255,255,0.45);box-shadow:0 16px 34px rgba(64, 32, 34,0.24);">
                         <div style="position:absolute;top:-50px;right:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0.28),transparent 70%);pointer-events:none;"></div>
-                        <div style="position:absolute;bottom:-60px;left:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(0, 119, 74,0.48),transparent 70%);pointer-events:none;"></div>
+                        <div style="position:absolute;bottom:-60px;left:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255, 104, 0,0.48),transparent 70%);pointer-events:none;"></div>
 
                         <div style="position:relative;z-index:2;color:#FFFFFF;">
                             <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.34);font-size:11px;font-weight:800;margin-bottom:14px;">
@@ -1807,11 +1807,11 @@ window.addEventListener('scroll', () => {
                             <p style="margin:0 0 14px;font-size:12.5px;font-weight:500;color:rgba(255,255,255,0.92);line-height:1.5;">
                                 Ekinlaringiz uchun eng yaxshi yechimlarni bir joyda oling!
                             </p>
-                            <div style="width:42px;height:4px;border-radius:99px;background:linear-gradient(90deg,#FFFFFF,#88D49E);"></div>
+                            <div style="width:42px;height:4px;border-radius:99px;background:linear-gradient(90deg,#FFFFFF,#EADFCD);"></div>
                         </div>
 
                         <div style="position:relative;z-index:2;background:rgba(255,255,255,0.20);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:16px;padding:11px 12px;display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,0.38);">
-                            <span style="width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,0.92);color:#00774A;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">
+                            <span style="width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,0.92);color:#C24E00;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">
                                 <i class="fa-solid fa-check"></i>
                             </span>
                             <span style="font-size:11.5px;font-weight:700;color:#FFFFFF;line-height:1.35;">
@@ -1849,7 +1849,7 @@ window.addEventListener('scroll', () => {
 
                             <div class="bah-tool-card" onclick="window.launchHubTool('water', event)">
                                 <div style="width:100%;display:flex;flex-direction:column;align-items:center;">
-                                    <span class="bah-glass-icon" style="background:linear-gradient(135deg,rgba(20, 72, 53,0.20),rgba(255,255,255,0.85));color:#144835;">
+                                    <span class="bah-glass-icon" style="background:linear-gradient(135deg,rgba(64, 32, 34,0.20),rgba(255,255,255,0.85));color:#402022;">
                                         <i class="fa-solid fa-droplet"></i>
                                     </span>
                                     <div style="font-size:16px;font-weight:900;color:#402022;margin-bottom:6px;">Suv kalkulyatori</div>
@@ -1868,7 +1868,7 @@ window.addEventListener('scroll', () => {
 
                             <div class="bah-tool-card" onclick="window.launchHubTool('fertilizer', event)">
                                 <div style="width:100%;display:flex;flex-direction:column;align-items:center;">
-                                    <span class="bah-glass-icon" style="background:linear-gradient(135deg,rgba(0, 119, 74,0.22),rgba(255,255,255,0.85));color:#00774A;">
+                                    <span class="bah-glass-icon" style="background:linear-gradient(135deg,rgba(255, 104, 0,0.22),rgba(255,255,255,0.85));color:#C24E00;">
                                         <i class="fa-solid fa-flask"></i>
                                     </span>
                                     <div style="font-size:16px;font-weight:900;color:#402022;margin-bottom:6px;">O‘g‘it kalkulyatori</div>
@@ -1894,13 +1894,13 @@ window.addEventListener('scroll', () => {
                                 <div style="font-size:13px;font-weight:900;color:#402022;margin-bottom:4px;">Nega AI Agronom Markazi?</div>
                                 <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:11.5px;font-weight:700;color:#5A3E3F;">
                                     <span style="display:inline-flex;align-items:center;gap:5px;">
-                                        <i class="fa-regular fa-circle-check" style="color:#00774A;"></i> Tez va aniq maslahat
+                                        <i class="fa-regular fa-circle-check" style="color:#FF6800;"></i> Tez va aniq maslahat
                                     </span>
                                     <span style="display:inline-flex;align-items:center;gap:5px;">
-                                        <i class="fa-regular fa-circle-check" style="color:#144835;"></i> Amaliy tavsiyalar
+                                        <i class="fa-regular fa-circle-check" style="color:#FF6800;"></i> Amaliy tavsiyalar
                                     </span>
                                     <span style="display:inline-flex;align-items:center;gap:5px;">
-                                        <i class="fa-regular fa-circle-check" style="color:#00774A;"></i> Fermerlar uchun qulay
+                                        <i class="fa-regular fa-circle-check" style="color:#FF6800;"></i> Fermerlar uchun qulay
                                     </span>
                                 </div>
                             </div>
@@ -1951,7 +1951,7 @@ window.addEventListener('scroll', () => {
                 backBtn.type = 'button';
                 backBtn.className = 'bah-back-to-hub-btn';
                 backBtn.innerHTML = '<i class="fa-solid fa-arrow-left"></i> <span>Markazga qaytish</span>';
-                backBtn.style.cssText = 'display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:12px;border:1px solid rgba(20, 72, 53,0.22);background:rgba(255,255,255,0.90);color:#144835;font-size:13px;font-weight:800;cursor:pointer;';
+                backBtn.style.cssText = 'display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:12px;border:1px solid rgba(64, 32, 34,0.22);background:rgba(255,255,255,0.90);color:#402022;font-size:13px;font-weight:800;cursor:pointer;';
                 backBtn.onclick = function (e) {
                     e.preventDefault();
                     e.stopPropagation();
@@ -1975,7 +1975,7 @@ window.addEventListener('scroll', () => {
                 backBtn.type = 'button';
                 backBtn.className = 'bah-back-to-hub-btn';
                 backBtn.innerHTML = '<i class="fa-solid fa-arrow-left"></i> <span>Markazga qaytish</span>';
-                backBtn.style.cssText = 'display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:11px;border:1px solid rgba(20, 72, 53,0.22);background:rgba(255,255,255,0.90);color:#144835;font-size:12.5px;font-weight:800;cursor:pointer;';
+                backBtn.style.cssText = 'display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:11px;border:1px solid rgba(64, 32, 34,0.22);background:rgba(255,255,255,0.90);color:#402022;font-size:12.5px;font-weight:800;cursor:pointer;';
                 backBtn.onclick = function (e) {
                     e.preventDefault();
                     e.stopPropagation();
@@ -1993,7 +1993,7 @@ window.addEventListener('scroll', () => {
         backBtn.type = 'button';
         backBtn.className = 'bah-back-to-hub-btn';
         backBtn.innerHTML = '<i class="fa-solid fa-arrow-left"></i> <span>Markazga qaytish</span>';
-        backBtn.style.cssText = 'display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:10px;border:1px solid rgba(20, 72, 53,0.22);background:rgba(255,255,255,0.90);color:#144835;font-size:12.5px;font-weight:800;cursor:pointer;margin-right:8px;z-index:50;';
+        backBtn.style.cssText = 'display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:10px;border:1px solid rgba(64, 32, 34,0.22);background:rgba(255,255,255,0.90);color:#402022;font-size:12.5px;font-weight:800;cursor:pointer;margin-right:8px;z-index:50;';
         backBtn.onclick = function (e) {
             e.preventDefault();
             e.stopPropagation();

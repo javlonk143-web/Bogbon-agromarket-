@@ -5,11 +5,11 @@
   global.BogbonAdmin.pages = global.BogbonAdmin.pages || {};
 
   const MOVEMENT_META = {
-    stock_in: { label: "Kirim", bg: "#dcfce7", color: "#166534", border: "#86efac" },
+    stock_in: { label: "Kirim", bg: "#E6F4EA", color: "#144835", border: "#88D49E" },
     manual_out: { label: "Qo‘lda chiqim", bg: "#fef2f2", color: "#b91c1c", border: "#fecaca" },
-    order_reserve: { label: "Buyurtma rezervi", bg: "#eff6ff", color: "#1d4ed8", border: "#bfdbfe" },
-    order_release: { label: "Rezerv qaytarilishi", bg: "#f0fdf4", color: "#15803d", border: "#bbf7d0" },
-    order_shipment: { label: "Buyurtma jo‘natilishi", bg: "#f5f3ff", color: "#6d28d9", border: "#ddd6fe" },
+    order_reserve: { label: "Buyurtma rezervi", bg: "#E3F4F6", color: "#004762", border: "#B6E4E5" },
+    order_release: { label: "Rezerv qaytarilishi", bg: "#E6F4EA", color: "#00774A", border: "#B9E4C5" },
+    order_shipment: { label: "Buyurtma jo‘natilishi", bg: "#f5f3ff", color: "#402022", border: "#ddd6fe" },
     inventory_adjustment: { label: "Inventarizatsiya tuzatishi", bg: "#fffbeb", color: "#b45309", border: "#fde68a" },
   };
 
@@ -77,7 +77,7 @@
     if (status === "low") {
       return `<span style="display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#fffbeb;color:#b45309;border:1px solid #fde68a;">Kam qolgan</span>`;
     }
-    return `<span style="display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#dcfce7;color:#166534;border:1px solid #86efac;">Yetarli</span>`;
+    return `<span style="display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#E6F4EA;color:#144835;border:1px solid #88D49E;">Yetarli</span>`;
   }
 
   class InventoryPage {
@@ -392,7 +392,7 @@
           label: "Jami mahsulotlar",
           value: `${stats.total_products} ta`,
           sub: `Band qilingan: ${formatQty(stats.total_reserved_stock)}`,
-          accent: "#0f172a",
+          accent: "#402022",
           active: activeTab === "balances" && filters.status === "all",
         },
         {
@@ -400,7 +400,7 @@
           label: "Jami qoldiq",
           value: formatQty(stats.total_physical_stock),
           sub: breakdownText,
-          accent: "#15803d",
+          accent: "#00774A",
           active: activeTab === "balances" && filters.status === "adequate",
         },
         {
@@ -430,14 +430,14 @@
                 type="button"
                 data-inv-kpi="${c.id}"
                 style="text-align:left;padding:15px 16px;border-radius:16px;background:#ffffff;border:1.5px solid ${
-                  c.active ? "#16a34a" : "#e2e8f0"
+                  c.active ? "#00774A" : "#EADFCD"
                 };box-shadow:${
                 c.active ? "0 4px 12px rgba(22,163,74,0.12)" : "none"
               };cursor:pointer;transition:all 0.15s ease;"
               >
-                <div style="font-size:12.5px;font-weight:600;color:#64748b;margin-bottom:6px;">${escapeHtml(c.label)}</div>
+                <div style="font-size:12.5px;font-weight:600;color:#746767;margin-bottom:6px;">${escapeHtml(c.label)}</div>
                 <div style="font-size:23px;font-weight:800;color:${c.accent};line-height:1.15;">${escapeHtml(c.value)}</div>
-                <div style="font-size:11.5px;color:#64748b;margin-top:5px;">${escapeHtml(c.sub)}</div>
+                <div style="font-size:11.5px;color:#746767;margin-top:5px;">${escapeHtml(c.sub)}</div>
               </button>
             `
             )
@@ -486,10 +486,10 @@
         <section class="prd-card">
           ${
             loading
-              ? `<div style="padding:36px;text-align:center;color:#64748b;font-weight:700;">Mahsulotlar qoldig‘i yuklanmoqda...</div>`
+              ? `<div style="padding:36px;text-align:center;color:#746767;font-weight:700;">Mahsulotlar qoldig‘i yuklanmoqda...</div>`
               : items.length === 0
-              ? `<div style="padding:36px;text-align:center;color:#64748b;">
-                   <strong style="display:block;color:#0f172a;margin-bottom:4px;">Mahsulotlar topilmadi</strong>
+              ? `<div style="padding:36px;text-align:center;color:#746767;">
+                   <strong style="display:block;color:#402022;margin-bottom:4px;">Mahsulotlar topilmadi</strong>
                    Tanlangan filtr bo‘yicha mahsulot mavjud emas.
                  </div>`
               : `
@@ -513,8 +513,8 @@
                   ${items
                     .map((item) => {
                       const imgHtml = item.image_url
-                        ? `<img src="${escapeHtml(item.image_url)}" alt="" style="width:38px;height:38px;border-radius:10px;object-fit:cover;border:1px solid #e2e8f0;" />`
-                        : `<span style="width:38px;height:38px;border-radius:10px;background:#f1f5f9;color:#64748b;display:inline-flex;align-items:center;justify-content:center;"><i data-lucide="package" style="width:17px;height:17px;"></i></span>`;
+                        ? `<img src="${escapeHtml(item.image_url)}" alt="" style="width:38px;height:38px;border-radius:10px;object-fit:cover;border:1px solid #EADFCD;" />`
+                        : `<span style="width:38px;height:38px;border-radius:10px;background:#F6EFE3;color:#746767;display:inline-flex;align-items:center;justify-content:center;"><i data-lucide="package" style="width:17px;height:17px;"></i></span>`;
 
                       return `
                         <tr>
@@ -526,7 +526,7 @@
                           <td><strong>${escapeHtml(item.sku)}</strong></td>
                           <td>${escapeHtml(item.category_name)}</td>
                           <td><strong>${formatQty(item.physical_quantity, item.unit)}</strong></td>
-                          <td style="color:${item.reserved_quantity > 0 ? "#1d4ed8" : "#64748b"};font-weight:700;">
+                          <td style="color:${item.reserved_quantity > 0 ? "#004762" : "#746767"};font-weight:700;">
                             ${formatQty(item.reserved_quantity, item.unit)}
                           </td>
                           <td>
@@ -535,7 +535,7 @@
                                 ? "#b91c1c"
                                 : item.available_quantity <= item.min_stock
                                 ? "#b45309"
-                                : "#15803d"
+                                : "#00774A"
                             };">
                               ${formatQty(item.available_quantity, item.unit)}
                             </strong>
@@ -592,7 +592,7 @@
               </table>
             </div>
 
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #f1f5f9;font-size:13px;color:#64748b;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #F6EFE3;font-size:13px;color:#746767;">
               <span>Sahifa ${pagination.page} / ${pagination.totalPages} (Jami: ${pagination.totalItems} ta mahsulot)</span>
               <div style="display:flex;gap:8px;">
                 <button id="invPrevPageBtn" type="button" class="prd-btn" ${pagination.page <= 1 ? "disabled" : ""}>Oldingi</button>
@@ -631,14 +631,14 @@
         </section>
 
         <section class="prd-card">
-          <div style="font-size:12px;color:#64748b;margin-bottom:10px;">
+          <div style="font-size:12px;color:#746767;margin-bottom:10px;">
             Tarixiy yozuvlar o‘zgartirilmaydi va o‘chirilmaydi. Xatoliklar alohida inventarizatsiya tuzatishi bilan qayd etiladi.
           </div>
           ${
             loading
-              ? `<div style="padding:36px;text-align:center;color:#64748b;font-weight:700;">Harakatlar tarixi yuklanmoqda...</div>`
+              ? `<div style="padding:36px;text-align:center;color:#746767;font-weight:700;">Harakatlar tarixi yuklanmoqda...</div>`
               : movements.length === 0
-              ? `<div style="padding:36px;text-align:center;color:#64748b;">Harakatlar tarixi bo‘sh.</div>`
+              ? `<div style="padding:36px;text-align:center;color:#746767;">Harakatlar tarixi bo‘sh.</div>`
               : `
             <div class="prd-table-wrap">
               <table class="prd-table">
@@ -660,9 +660,9 @@
                     .map((m) => {
                       const meta = MOVEMENT_META[m.movement_type] || {
                         label: m.movement_type,
-                        bg: "#f1f5f9",
-                        color: "#334155",
-                        border: "#cbd5e1",
+                        bg: "#F6EFE3",
+                        color: "#5A3E3F",
+                        border: "#DCCFBA",
                       };
                       const qtyNum = Number(m.quantity || 0);
                       const qtyPrefix = qtyNum > 0 ? "+" : "";
@@ -689,7 +689,7 @@
                             </span>
                           </td>
                           <td>
-                            <strong style="color:${qtyNum >= 0 ? "#15803d" : "#b91c1c"};">
+                            <strong style="color:${qtyNum >= 0 ? "#00774A" : "#b91c1c"};">
                               ${qtyPrefix}${formatQty(qtyNum, m.unit)}
                             </strong>
                           </td>
@@ -706,7 +706,7 @@
               </table>
             </div>
 
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #f1f5f9;font-size:13px;color:#64748b;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #F6EFE3;font-size:13px;color:#746767;">
               <span>Sahifa ${movPagination.page} / ${movPagination.totalPages} (Jami: ${movPagination.totalItems} ta yozuv)</span>
               <div style="display:flex;gap:8px;">
                 <button id="movPrevPageBtn" type="button" class="prd-btn" ${movPagination.page <= 1 ? "disabled" : ""}>Oldingi</button>
@@ -745,8 +745,8 @@
         return `
           <div class="prd-modal-backdrop" id="invModalBackdrop">
             <div class="prd-modal" style="max-width:560px;">
-              <h3 style="margin:0 0 6px;font-size:17px;font-weight:800;color:#0f172a;">Mahsulot kirimi qo‘shish</h3>
-              <p style="margin:0 0 12px;font-size:12.5px;color:#64748b;">
+              <h3 style="margin:0 0 6px;font-size:17px;font-weight:800;color:#402022;">Mahsulot kirimi qo‘shish</h3>
+              <p style="margin:0 0 12px;font-size:12.5px;color:#746767;">
                 Kirim tasdiqlanganda mahsulotning joriy qoldig‘i oshiriladi va tarixga yoziladi.
               </p>
               ${this.state.modalError ? `<div class="prd-alert prd-alert-error">${escapeHtml(this.state.modalError)}</div>` : ""}
@@ -811,7 +811,7 @@
           <div class="prd-modal-backdrop" id="invModalBackdrop">
             <div class="prd-modal" style="max-width:520px;">
               <h3 style="margin:0 0 6px;font-size:17px;font-weight:800;color:#b91c1c;">Mahsulot chiqimi qo‘shish</h3>
-              <p style="margin:0 0 12px;font-size:12.5px;color:#64748b;">
+              <p style="margin:0 0 12px;font-size:12.5px;color:#746767;">
                 Chiqim miqdori mavjud qoldiqdan (${formatQty(
                   selectedProd?.available_quantity || 0,
                   selectedProd?.unit || "dona"
@@ -866,8 +866,8 @@
         return `
           <div class="prd-modal-backdrop" id="invModalBackdrop">
             <div class="prd-modal" style="max-width:520px;">
-              <h3 style="margin:0 0 6px;font-size:17px;font-weight:800;color:#0f172a;">Inventarizatsiya (Qoldiqni solishtirish)</h3>
-              <p style="margin:0 0 12px;font-size:12.5px;color:#64748b;">
+              <h3 style="margin:0 0 6px;font-size:17px;font-weight:800;color:#402022;">Inventarizatsiya (Qoldiqni solishtirish)</h3>
+              <p style="margin:0 0 12px;font-size:12.5px;color:#746767;">
                 Ombordagi haqiqiy sanalgan miqdorni kiriting. Tasdiqlangandan keyingina mahsulot qoldig‘i yangilanadi.
               </p>
               ${this.state.modalError ? `<div class="prd-alert prd-alert-error">${escapeHtml(this.state.modalError)}</div>` : ""}
@@ -880,7 +880,7 @@
               <div class="prd-form-grid-2" style="margin-top:8px;">
                 <div class="prd-field">
                   <label class="prd-label">Tizimdagi joriy qoldiq</label>
-                  <input type="text" readonly value="${formatQty(sysQty, selectedProd?.unit || "dona")}" class="prd-input" style="background:#f8fafc;font-weight:700;" />
+                  <input type="text" readonly value="${formatQty(sysQty, selectedProd?.unit || "dona")}" class="prd-input" style="background:#FBF7F0;font-weight:700;" />
                 </div>
                 <div class="prd-field">
                   <label class="prd-label">Haqiqiy sanalgan qoldiq *</label>
@@ -888,9 +888,9 @@
                 </div>
               </div>
 
-              <div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;display:flex;justify-content:space-between;font-size:13px;">
+              <div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:#FBF7F0;border:1px solid #EADFCD;display:flex;justify-content:space-between;font-size:13px;">
                 <span>Hisoblangan farq:</span>
-                <strong id="invAdjDiffPreview" style="color:#64748b;">0 ${escapeHtml(selectedProd?.unit || "dona")}</strong>
+                <strong id="invAdjDiffPreview" style="color:#746767;">0 ${escapeHtml(selectedProd?.unit || "dona")}</strong>
               </div>
 
               <div class="prd-field" style="margin-top:8px;">
@@ -920,8 +920,8 @@
         return `
           <div class="prd-modal-backdrop" id="invModalBackdrop">
             <div class="prd-modal" style="max-width:440px;">
-              <h3 style="margin:0 0 6px;font-size:17px;font-weight:800;color:#0f172a;">Minimal zaxirani belgilash</h3>
-              <p style="margin:0 0 12px;font-size:12.5px;color:#64748b;">
+              <h3 style="margin:0 0 6px;font-size:17px;font-weight:800;color:#402022;">Minimal zaxirani belgilash</h3>
+              <p style="margin:0 0 12px;font-size:12.5px;color:#746767;">
                 Mavjud qoldiq ushbu me'yordan pastga tushsa, «Kam qolgan» ogohlantirishi ko‘rsatiladi.
               </p>
               ${this.state.modalError ? `<div class="prd-alert prd-alert-error">${escapeHtml(this.state.modalError)}</div>` : ""}
@@ -929,7 +929,7 @@
               <input id="invMinProduct" type="hidden" value="${escapeHtml(selectedProd?.product_id || "")}" />
               <div class="prd-field">
                 <label class="prd-label">Mahsulot</label>
-                <input type="text" readonly value="${escapeHtml(selectedProd?.name || "")}" class="prd-input" style="background:#f8fafc;font-weight:700;" />
+                <input type="text" readonly value="${escapeHtml(selectedProd?.name || "")}" class="prd-input" style="background:#FBF7F0;font-weight:700;" />
               </div>
 
               <div class="prd-field" style="margin-top:8px;">
@@ -986,7 +986,7 @@
               </div>
             </div>
 
-            <div style="display:flex;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #f1f5f9;flex-wrap:wrap;">
+            <div style="display:flex;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #F6EFE3;flex-wrap:wrap;">
               <button
                 type="button"
                 data-inv-tab="balances"
@@ -1146,7 +1146,7 @@
         const preview = root.querySelector("#invAdjDiffPreview");
         if (preview) {
           preview.textContent = `${diff > 0 ? "+" : ""}${formatQty(diff, prod?.unit || "dona")}`;
-          preview.style.color = diff > 0 ? "#15803d" : diff < 0 ? "#b91c1c" : "#64748b";
+          preview.style.color = diff > 0 ? "#00774A" : diff < 0 ? "#b91c1c" : "#746767";
         }
       });
 

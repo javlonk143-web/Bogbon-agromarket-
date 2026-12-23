@@ -205,7 +205,7 @@
  <Styles>
   <Style ss:ID="Header">
    <Font ss:Bold="1" ss:Color="#FFFFFF"/>
-   <Interior ss:Color="#15803D" ss:Pattern="Solid"/>
+   <Interior ss:Color="#00774A" ss:Pattern="Solid"/>
   </Style>
  </Styles>
  ${xmlSheets}

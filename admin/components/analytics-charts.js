@@ -83,14 +83,14 @@
     const unitLabel = options.unit ? ` ${options.unit}` : "";
 
     const palette = {
-      revenue: { bar: "#16a34a", hover: "#15803d" },
-      orders: { bar: "#0284c7", hover: "#0369a1" },
-      quantity: { bar: "#7c3aed", hover: "#6d28d9" },
-      customers: { bar: "#0d9488", hover: "#0f766e" },
-      outflow: { bar: "#ea580c", hover: "#c2410c" },
-      inflow: { bar: "#16a34a", hover: "#15803d" },
-      movements: { bar: "#4f46e5", hover: "#4338ca" },
-      exports: { bar: "#0284c7", hover: "#0369a1" },
+      revenue: { bar: "#FF6800", hover: "#C24E00" },
+      orders: { bar: "#004762", hover: "#004762" },
+      quantity: { bar: "#144835", hover: "#00774A" },
+      customers: { bar: "#59C0D1", hover: "#004762" },
+      outflow: { bar: "#402022", hover: "#746767" },
+      inflow: { bar: "#00774A", hover: "#00774A" },
+      movements: { bar: "#746767", hover: "#402022" },
+      exports: { bar: "#004762", hover: "#004762" },
     };
 
     const barColor = palette[metric].bar;
@@ -98,7 +98,7 @@
 
     if (!Array.isArray(series) || series.length === 0) {
       container.innerHTML = `
-        <div style="padding:36px;text-align:center;color:#64748b;font-size:13px;">
+        <div style="padding:36px;text-align:center;color:#746767;font-size:13px;">
           Tanlangan sana oralig‘ida dinamika ma'lumotlari mavjud emas.
         </div>
       `;
@@ -134,8 +134,8 @@
       const y = padTop + plotH - ratio * plotH;
       const val = maxVal * ratio;
       gridLines.push(`
-        <line x1="${padLeft}" y1="${y.toFixed(1)}" x2="${width - padRight}" y2="${y.toFixed(1)}" stroke="#f1f5f9" stroke-width="1" />
-        <text x="${padLeft - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#64748b">${esc(
+        <line x1="${padLeft}" y1="${y.toFixed(1)}" x2="${width - padRight}" y2="${y.toFixed(1)}" stroke="#F6EFE3" stroke-width="1" />
+        <text x="${padLeft - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#746767">${esc(
         formatCompactValue(val, metric)
       )}</text>
       `);
@@ -175,7 +175,7 @@
           />
           ${
             showLabel
-              ? `<text x="${xCenter.toFixed(1)}" y="${height - 12}" text-anchor="middle" font-size="11" fill="#64748b">${esc(
+              ? `<text x="${xCenter.toFixed(1)}" y="${height - 12}" text-anchor="middle" font-size="11" fill="#746767">${esc(
                   formatShortDate(pt)
                 )}</text>`
               : ""
@@ -188,11 +188,11 @@
       <div style="position:relative;width:100%;">
         <div
           id="anChartTooltip"
-          style="display:none;position:absolute;z-index:10;pointer-events:none;background:#0f172a;color:#ffffff;padding:9px 12px;border-radius:10px;font-size:12px;line-height:1.5;box-shadow:0 8px 20px rgba(15,23,42,0.24);white-space:nowrap;"
+          style="display:none;position:absolute;z-index:10;pointer-events:none;background:#402022;color:#ffffff;padding:9px 12px;border-radius:10px;font-size:12px;line-height:1.5;box-shadow:0 8px 20px rgba(64, 32, 34,0.24);white-space:nowrap;"
         ></div>
         <svg viewBox="0 0 ${width} ${height}" style="width:100%;height:auto;display:block;overflow:visible;">
           ${gridLines.join("")}
-          <line x1="${padLeft}" y1="${padTop + plotH}" x2="${width - padRight}" y2="${padTop + plotH}" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="${padLeft}" y1="${padTop + plotH}" x2="${width - padRight}" y2="${padTop + plotH}" stroke="#DCCFBA" stroke-width="1" />
           ${bars.join("")}
         </svg>
       </div>
@@ -265,7 +265,7 @@
             : "";
 
         tooltip.innerHTML = `
-          <div style="font-weight:700;color:#86efac;margin-bottom:3px;">${esc(pt.label || pt.date)}</div>
+          <div style="font-weight:700;color:#FF8F29;margin-bottom:3px;">${esc(pt.label || pt.date)}</div>
           <div>Haqiqiy tushum: <strong>${esc(formatFullMoney(pt.revenue))}</strong></div>
           ${qtyLine}
           ${buyersLine}
@@ -303,7 +303,7 @@
 
     if (!Array.isArray(series) || series.length === 0) {
       container.innerHTML = `
-        <div style="padding:36px;text-align:center;color:#64748b;font-size:13px;">
+        <div style="padding:36px;text-align:center;color:#746767;font-size:13px;">
           Tanlangan sana oralig‘ida ombor kirim-chiqim harakatlari topilmadi.
         </div>
       `;
@@ -331,8 +331,8 @@
       const y = padTop + plotH - ratio * plotH;
       const val = maxVal * ratio;
       gridLines.push(`
-        <line x1="${padLeft}" y1="${y.toFixed(1)}" x2="${width - padRight}" y2="${y.toFixed(1)}" stroke="#f1f5f9" stroke-width="1" />
-        <text x="${padLeft - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#64748b">${esc(
+        <line x1="${padLeft}" y1="${y.toFixed(1)}" x2="${width - padRight}" y2="${y.toFixed(1)}" stroke="#F6EFE3" stroke-width="1" />
+        <text x="${padLeft - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#746767">${esc(
         formatCompactValue(val, mode === "qty" ? "quantity" : "revenue")
       )}</text>
       `);
@@ -372,7 +372,7 @@
             width="${subBarW.toFixed(1)}"
             height="${Math.max(hIn, vIn > 0 ? 3 : 0).toFixed(1)}"
             rx="3"
-            fill="#16a34a"
+            fill="#00774A"
             opacity="0.92"
           />
           <rect
@@ -381,12 +381,12 @@
             width="${subBarW.toFixed(1)}"
             height="${Math.max(hOut, vOut > 0 ? 3 : 0).toFixed(1)}"
             rx="3"
-            fill="#ea580c"
+            fill="#FF6800"
             opacity="0.92"
           />
           ${
             showLabel
-              ? `<text x="${xCenter.toFixed(1)}" y="${height - 12}" text-anchor="middle" font-size="11" fill="#64748b">${esc(
+              ? `<text x="${xCenter.toFixed(1)}" y="${height - 12}" text-anchor="middle" font-size="11" fill="#746767">${esc(
                   formatShortDate(pt)
                 )}</text>`
               : ""
@@ -397,23 +397,23 @@
 
     container.innerHTML = `
       <div style="position:relative;width:100%;">
-        <div style="display:flex;gap:16px;align-items:center;justify-content:flex-end;margin-bottom:4px;font-size:12px;color:#475569;">
+        <div style="display:flex;gap:16px;align-items:center;justify-content:flex-end;margin-bottom:4px;font-size:12px;color:#746767;">
           <span style="display:inline-flex;align-items:center;gap:6px;">
-            <span style="width:10px;height:10px;border-radius:3px;background:#16a34a;display:inline-block;"></span>
+            <span style="width:10px;height:10px;border-radius:3px;background:#FF6800;display:inline-block;"></span>
             Kirim
           </span>
           <span style="display:inline-flex;align-items:center;gap:6px;">
-            <span style="width:10px;height:10px;border-radius:3px;background:#ea580c;display:inline-block;"></span>
+            <span style="width:10px;height:10px;border-radius:3px;background:#FF6800;display:inline-block;"></span>
             Chiqim
           </span>
         </div>
         <div
           id="anInvChartTooltip"
-          style="display:none;position:absolute;z-index:10;pointer-events:none;background:#0f172a;color:#ffffff;padding:9px 12px;border-radius:10px;font-size:12px;line-height:1.5;box-shadow:0 8px 20px rgba(15,23,42,0.24);white-space:nowrap;"
+          style="display:none;position:absolute;z-index:10;pointer-events:none;background:#402022;color:#ffffff;padding:9px 12px;border-radius:10px;font-size:12px;line-height:1.5;box-shadow:0 8px 20px rgba(64, 32, 34,0.24);white-space:nowrap;"
         ></div>
         <svg viewBox="0 0 ${width} ${height}" style="width:100%;height:auto;display:block;overflow:visible;">
           ${gridLines.join("")}
-          <line x1="${padLeft}" y1="${padTop + plotH}" x2="${width - padRight}" y2="${padTop + plotH}" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="${padLeft}" y1="${padTop + plotH}" x2="${width - padRight}" y2="${padTop + plotH}" stroke="#DCCFBA" stroke-width="1" />
           ${groups.join("")}
         </svg>
       </div>
@@ -429,7 +429,7 @@
       g.addEventListener("mouseenter", () => {
         if (!tooltip || !pt) return;
         tooltip.innerHTML = `
-          <div style="font-weight:700;color:#86efac;margin-bottom:3px;">${esc(pt.label || pt.date)}</div>
+          <div style="font-weight:700;color:#FF8F29;margin-bottom:3px;">${esc(pt.label || pt.date)}</div>
           <div>Kirim: <strong>${esc(formatFullMoney(pt.inflowValue))}</strong> (${esc(
           formatQty(pt.inflowQty)
         )} birlik)</div>

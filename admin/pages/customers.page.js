@@ -41,7 +41,7 @@
 
   function renderAvatar(c) {
     if (c.avatar_url) {
-      return `<img src="${escapeHtml(c.avatar_url)}" alt="" style="width:36px;height:36px;border-radius:999px;object-fit:cover;border:1px solid #e2e8f0;" />`;
+      return `<img src="${escapeHtml(c.avatar_url)}" alt="" style="width:36px;height:36px;border-radius:999px;object-fit:cover;border:1px solid #EADFCD;" />`;
     }
     const initials = String(c.full_name || "M")
       .split(" ")
@@ -49,7 +49,7 @@
       .slice(0, 2)
       .map((s) => s[0].toUpperCase())
       .join("");
-    return `<span style="width:36px;height:36px;border-radius:999px;background:#ecfdf5;color:#15803d;border:1px solid #bbf7d0;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px;">${escapeHtml(
+    return `<span style="width:36px;height:36px;border-radius:999px;background:#E6F4EA;color:#00774A;border:1px solid #B9E4C5;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px;">${escapeHtml(
       initials || "M"
     )}</span>`;
   }
@@ -58,12 +58,12 @@
     const badges = [];
     if (isFarmer) {
       badges.push(
-        `<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:#ecfdf5;color:#15803d;border:1px solid #bbf7d0;">Fermer</span>`
+        `<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:#E6F4EA;color:#00774A;border:1px solid #B9E4C5;">Fermer</span>`
       );
     }
     if (isCustomer || badges.length === 0) {
       badges.push(
-        `<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;">Oddiy xaridor</span>`
+        `<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:#E3F4F6;color:#004762;border:1px solid #B6E4E5;">Oddiy xaridor</span>`
       );
     }
     return `<div style="display:flex;flex-wrap:wrap;gap:4px;">${badges.join("")}</div>`;
@@ -73,7 +73,7 @@
     if (status === "blocked") {
       return `<span style="display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;">Bloklangan</span>`;
     }
-    return `<span style="display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#dcfce7;color:#166534;border:1px solid #86efac;">Faol</span>`;
+    return `<span style="display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#E6F4EA;color:#144835;border:1px solid #88D49E;">Faol</span>`;
   }
 
   class CustomersPage {
@@ -344,28 +344,28 @@
           id: "all",
           label: "Jami mijozlar",
           count: stats.total,
-          accent: "#0f172a",
+          accent: "#402022",
           active: filters.type === "all" && filters.status === "all",
         },
         {
           id: "customer",
           label: "Oddiy xaridorlar",
           count: stats.regular_customers,
-          accent: "#1d4ed8",
+          accent: "#004762",
           active: filters.type === "customer",
         },
         {
           id: "farmer",
           label: "Fermerlar",
           count: stats.farmers,
-          accent: "#15803d",
+          accent: "#00774A",
           active: filters.type === "farmer",
         },
         {
           id: "active",
           label: "Faol mijozlar",
           count: stats.active,
-          accent: "#166534",
+          accent: "#144835",
           active: filters.status === "active",
         },
       ];
@@ -379,12 +379,12 @@
                 type="button"
                 data-crm-kpi="${c.id}"
                 style="text-align:left;padding:15px 16px;border-radius:16px;background:#ffffff;border:1.5px solid ${
-                  c.active ? "#16a34a" : "#e2e8f0"
+                  c.active ? "#FF6800" : "#EADFCD"
                 };box-shadow:${
                 c.active ? "0 4px 12px rgba(22,163,74,0.12)" : "none"
               };cursor:pointer;transition:all 0.15s ease;"
               >
-                <div style="font-size:12.5px;font-weight:600;color:#64748b;margin-bottom:6px;">${escapeHtml(c.label)}</div>
+                <div style="font-size:12.5px;font-weight:600;color:#746767;margin-bottom:6px;">${escapeHtml(c.label)}</div>
                 <div style="font-size:24px;font-weight:800;color:${c.accent};line-height:1.1;">${c.count}</div>
               </button>
             `
@@ -414,19 +414,19 @@
 
       return `
         <div class="prd-modal-backdrop" id="crmDrawerBackdrop" style="justify-content:flex-end;padding:0;">
-          <div style="width:100%;max-width:740px;height:100vh;overflow-y:auto;background:#ffffff;padding:24px;box-shadow:-12px 0 36px rgba(15,23,42,0.16);display:flex;flex-direction:column;gap:16px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:14px;">
+          <div style="width:100%;max-width:740px;height:100vh;overflow-y:auto;background:#ffffff;padding:24px;box-shadow:-12px 0 36px rgba(64, 32, 34,0.16);display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #EADFCD;padding-bottom:14px;">
               <div style="display:flex;align-items:center;gap:12px;">
                 ${renderAvatar(customer)}
                 <div>
                   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <h3 style="margin:0;font-size:18px;font-weight:800;color:#0f172a;">
+                    <h3 style="margin:0;font-size:18px;font-weight:800;color:#402022;">
                       ${escapeHtml(customer.full_name || "Mijoz profili")}
                     </h3>
                     <span class="prd-count-pill">${escapeHtml(customer.customer_code || "")}</span>
                     ${renderStatusBadge(customer.status)}
                   </div>
-                  <div style="font-size:12px;color:#64748b;margin-top:3px;">
+                  <div style="font-size:12px;color:#746767;margin-top:3px;">
                     Ro‘yxatdan o‘tgan: ${formatDate(customer.created_at, true)}
                   </div>
                 </div>
@@ -441,38 +441,38 @@
 
             ${
               this.state.detailLoading
-                ? `<div style="padding:48px;text-align:center;color:#64748b;font-weight:700;">Mijoz profili yuklanmoqda...</div>`
+                ? `<div style="padding:48px;text-align:center;color:#746767;font-weight:700;">Mijoz profili yuklanmoqda...</div>`
                 : `
               <!-- 3. JAMI XARIDLAR STATISTIKASI -->
-              <section style="border:1px solid #e2e8f0;border-radius:14px;padding:14px;background:#f8fafc;">
-                <h4 style="margin:0 0 10px;font-size:13.5px;font-weight:800;color:#0f172a;">3. Jami xaridlar ko‘rsatkichlari</h4>
+              <section style="border:1px solid #EADFCD;border-radius:14px;padding:14px;background:#FBF7F0;">
+                <h4 style="margin:0 0 10px;font-size:13.5px;font-weight:800;color:#402022;">3. Jami xaridlar ko‘rsatkichlari</h4>
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;">
-                  <div style="background:#fff;padding:10px;border-radius:10px;border:1px solid #e2e8f0;">
-                    <div style="font-size:11px;color:#64748b;">Jami buyurtmalar</div>
-                    <div style="font-size:17px;font-weight:800;color:#0f172a;">${purchase_summary.total_orders} ta</div>
+                  <div style="background:#fff;padding:10px;border-radius:10px;border:1px solid #EADFCD;">
+                    <div style="font-size:11px;color:#746767;">Jami buyurtmalar</div>
+                    <div style="font-size:17px;font-weight:800;color:#402022;">${purchase_summary.total_orders} ta</div>
                   </div>
-                  <div style="background:#fff;padding:10px;border-radius:10px;border:1px solid #e2e8f0;">
-                    <div style="font-size:11px;color:#64748b;">Yakunlangan</div>
-                    <div style="font-size:17px;font-weight:800;color:#15803d;">${purchase_summary.completed_orders} ta</div>
+                  <div style="background:#fff;padding:10px;border-radius:10px;border:1px solid #EADFCD;">
+                    <div style="font-size:11px;color:#746767;">Yakunlangan</div>
+                    <div style="font-size:17px;font-weight:800;color:#00774A;">${purchase_summary.completed_orders} ta</div>
                   </div>
-                  <div style="background:#fff;padding:10px;border-radius:10px;border:1px solid #e2e8f0;">
-                    <div style="font-size:11px;color:#64748b;">Bekor qilingan</div>
+                  <div style="background:#fff;padding:10px;border-radius:10px;border:1px solid #EADFCD;">
+                    <div style="font-size:11px;color:#746767;">Bekor qilingan</div>
                     <div style="font-size:17px;font-weight:800;color:#b91c1c;">${purchase_summary.cancelled_orders} ta</div>
                   </div>
-                  <div style="background:#fff;padding:10px;border-radius:10px;border:1px solid #e2e8f0;">
-                    <div style="font-size:11px;color:#64748b;">Jami xarid summasi</div>
-                    <div style="font-size:15px;font-weight:800;color:#15803d;">${formatMoney(purchase_summary.total_spent)}</div>
+                  <div style="background:#fff;padding:10px;border-radius:10px;border:1px solid #EADFCD;">
+                    <div style="font-size:11px;color:#746767;">Jami xarid summasi</div>
+                    <div style="font-size:15px;font-weight:800;color:#00774A;">${formatMoney(purchase_summary.total_spent)}</div>
                   </div>
-                  <div style="background:#fff;padding:10px;border-radius:10px;border:1px solid #e2e8f0;">
-                    <div style="font-size:11px;color:#64748b;">Oxirgi buyurtma</div>
-                    <div style="font-size:12.5px;font-weight:700;color:#334155;">${formatDate(purchase_summary.last_order_date)}</div>
+                  <div style="background:#fff;padding:10px;border-radius:10px;border:1px solid #EADFCD;">
+                    <div style="font-size:11px;color:#746767;">Oxirgi buyurtma</div>
+                    <div style="font-size:12.5px;font-weight:700;color:#5A3E3F;">${formatDate(purchase_summary.last_order_date)}</div>
                   </div>
                 </div>
               </section>
 
               <!-- 1. SHAXSIY MA'LUMOTLAR -->
-              <section style="border:1px solid #e2e8f0;border-radius:14px;padding:14px;">
-                <h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:#0f172a;">1. Shaxsiy ma'lumotlar va mijoz turlari</h4>
+              <section style="border:1px solid #EADFCD;border-radius:14px;padding:14px;">
+                <h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:#402022;">1. Shaxsiy ma'lumotlar va mijoz turlari</h4>
                 <div class="prd-form-grid-2">
                   <div class="prd-field">
                     <label class="prd-label">Ism</label>
@@ -521,8 +521,8 @@
               </section>
 
               <!-- 6. FERMER BO'LSA, DALALAR VA EKINLAR -->
-              <section style="border:1px solid #bbf7d0;border-radius:14px;padding:14px;background:#f0fdf4;">
-                <h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:#14532d;">
+              <section style="border:1px solid #B9E4C5;border-radius:14px;padding:14px;background:#E6F4EA;">
+                <h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:#144835;">
                   6. Fermer xo‘jaligi, dalalar va ekinlar
                 </h4>
                 <div class="prd-form-grid-2">
@@ -551,8 +551,8 @@
                   </button>
                 </div>
 
-                <div style="margin-top:14px;padding-top:12px;border-top:1px solid #bbf7d0;">
-                  <div style="font-size:12.5px;font-weight:800;color:#14532d;margin-bottom:8px;">Dalalar ro‘yxati (${fields.length} ta)</div>
+                <div style="margin-top:14px;padding-top:12px;border-top:1px solid #B9E4C5;">
+                  <div style="font-size:12.5px;font-weight:800;color:#144835;margin-bottom:8px;">Dalalar ro‘yxati (${fields.length} ta)</div>
                   ${
                     fields.length > 0
                       ? `<div class="prd-table-wrap" style="background:#fff;margin-bottom:10px;">
@@ -581,7 +581,7 @@
                             </tbody>
                           </table>
                         </div>`
-                      : `<div style="font-size:12.5px;color:#475569;margin-bottom:8px;">Hozircha dalalar kiritilmagan.</div>`
+                      : `<div style="font-size:12.5px;color:#746767;margin-bottom:8px;">Hozircha dalalar kiritilmagan.</div>`
                   }
                   <div style="display:grid;grid-template-columns:1.5fr 0.8fr 1.2fr 1fr auto;gap:6px;">
                     <input id="crmNewFieldName" type="text" placeholder="Dala nomi" class="prd-input" />
@@ -594,11 +594,11 @@
               </section>
 
               <!-- 2. BUYURTMALAR TARIXI -->
-              <section style="border:1px solid #e2e8f0;border-radius:14px;padding:14px;">
-                <h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:#0f172a;">2. Buyurtmalar tarixi (${orders.length} ta)</h4>
+              <section style="border:1px solid #EADFCD;border-radius:14px;padding:14px;">
+                <h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:#402022;">2. Buyurtmalar tarixi (${orders.length} ta)</h4>
                 ${
                   orders.length === 0
-                    ? `<div style="font-size:13px;color:#64748b;">Ushbu mijozda hali buyurtmalar mavjud emas.</div>`
+                    ? `<div style="font-size:13px;color:#746767;">Ushbu mijozda hali buyurtmalar mavjud emas.</div>`
                     : `<div class="prd-table-wrap">
                         <table class="prd-table">
                           <thead>
@@ -636,18 +636,18 @@
 
               <!-- 4. SEVIMLI MAHSULOTLAR VA 5. MANZILLAR -->
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-                <section style="border:1px solid #e2e8f0;border-radius:14px;padding:14px;">
-                  <h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:#0f172a;">4. Sevimli / ko‘p olingan mahsulotlar</h4>
+                <section style="border:1px solid #EADFCD;border-radius:14px;padding:14px;">
+                  <h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:#402022;">4. Sevimli / ko‘p olingan mahsulotlar</h4>
                   ${
                     favorites.length === 0
-                      ? `<div style="font-size:12.5px;color:#64748b;">Ma'lumot topilmadi.</div>`
+                      ? `<div style="font-size:12.5px;color:#746767;">Ma'lumot topilmadi.</div>`
                       : `<div style="display:flex;flex-direction:column;gap:6px;">
                           ${favorites
                             .map(
                               (f) => `
-                              <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#f8fafc;border-radius:10px;font-size:12.5px;">
+                              <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#FBF7F0;border-radius:10px;font-size:12.5px;">
                                 <strong>${escapeHtml(f.name)}</strong>
-                                <span style="color:#15803d;font-weight:700;">${
+                                <span style="color:#00774A;font-weight:700;">${
                                   f.purchased_qty ? `${f.purchased_qty} ta olingan` : formatMoney(f.price)
                                 }</span>
                               </div>
@@ -658,18 +658,18 @@
                   }
                 </section>
 
-                <section style="border:1px solid #e2e8f0;border-radius:14px;padding:14px;">
-                  <h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:#0f172a;">5. Yetkazib berish manzillari</h4>
+                <section style="border:1px solid #EADFCD;border-radius:14px;padding:14px;">
+                  <h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:#402022;">5. Yetkazib berish manzillari</h4>
                   <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px;">
                     ${
                       addresses.length === 0
-                        ? `<div style="font-size:12.5px;color:#64748b;">Manzillar kiritilmagan.</div>`
+                        ? `<div style="font-size:12.5px;color:#746767;">Manzillar kiritilmagan.</div>`
                         : addresses
                             .map(
                               (a) => `
-                              <div style="padding:7px 10px;background:#f8fafc;border-radius:10px;font-size:12.5px;">
-                                <div style="font-weight:700;color:#0f172a;">${escapeHtml(a.label || "Manzil")}</div>
-                                <div style="color:#475569;">${escapeHtml(a.address_line)}</div>
+                              <div style="padding:7px 10px;background:#FBF7F0;border-radius:10px;font-size:12.5px;">
+                                <div style="font-weight:700;color:#402022;">${escapeHtml(a.label || "Manzil")}</div>
+                                <div style="color:#746767;">${escapeHtml(a.address_line)}</div>
                               </div>
                             `
                             )
@@ -687,8 +687,8 @@
               </div>
 
               <!-- 7. ADMINISTRATOR IZOHLARI -->
-              <section style="border:1px solid #e2e8f0;border-radius:14px;padding:14px;">
-                <h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:#0f172a;">7. Administrator izohlari</h4>
+              <section style="border:1px solid #EADFCD;border-radius:14px;padding:14px;">
+                <h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:#402022;">7. Administrator izohlari</h4>
                 <div style="display:flex;gap:8px;margin-bottom:10px;">
                   <textarea id="crmNewNoteTextarea" rows="2" placeholder="Mijoz bo‘yicha ichki CRM izohi yozing..." class="prd-textarea"></textarea>
                   <button id="crmAddNoteBtn" type="button" class="prd-btn prd-btn-primary" ${this.state.actionBusy ? "disabled" : ""}>
@@ -698,13 +698,13 @@
                 <div style="display:flex;flex-direction:column;gap:6px;">
                   ${
                     notes.length === 0
-                      ? `<div style="font-size:12.5px;color:#64748b;">Izohlar hali yo‘q.</div>`
+                      ? `<div style="font-size:12.5px;color:#746767;">Izohlar hali yo‘q.</div>`
                       : notes
                           .map(
                             (n) => `
-                            <div style="padding:8px 10px;border-radius:10px;background:#f8fafc;font-size:12.5px;">
-                              <div style="color:#0f172a;">${escapeHtml(n.note)}</div>
-                              <div style="font-size:11px;color:#64748b;margin-top:3px;">
+                            <div style="padding:8px 10px;border-radius:10px;background:#FBF7F0;font-size:12.5px;">
+                              <div style="color:#402022;">${escapeHtml(n.note)}</div>
+                              <div style="font-size:11px;color:#746767;margin-top:3px;">
                                 ${escapeHtml(n.created_by_email || "Admin")} • ${formatDate(n.created_at, true)}
                               </div>
                             </div>
@@ -716,13 +716,13 @@
               </section>
 
               <!-- 8. PROFIL HOLATI VA BLOKLASH -->
-              <section style="border:1px solid ${isBlocked ? "#fecaca" : "#e2e8f0"};border-radius:14px;padding:14px;background:${
+              <section style="border:1px solid ${isBlocked ? "#fecaca" : "#EADFCD"};border-radius:14px;padding:14px;background:${
                 isBlocked ? "#fef2f2" : "#ffffff"
               };">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
                   <div>
-                    <h4 style="margin:0 0 4px;font-size:14px;font-weight:800;color:#0f172a;">8. Profil holati</h4>
-                    <div style="font-size:12.5px;color:#475569;">
+                    <h4 style="margin:0 0 4px;font-size:14px;font-weight:800;color:#402022;">8. Profil holati</h4>
+                    <div style="font-size:12.5px;color:#746767;">
                       ${
                         isBlocked
                           ? `Bloklangan (${formatDate(customer.blocked_at, true)}). Sabab: <strong>${escapeHtml(
@@ -757,10 +757,10 @@
       return `
         <div class="prd-modal-backdrop" style="z-index:10060;">
           <div class="prd-modal">
-            <h3 style="margin:0 0 8px;font-size:17px;font-weight:800;color:${isBlocking ? "#b91c1c" : "#15803d"};">
+            <h3 style="margin:0 0 8px;font-size:17px;font-weight:800;color:${isBlocking ? "#b91c1c" : "#00774A"};">
               ${isBlocking ? `Mijozni bloklash: ${escapeHtml(bm.fullName)}` : `Blokdan chiqarish: ${escapeHtml(bm.fullName)}`}
             </h3>
-            <p style="margin:0 0 12px;font-size:13px;color:#475569;">
+            <p style="margin:0 0 12px;font-size:13px;color:#746767;">
               ${
                 isBlocking
                   ? "Bloklash sababini kiriting. Mijozning barcha buyurtmalari va tarixi tizimda saqlanib qoladi."
@@ -800,7 +800,7 @@
               </div>
             </div>
 
-            <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px;margin-top:14px;">
+            <div class="bg-filter-row" style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px;margin-top:14px;">
               <input
                 id="crmSearchInput"
                 type="search"
@@ -850,10 +850,10 @@
           <section class="prd-card">
             ${
               loading
-                ? `<div style="padding:36px;text-align:center;color:#64748b;font-weight:700;">Mijozlar ma'lumotlari yuklanmoqda...</div>`
+                ? `<div style="padding:36px;text-align:center;color:#746767;font-weight:700;">Mijozlar ma'lumotlari yuklanmoqda...</div>`
                 : items.length === 0
-                ? `<div style="padding:36px;text-align:center;color:#64748b;">
-                     <strong style="display:block;color:#0f172a;margin-bottom:4px;">Mijozlar topilmadi</strong>
+                ? `<div style="padding:36px;text-align:center;color:#746767;">
+                     <strong style="display:block;color:#402022;margin-bottom:4px;">Mijozlar topilmadi</strong>
                      Tanlangan qidiruv yoki filtr bo‘yicha yozuv mavjud emas.
                    </div>`
                 : `
@@ -891,7 +891,7 @@
                           <td>${escapeHtml(c.region || "—")}</td>
                           <td>${escapeHtml(c.district || "—")}</td>
                           <td><strong>${c.orders_count} ta</strong></td>
-                          <td><strong style="color:#15803d;">${formatMoney(c.total_spent)}</strong></td>
+                          <td><strong style="color:#00774A;">${formatMoney(c.total_spent)}</strong></td>
                           <td>${formatDate(c.created_at)}</td>
                           <td>${renderStatusBadge(c.status)}</td>
                           <td>
@@ -908,7 +908,7 @@
                 </table>
               </div>
 
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #f1f5f9;font-size:13px;color:#64748b;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #F6EFE3;font-size:13px;color:#746767;">
                 <span>Sahifa ${pagination.page} / ${pagination.totalPages} (Jami: ${pagination.totalItems} ta)</span>
                 <div style="display:flex;gap:8px;">
                   <button id="crmPrevPageBtn" type="button" class="prd-btn" ${pagination.page <= 1 ? "disabled" : ""}>Oldingi</button>

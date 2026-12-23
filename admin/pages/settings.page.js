@@ -563,8 +563,8 @@
            </div>`;
 
       const themes = [
-        { id: "light", label: "Light", icon: "sun", desc: "Yorug‘ Forest Mint oyna dizayni." },
-        { id: "dark", label: "Dark", icon: "moon", desc: "Chuqur Emerald Forest oyna dizayni." },
+        { id: "light", label: "Light", icon: "sun", desc: "Och krem fon va oq kartalar." },
+        { id: "dark", label: "Dark", icon: "moon", desc: "To‘q jigarrang fon va to‘q sariq urg‘u." },
         { id: "system", label: "System", icon: "monitor", desc: "Qurilma mavzusiga avtomatik moslashadi." },
       ];
 

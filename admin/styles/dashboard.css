@@ -9,7 +9,7 @@
 /* 1. Yuqori boshqaruv paneli */
 .db-header-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #EADFCD;
   border-radius: 16px;
   padding: 18px 20px;
   display: flex;
@@ -17,21 +17,21 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+  box-shadow: 0 1px 3px rgba(64, 32, 34, 0.03);
 }
 
 .db-title {
   margin: 0;
   font-size: 20px;
   font-weight: 800;
-  color: #0f172a;
+  color: #402022;
   letter-spacing: -0.015em;
 }
 
 .db-subtitle {
   margin: 3px 0 0;
   font-size: 13px;
-  color: #64748b;
+  color: #746767;
 }
 
 .db-header-actions {
@@ -53,9 +53,9 @@
   height: 38px;
   padding: 0 12px;
   border-radius: 10px;
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
-  color: #0f172a;
+  border: 1px solid #EADFCD;
+  background: #FBF7F0;
+  color: #402022;
   font-family: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -65,7 +65,7 @@
 
 .db-select:focus,
 .db-input:focus {
-  border-color: #16834a;
+  border-color: #FF6800;
   background: #ffffff;
 }
 
@@ -85,9 +85,9 @@
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #EADFCD;
   background: #ffffff;
-  color: #475569;
+  color: #746767;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -96,9 +96,9 @@
 }
 
 .db-action-icon-btn:hover {
-  border-color: #bbf7d0;
-  background: #f0fdf4;
-  color: #16834a;
+  border-color: #FFC79B;
+  background: #FFF1DE;
+  color: #C24E00;
 }
 
 .db-notif-dot {
@@ -108,16 +108,16 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #16834a;
+  background: #FF6800;
 }
 
 .db-profile-pill {
   height: 38px;
   padding: 0 12px;
   border-radius: 10px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #EADFCD;
   background: #ffffff;
-  color: #0f172a;
+  color: #402022;
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
@@ -128,9 +128,9 @@
 }
 
 .db-profile-pill:hover {
-  border-color: #bbf7d0;
-  background: #f0fdf4;
-  color: #16834a;
+  border-color: #FFC79B;
+  background: #FFF1DE;
+  color: #C24E00;
 }
 
 /* Bildirishnomalar oynachasi */
@@ -145,10 +145,10 @@
   width: 320px;
   max-width: calc(100vw - 32px);
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #EADFCD;
   border-radius: 14px;
   padding: 14px;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+  box-shadow: 0 12px 30px rgba(64, 32, 34, 0.1);
   z-index: 30;
   display: none;
 }
@@ -160,8 +160,8 @@
 .db-notif-item {
   padding: 10px;
   border-radius: 10px;
-  background: #f8fafc;
-  border: 1px solid #f1f5f9;
+  background: #FBF7F0;
+  border: 1px solid #F6EFE3;
   font-size: 12px;
   line-height: 1.45;
 }
@@ -205,19 +205,19 @@
 
 .db-kpi-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #EADFCD;
   border-radius: 16px;
   padding: 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+  box-shadow: 0 1px 3px rgba(64, 32, 34, 0.03);
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
 .db-kpi-card:hover {
-  border-color: #bbf7d0;
+  border-color: #B9E4C5;
 }
 
 .db-kpi-top {
@@ -230,16 +230,16 @@
 .db-kpi-label {
   font-size: 13px;
   font-weight: 700;
-  color: #64748b;
+  color: #746767;
 }
 
 .db-kpi-icon {
   width: 38px;
   height: 38px;
   border-radius: 11px;
-  background: #f0fdf4;
-  color: #16834a;
-  border: 1px solid #dcfce7;
+  background: #E6F4EA;
+  color: #C24E00;
+  border: 1px solid #E6F4EA;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -249,14 +249,14 @@
 .db-kpi-value {
   font-size: 22px;
   font-weight: 800;
-  color: #0f172a;
+  color: #402022;
   letter-spacing: -0.02em;
 }
 
 .db-kpi-value.is-unconnected {
   font-size: 14px;
   font-weight: 700;
-  color: #64748b;
+  color: #746767;
 }
 
 .db-kpi-footer {
@@ -265,12 +265,12 @@
   justify-content: space-between;
   gap: 8px;
   padding-top: 10px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid #F6EFE3;
   font-size: 12px;
 }
 
 .db-kpi-compare {
-  color: #64748b;
+  color: #746767;
   font-weight: 500;
 }
 
@@ -278,7 +278,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: #16834a;
+  color: #C24E00;
   font-weight: 700;
   text-decoration: none;
   font-size: 12px;
@@ -295,10 +295,10 @@
 /* Umumiy karta konteyneri */
 .db-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #EADFCD;
   border-radius: 16px;
   padding: 20px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+  box-shadow: 0 1px 3px rgba(64, 32, 34, 0.03);
 }
 
 .db-card-head {
@@ -314,13 +314,13 @@
   margin: 0;
   font-size: 16px;
   font-weight: 800;
-  color: #0f172a;
+  color: #402022;
 }
 
 .db-card-desc {
   margin: 2px 0 0;
   font-size: 12.5px;
-  color: #64748b;
+  color: #746767;
 }
 
 /* 3. Savdo grafigi va davr tugmalari */
@@ -328,8 +328,8 @@
   display: inline-flex;
   padding: 3px;
   border-radius: 10px;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  background: #F6EFE3;
+  border: 1px solid #EADFCD;
   gap: 2px;
 }
 
@@ -338,7 +338,7 @@
   border-radius: 8px;
   border: none;
   background: transparent;
-  color: #475569;
+  color: #746767;
   font-family: inherit;
   font-size: 12.5px;
   font-weight: 700;
@@ -347,7 +347,7 @@
 }
 
 .db-period-tab.is-active {
-  background: #16834a;
+  background: #FF6800;
   color: #ffffff;
 }
 
@@ -360,21 +360,21 @@
 .db-chart-tooltip {
   position: absolute;
   pointer-events: none;
-  background: #0f172a;
+  background: #402022;
   color: #ffffff;
   padding: 8px 11px;
   border-radius: 10px;
   font-size: 12px;
   line-height: 1.45;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 8px 20px rgba(64, 32, 34, 0.2);
   display: none;
   z-index: 15;
 }
 
 /* Bo'sh va yuklanish holatlari */
 .db-empty-state {
-  border: 1px dashed #cbd5e1;
-  background: #f8fafc;
+  border: 1px dashed #DCCFBA;
+  background: #FBF7F0;
   border-radius: 14px;
   padding: 32px 20px;
   text-align: center;
@@ -389,8 +389,8 @@
   height: 44px;
   border-radius: 12px;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  color: #16834a;
+  border: 1px solid #EADFCD;
+  color: #C24E00;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -400,14 +400,14 @@
   margin: 4px 0 0;
   font-size: 14.5px;
   font-weight: 800;
-  color: #0f172a;
+  color: #402022;
 }
 
 .db-empty-text {
   margin: 0;
   max-width: 480px;
   font-size: 12.5px;
-  color: #64748b;
+  color: #746767;
   line-height: 1.5;
 }
 
@@ -433,20 +433,20 @@
 .db-table th {
   text-align: left;
   padding: 11px 12px;
-  background: #f8fafc;
-  color: #64748b;
+  background: #FBF7F0;
+  color: #746767;
   font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #EADFCD;
   white-space: nowrap;
 }
 
 .db-table td {
   padding: 12px;
-  border-bottom: 1px solid #f1f5f9;
-  color: #0f172a;
+  border-bottom: 1px solid #F6EFE3;
+  color: #402022;
   vertical-align: middle;
   white-space: nowrap;
 }
@@ -461,9 +461,9 @@
 }
 
 .db-badge-green {
-  background: #f0fdf4;
-  color: #16834a;
-  border: 1px solid #bbf7d0;
+  background: #E6F4EA;
+  color: #C24E00;
+  border: 1px solid #B9E4C5;
 }
 
 .db-badge-amber {
@@ -473,9 +473,9 @@
 }
 
 .db-badge-slate {
-  background: #f1f5f9;
-  color: #475569;
-  border: 1px solid #e2e8f0;
+  background: #F6EFE3;
+  color: #746767;
+  border: 1px solid #EADFCD;
 }
 
 /* Pastki 2 ustunli panjara: Ombor nazorati + Mijozlar murojaatlari */
@@ -500,7 +500,7 @@
 .db-inquiry-item {
   padding: 12px 14px;
   border-radius: 12px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #EADFCD;
   background: #ffffff;
   display: flex;
   align-items: center;
@@ -515,12 +515,12 @@
 .db-inquiry-name {
   font-size: 13.5px;
   font-weight: 700;
-  color: #0f172a;
+  color: #402022;
 }
 
 .db-inquiry-subject {
   font-size: 12.5px;
-  color: #475569;
+  color: #746767;
   margin-top: 2px;
   white-space: nowrap;
   overflow: hidden;
@@ -529,7 +529,7 @@
 
 .db-inquiry-sub {
   font-size: 11.5px;
-  color: #64748b;
+  color: #746767;
   margin-top: 4px;
 }
 
@@ -558,9 +558,9 @@
   gap: 10px;
   padding: 12px 14px;
   border-radius: 12px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #EADFCD;
   background: #ffffff;
-  color: #0f172a;
+  color: #402022;
   font-family: inherit;
   font-size: 13px;
   font-weight: 700;
@@ -570,15 +570,15 @@
 }
 
 .db-quick-btn:hover {
-  border-color: #16834a;
-  background: #f0fdf4;
-  color: #16834a;
+  border-color: #FF6800;
+  background: #E6F4EA;
+  color: #C24E00;
 }
 
 .db-quick-btn i {
   width: 18px;
   height: 18px;
-  color: #16834a;
+  color: #C24E00;
   flex-shrink: 0;
 }
 
@@ -586,8 +586,8 @@
   height: 36px;
   padding: 0 14px;
   border-radius: 10px;
-  border: 1px solid #16834a;
-  background: #16834a;
+  border: 1px solid #FF6800;
+  background: #FF6800;
   color: #ffffff;
   font-family: inherit;
   font-size: 12.5px;
@@ -600,7 +600,7 @@
 }
 
 .db-primary-btn:hover {
-  background: #126b3c;
+  background: #FF8F29;
 }
 
 .db-product-thumb {
@@ -608,6 +608,6 @@
   height: 36px;
   border-radius: 8px;
   object-fit: cover;
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
+  border: 1px solid #EADFCD;
+  background: #FBF7F0;
 }

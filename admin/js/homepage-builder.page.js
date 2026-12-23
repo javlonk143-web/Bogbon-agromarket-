@@ -7,8 +7,8 @@
   global.BogbonAdmin = global.BogbonAdmin || {};
   global.BogbonAdmin.pages = global.BogbonAdmin.pages || {};
 
-  const QUICK_BG_SWATCHES = ["#FFFFFF", "#F8FAFC", "#F0F9FF", "#EFF6FF", "#ECFDF5", "#FEFCE8"];
-  const QUICK_ACCENT_SWATCHES = ["#15803D", "#0284C7", "#0F766E", "#16A34A", "#0369A1", "#B45309"];
+  const QUICK_BG_SWATCHES = ["#FFFFFF", "#FBF7F0", "#E3F4F6", "#E3F4F6", "#E6F4EA", "#FEFCE8"];
+  const QUICK_ACCENT_SWATCHES = ["#00774A", "#004762", "#0F766E", "#00774A", "#004762", "#B45309"];
 
   let rootContainer = null;
   let draggedSectionId = null;
@@ -26,8 +26,8 @@
     sections: [],
     theme: {
       palette: "light-blue-glass",
-      primaryColor: "#15803D",
-      secondaryColor: "#0284C7",
+      primaryColor: "#00774A",
+      secondaryColor: "#004762",
       surfaceColor: "#FFFFFF",
       borderRadius: 16,
       fontFamily: "Inter, system-ui, sans-serif",
@@ -159,11 +159,11 @@
         flex-direction: column;
         height: calc(100vh - 68px);
         min-height: 620px;
-        background: #f1f5f9;
-        color: #0f172a;
-        font-family: Inter, system-ui, sans-serif;
+        background: #F6EFE3;
+        color: #402022;
+        font-family: Montserrat, system-ui, sans-serif;
         border-radius: 14px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #EADFCD;
         overflow: hidden;
       }
       /* Top Toolbar */
@@ -175,7 +175,7 @@
         gap: 10px;
         padding: 10px 16px;
         background: #ffffff;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #EADFCD;
         z-index: 15;
       }
       .hpb-top-left, .hpb-top-center, .hpb-top-right {
@@ -188,7 +188,7 @@
         margin: 0;
         font-size: 15.5px;
         font-weight: 800;
-        color: #0f172a;
+        color: #402022;
       }
       .hpb-status-pill {
         display: inline-flex;
@@ -200,9 +200,9 @@
         font-weight: 700;
       }
       .hpb-status-pill.is-synced {
-        background: #ecfdf5;
-        color: #15803d;
-        border: 1px solid #bbf7d0;
+        background: #E6F4EA;
+        color: #00774A;
+        border: 1px solid #B9E4C5;
       }
       .hpb-status-pill.is-draft {
         background: #fffbeb;
@@ -211,15 +211,15 @@
       }
       .hpb-seg-group {
         display: inline-flex;
-        background: #f1f5f9;
+        background: #F6EFE3;
         padding: 3px;
         border-radius: 9px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #EADFCD;
       }
       .hpb-seg-btn {
         border: 0;
         background: transparent;
-        color: #475569;
+        color: #746767;
         font-size: 12px;
         font-weight: 700;
         padding: 5px 10px;
@@ -229,8 +229,8 @@
       }
       .hpb-seg-btn.active {
         background: #ffffff;
-        color: #0f172a;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+        color: #402022;
+        box-shadow: 0 1px 3px rgba(64, 32, 34, 0.1);
       }
       .hpb-btn {
         height: 33px;
@@ -238,9 +238,9 @@
         border-radius: 8px;
         font-size: 12.5px;
         font-weight: 600;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #DCCFBA;
         background: #ffffff;
-        color: #1e293b;
+        color: #402022;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
@@ -248,29 +248,29 @@
         transition: all 0.15s ease;
       }
       .hpb-btn:hover:not(:disabled) {
-        background: #f8fafc;
-        border-color: #94a3b8;
+        background: #FBF7F0;
+        border-color: #A39A97;
       }
       .hpb-btn:disabled {
         opacity: 0.55;
         cursor: not-allowed;
       }
       .hpb-btn-primary {
-        background: #15803d;
-        border-color: #15803d;
+        background: #FF6800;
+        border-color: #FF6800;
         color: #ffffff;
       }
       .hpb-btn-primary:hover:not(:disabled) {
-        background: #166534;
-        border-color: #166534;
+        background: #144835;
+        border-color: #144835;
       }
       .hpb-btn-blue {
-        background: #0284c7;
-        border-color: #0284c7;
+        background: #004762;
+        border-color: #004762;
         color: #ffffff;
       }
       .hpb-btn-blue:hover:not(:disabled) {
-        background: #0369a1;
+        background: #004762;
       }
       .hpb-btn-danger {
         background: #fef2f2;
@@ -290,9 +290,9 @@
         align-items: center;
         justify-content: space-between;
       }
-      .hpb-toast-bar.success { background: #dcfce7; color: #166534; border-bottom: 1px solid #bbf7d0; }
+      .hpb-toast-bar.success { background: #E6F4EA; color: #144835; border-bottom: 1px solid #B9E4C5; }
       .hpb-toast-bar.error { background: #fee2e2; color: #991b1b; border-bottom: 1px solid #fecaca; }
-      .hpb-toast-bar.info { background: #e0f2fe; color: #075985; border-bottom: 1px solid #bae6fd; }
+      .hpb-toast-bar.info { background: #E3F4F6; color: #075985; border-bottom: 1px solid #B6E4E5; }
 
       /* 3-Column Workspace */
       .hpb-workspace {
@@ -321,14 +321,14 @@
       /* Left Column: Section Manager */
       .hpb-left-col {
         background: #ffffff;
-        border-right: 1px solid #e2e8f0;
+        border-right: 1px solid #EADFCD;
         display: flex;
         flex-direction: column;
         min-height: 0;
       }
       .hpb-col-head {
         padding: 12px 14px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #EADFCD;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -340,7 +340,7 @@
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.03em;
-        color: #334155;
+        color: #5A3E3F;
       }
       .hpb-sec-list {
         flex: 1;
@@ -351,7 +351,7 @@
         gap: 7px;
       }
       .hpb-sec-item {
-        border: 1.5px solid #e2e8f0;
+        border: 1.5px solid #EADFCD;
         border-radius: 10px;
         padding: 9px 10px;
         background: #ffffff;
@@ -364,20 +364,20 @@
         user-select: none;
       }
       .hpb-sec-item:hover {
-        border-color: #94a3b8;
-        background: #f8fafc;
+        border-color: #A39A97;
+        background: #FBF7F0;
       }
       .hpb-sec-item.active {
-        border-color: #0284c7;
-        background: #f0f9ff;
+        border-color: #004762;
+        background: #E3F4F6;
         box-shadow: 0 2px 8px rgba(2, 132, 199, 0.1);
       }
       .hpb-sec-item.is-hidden {
         opacity: 0.58;
-        background: #f8fafc;
+        background: #FBF7F0;
       }
       .hpb-sec-item.drag-over {
-        border-top: 3px solid #15803d;
+        border-top: 3px solid #FF6800;
       }
       .hpb-sec-main {
         display: flex;
@@ -387,7 +387,7 @@
         flex: 1;
       }
       .hpb-drag-handle {
-        color: #94a3b8;
+        color: #A39A97;
         font-size: 14px;
         cursor: grab;
         padding: 2px;
@@ -398,14 +398,14 @@
       .hpb-sec-name {
         font-size: 12.5px;
         font-weight: 700;
-        color: #0f172a;
+        color: #402022;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
       .hpb-sec-sub {
         font-size: 11px;
-        color: #64748b;
+        color: #746767;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -421,7 +421,7 @@
         border: 0;
         background: transparent;
         border-radius: 6px;
-        color: #475569;
+        color: #746767;
         font-size: 12px;
         cursor: pointer;
         display: inline-flex;
@@ -429,8 +429,8 @@
         justify-content: center;
       }
       .hpb-icon-btn:hover:not(:disabled) {
-        background: #e2e8f0;
-        color: #0f172a;
+        background: #EADFCD;
+        color: #402022;
       }
       .hpb-icon-btn:disabled {
         opacity: 0.35;
@@ -438,8 +438,8 @@
       }
       .hpb-left-foot {
         padding: 10px 12px;
-        border-top: 1px solid #e2e8f0;
-        background: #f8fafc;
+        border-top: 1px solid #EADFCD;
+        background: #FBF7F0;
       }
 
       /* Center Column: Preview */
@@ -452,7 +452,7 @@
       /* Right Column: Builder & Design Editor */
       .hpb-right-col {
         background: #ffffff;
-        border-left: 1px solid #e2e8f0;
+        border-left: 1px solid #EADFCD;
         display: flex;
         flex-direction: column;
         min-height: 0;
@@ -460,8 +460,8 @@
       .hpb-right-tabs {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        border-bottom: 1px solid #e2e8f0;
-        background: #f8fafc;
+        border-bottom: 1px solid #EADFCD;
+        background: #FBF7F0;
       }
       .hpb-rtab {
         border: 0;
@@ -469,14 +469,14 @@
         padding: 11px 10px;
         font-size: 12.5px;
         font-weight: 700;
-        color: #64748b;
+        color: #746767;
         cursor: pointer;
         border-bottom: 2.5px solid transparent;
       }
       .hpb-rtab.active {
-        color: #0f172a;
+        color: #402022;
         background: #ffffff;
-        border-bottom-color: #15803d;
+        border-bottom-color: #FF6800;
       }
       .hpb-right-body {
         flex: 1;
@@ -487,10 +487,10 @@
         gap: 14px;
       }
       .hpb-editor-card {
-        border: 1px solid #e2e8f0;
+        border: 1px solid #EADFCD;
         border-radius: 10px;
         padding: 12px;
-        background: #f8fafc;
+        background: #FBF7F0;
       }
       .hpb-editor-card h4 {
         margin: 0 0 10px;
@@ -498,7 +498,7 @@
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.03em;
-        color: #334155;
+        color: #5A3E3F;
       }
       .hpb-field {
         display: flex;
@@ -518,25 +518,25 @@
       .hpb-field label {
         font-size: 12px;
         font-weight: 600;
-        color: #334155;
+        color: #5A3E3F;
       }
       .hpb-lang-tag {
         font-size: 10px;
         font-weight: 800;
         padding: 1px 6px;
         border-radius: 4px;
-        background: #e0f2fe;
-        color: #0369a1;
+        background: #E3F4F6;
+        color: #004762;
         text-transform: uppercase;
       }
       .hpb-input, .hpb-select, .hpb-textarea {
         width: 100%;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #DCCFBA;
         border-radius: 8px;
         padding: 7px 10px;
         font-size: 12.5px;
         font-family: inherit;
-        color: #0f172a;
+        color: #402022;
         background: #ffffff;
         box-sizing: border-box;
       }
@@ -547,7 +547,7 @@
       }
       .hpb-input:focus, .hpb-select:focus, .hpb-textarea:focus {
         outline: none;
-        border-color: #15803d;
+        border-color: #FF6800;
         box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.12);
       }
       .hpb-toggle-row {
@@ -556,7 +556,7 @@
         justify-content: space-between;
         gap: 10px;
         padding: 7px 10px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #EADFCD;
         border-radius: 8px;
         background: #ffffff;
         font-size: 12.5px;
@@ -571,7 +571,7 @@
         width: 34px;
         height: 32px;
         padding: 2px;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #DCCFBA;
         border-radius: 7px;
         background: #ffffff;
         cursor: pointer;
@@ -585,11 +585,11 @@
         width: 20px;
         height: 20px;
         border-radius: 5px;
-        border: 1px solid #94a3b8;
+        border: 1px solid #A39A97;
         cursor: pointer;
       }
       .hpb-img-box {
-        border: 1px solid #cbd5e1;
+        border: 1px solid #DCCFBA;
         border-radius: 9px;
         padding: 8px;
         background: #ffffff;
@@ -602,12 +602,12 @@
         height: 110px;
         object-fit: cover;
         border-radius: 6px;
-        background: #f1f5f9;
+        background: #F6EFE3;
       }
       .hpb-prod-list {
         max-height: 210px;
         overflow-y: auto;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #DCCFBA;
         border-radius: 8px;
         background: #ffffff;
         padding: 6px;
@@ -625,7 +625,7 @@
         cursor: pointer;
       }
       .hpb-prod-opt:hover {
-        background: #f1f5f9;
+        background: #F6EFE3;
       }
 
       /* Modals (Add Section / Publish / Versions) */
@@ -633,7 +633,7 @@
         position: fixed;
         inset: 0;
         z-index: 9980;
-        background: rgba(15, 23, 42, 0.52);
+        background: rgba(64, 32, 34, 0.52);
         backdrop-filter: blur(3px);
         display: flex;
         align-items: center;
@@ -645,16 +645,16 @@
         max-height: 85vh;
         background: #ffffff;
         border-radius: 16px;
-        border: 1px solid #e2e8f0;
-        box-shadow: 0 24px 56px rgba(15, 23, 42, 0.22);
+        border: 1px solid #EADFCD;
+        box-shadow: 0 24px 56px rgba(64, 32, 34, 0.22);
         display: flex;
         flex-direction: column;
         overflow: hidden;
       }
       .hpb-modal-head {
         padding: 14px 18px;
-        border-bottom: 1px solid #e2e8f0;
-        background: #f8fafc;
+        border-bottom: 1px solid #EADFCD;
+        background: #FBF7F0;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -673,8 +673,8 @@
       }
       .hpb-modal-foot {
         padding: 12px 18px;
-        border-top: 1px solid #e2e8f0;
-        background: #f8fafc;
+        border-top: 1px solid #EADFCD;
+        background: #FBF7F0;
         display: flex;
         justify-content: flex-end;
         gap: 8px;
@@ -688,7 +688,7 @@
         .hpb-comp-grid { grid-template-columns: 1fr; }
       }
       .hpb-comp-card {
-        border: 1.5px solid #e2e8f0;
+        border: 1.5px solid #EADFCD;
         border-radius: 12px;
         padding: 12px;
         display: flex;
@@ -699,10 +699,10 @@
       }
       .hpb-comp-card.disabled {
         opacity: 0.55;
-        background: #f8fafc;
+        background: #FBF7F0;
       }
       .hpb-ver-row {
-        border: 1px solid #e2e8f0;
+        border: 1px solid #EADFCD;
         border-radius: 10px;
         padding: 10px 12px;
         display: flex;
@@ -1382,7 +1382,7 @@
             ${
               imgUrl
                 ? `<img src="${escapeHtml(imgUrl)}" alt="Preview" />`
-                : `<div style="height:72px;border:1px dashed #cbd5e1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#64748b;">
+                : `<div style="height:72px;border:1px dashed #DCCFBA;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#746767;">
                     Rasm tanlanmagan
                   </div>`
             }
@@ -1407,7 +1407,7 @@
 
     if (field.type === "product_picker") {
       if (sec.content?.sourceMode !== "manual") {
-        return `<div style="font-size:11.5px;color:#64748b;background:#ffffff;padding:8px 10px;border-radius:8px;border:1px dashed #cbd5e1;margin-bottom:10px;">
+        return `<div style="font-size:11.5px;color:#746767;background:#ffffff;padding:8px 10px;border-radius:8px;border:1px dashed #DCCFBA;margin-bottom:10px;">
           Mahsulotlarni qo‘lda tanlash uchun yuqorida <b>"Qo‘lda tanlash (Katalogdan)"</b> rejimini tanlang.
         </div>`;
       }
@@ -1437,7 +1437,7 @@
           <div class="hpb-prod-list">
             ${
               filteredProds.length === 0
-                ? `<div style="padding:12px;text-align:center;font-size:12px;color:#64748b;">Mahsulot topilmadi</div>`
+                ? `<div style="padding:12px;text-align:center;font-size:12px;color:#746767;">Mahsulot topilmadi</div>`
                 : filteredProds
                     .slice(0, 60)
                     .map(
@@ -1449,7 +1449,7 @@
                     <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(
                       p.name
                     )}</span>
-                    <span style="font-size:11px;color:#64748b;">${Number(p.price || 0).toLocaleString(
+                    <span style="font-size:11px;color:#746767;">${Number(p.price || 0).toLocaleString(
                       "ru-RU"
                     )}</span>
                   </label>
@@ -1470,8 +1470,8 @@
           ${list
             .map(
               (item, i) => `
-            <div style="border:1px solid #cbd5e1;border-radius:8px;padding:8px;background:#ffffff;margin-bottom:6px;">
-              <div style="font-size:11px;font-weight:700;color:#64748b;margin-bottom:4px;">#${i + 1} Kartochka</div>
+            <div style="border:1px solid #DCCFBA;border-radius:8px;padding:8px;background:#ffffff;margin-bottom:6px;">
+              <div style="font-size:11px;font-weight:700;color:#746767;margin-bottom:4px;">#${i + 1} Kartochka</div>
               <input
                 type="text"
                 class="hpb-input"
@@ -1501,7 +1501,7 @@
 
   function renderContentTab(sec, def) {
     if (!sec || !def) {
-      return `<div style="text-align:center;color:#64748b;padding:32px 12px;font-size:13px;">
+      return `<div style="text-align:center;color:#746767;padding:32px 12px;font-size:13px;">
         Tahrirlash uchun chap paneldan yoki preview oynasidan biror bo‘limni tanlang.
       </div>`;
     }
@@ -1509,7 +1509,7 @@
     return `
       <div class="hpb-editor-card">
         <h4>${escapeHtml(t(def.label, "uz"))}</h4>
-        <p style="margin:0 0 12px;font-size:12px;color:#64748b;line-height:1.45;">
+        <p style="margin:0 0 12px;font-size:12px;color:#746767;line-height:1.45;">
           ${escapeHtml(t(def.description, "uz"))}
         </p>
         ${def.fields.map((f) => renderFieldControl(sec, f)).join("")}
@@ -1549,9 +1549,9 @@
           <div class="hpb-field">
             <label>Matn rangi (Text Color)</label>
             <div class="hpb-color-row">
-              <input type="color" data-design-key="textColor" value="${escapeHtml(d.textColor || "#0F172A")}" />
+              <input type="color" data-design-key="textColor" value="${escapeHtml(d.textColor || "#402022")}" />
               <input type="text" class="hpb-input" data-design-key="textColor" value="${escapeHtml(
-                d.textColor || "#0F172A"
+                d.textColor || "#402022"
               )}" />
             </div>
           </div>
@@ -1559,9 +1559,9 @@
           <div class="hpb-field">
             <label>Aksent va tugmalar rangi</label>
             <div class="hpb-color-row">
-              <input type="color" data-design-key="accentColor" value="${escapeHtml(d.accentColor || "#15803D")}" />
+              <input type="color" data-design-key="accentColor" value="${escapeHtml(d.accentColor || "#00774A")}" />
               <input type="text" class="hpb-input" data-design-key="accentColor" value="${escapeHtml(
-                d.accentColor || "#15803D"
+                d.accentColor || "#00774A"
               )}" />
             </div>
             <div class="hpb-swatches">
@@ -1639,13 +1639,13 @@
           <div class="hpb-field">
             <label>Asosiy rang</label>
             <input type="color" style="width:100%;height:32px;" data-theme-key="primaryColor" value="${escapeHtml(
-              th.primaryColor || "#15803D"
+              th.primaryColor || "#00774A"
             )}" />
           </div>
           <div class="hpb-field">
             <label>Ikkinchi rang</label>
             <input type="color" style="width:100%;height:32px;" data-theme-key="secondaryColor" value="${escapeHtml(
-              th.secondaryColor || "#0284C7"
+              th.secondaryColor || "#004762"
             )}" />
           </div>
         </div>
@@ -1909,7 +1909,7 @@
               <button type="button" class="hpb-btn" data-close-modal="1">✕ Yopish</button>
             </div>
             <div class="hpb-modal-body">
-              <p style="margin:0 0 6px;font-size:12.5px;color:#64748b;">
+              <p style="margin:0 0 6px;font-size:12.5px;color:#746767;">
                 Faqat Bog‘bon Agromarket dizayn tizimiga moslashtirilgan tasdiqlangan bo‘limlarni qo‘shishingiz mumkin.
               </p>
               <div class="hpb-comp-grid">
@@ -1922,12 +1922,12 @@
                     <div class="hpb-comp-card ${isFull ? "disabled" : ""}">
                       <div>
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-                          <strong style="font-size:13.5px;color:#0f172a;">${escapeHtml(
+                          <strong style="font-size:13.5px;color:#402022;">${escapeHtml(
                             t(comp.label, "uz")
                           )}</strong>
-                          <span style="font-size:11px;font-weight:700;color:#64748b;">${count}/${max}</span>
+                          <span style="font-size:11px;font-weight:700;color:#746767;">${count}/${max}</span>
                         </div>
-                        <p style="margin:6px 0 0;font-size:12px;color:#475569;line-height:1.45;">
+                        <p style="margin:6px 0 0;font-size:12px;color:#746767;line-height:1.45;">
                           ${escapeHtml(t(comp.description, "uz"))}
                         </p>
                       </div>
@@ -1961,7 +1961,7 @@
               <button type="button" class="hpb-btn" data-close-modal="1">✕</button>
             </div>
             <div class="hpb-modal-body">
-              <div style="padding:12px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;font-size:13px;color:#166534;line-height:1.5;">
+              <div style="padding:12px;border-radius:10px;background:#E6F4EA;border:1px solid #B9E4C5;font-size:13px;color:#144835;line-height:1.5;">
                 Tasdiqlashdan so‘ng <b>${visibleCount} ta faol bo‘lim</b> darhol barcha tashrif buyuruvchilar uchun asosiy sahifada (<b>Versiya #${nextVer}</b>) ko‘rinadi.
               </div>
               <div class="hpb-field" style="margin-top:6px;">
@@ -1994,7 +1994,7 @@
             <div class="hpb-modal-body">
               ${
                 state.versions.length === 0
-                  ? `<div style="text-align:center;color:#64748b;padding:24px;">Hozircha saqlangan versiyalar yo‘q.</div>`
+                  ? `<div style="text-align:center;color:#746767;padding:24px;">Hozircha saqlangan versiyalar yo‘q.</div>`
                   : state.versions
                       .map((v) => {
                         const badgeText =
@@ -2003,8 +2003,8 @@
                             : v.status === "rollback_backup"
                             ? "Rollback zaxira"
                             : "Qoralama nusxa";
-                        const badgeBg = v.status === "published_release" ? "#dcfce7" : "#f1f5f9";
-                        const badgeColor = v.status === "published_release" ? "#166534" : "#475569";
+                        const badgeBg = v.status === "published_release" ? "#E6F4EA" : "#F6EFE3";
+                        const badgeColor = v.status === "published_release" ? "#144835" : "#746767";
                         return `
                         <div class="hpb-ver-row">
                           <div>
@@ -2014,10 +2014,10 @@
                                 ${badgeText}
                               </span>
                             </div>
-                            <div style="font-size:12px;color:#334155;margin-top:3px;">${escapeHtml(
+                            <div style="font-size:12px;color:#5A3E3F;margin-top:3px;">${escapeHtml(
                               v.note || "Izoh kiritilmagan"
                             )}</div>
-                            <div style="font-size:11px;color:#64748b;margin-top:2px;">${formatDateTime(
+                            <div style="font-size:11px;color:#746767;margin-top:2px;">${formatDateTime(
                               v.created_at
                             )}</div>
                           </div>
@@ -2081,7 +2081,7 @@
     if (state.loading) {
       rootContainer.innerHTML = `
         <div class="hpb-shell" style="align-items:center;justify-content:center;">
-          <div style="text-align:center;color:#475569;">
+          <div style="text-align:center;color:#746767;">
             <div style="font-size:15px;font-weight:700;margin-bottom:6px;">Home Page Builder yuklanmoqda...</div>
             <div style="font-size:12.5px;">Supabase draft va published konfiguratsiyalar tekshirilmoqda</div>
           </div>
@@ -2095,7 +2095,7 @@
         <div class="hpb-shell" style="align-items:center;justify-content:center;padding:24px;">
           <div style="max-width:440px;text-align:center;background:#ffffff;padding:24px;border-radius:14px;border:1px solid #fecaca;">
             <div style="font-size:15px;font-weight:800;color:#b91c1c;margin-bottom:8px;">Xatolik yuz berdi</div>
-            <div style="font-size:13px;color:#475569;margin-bottom:16px;">${escapeHtml(state.error)}</div>
+            <div style="font-size:13px;color:#746767;margin-bottom:16px;">${escapeHtml(state.error)}</div>
             <button type="button" class="hpb-btn hpb-btn-primary" id="hpb-retry-btn">↻ Qayta yuklash</button>
           </div>
         </div>
@@ -2119,7 +2119,7 @@
             </div>
             <div class="hpb-sec-list" id="hpb-sec-list-host"></div>
             <div class="hpb-left-foot">
-              <div style="font-size:11px;color:#64748b;line-height:1.4;">
+              <div style="font-size:11px;color:#746767;line-height:1.4;">
                 Tartibni o‘zgartirish uchun bo‘limlarni <b>⋮⋮</b> orqali sudrang yoki ↑↓ tugmalaridan foydalaning.
               </div>
             </div>

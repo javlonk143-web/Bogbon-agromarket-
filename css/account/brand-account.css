@@ -1,0 +1,79 @@
+/* ==========================================================================
+   BOG'BON — SHAXSIY KABINET BREND QATLAMI (oxirgi ulanadi)
+   ========================================================================== */
+html, body { background: #FBF7F0 !important; }
+#mainHeader.sf-header { background: rgba(251, 247, 240, 0.94) !important; }
+.sf-sidebar { background: #FFF1DE !important; }
+.sf-sidebar-help { background: #FFFFFF !important; border-color: transparent !important; border-radius: 20px !important; }
+
+/* Ikonkalar: yassi, soyasiz */
+.sf-nav-item svg, .sf-kpi-icon, .sf-service-icon, .sf-icon-btn, .sf-sidebar-help-icon {
+  background: #F2E9DB !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.sf-nav-item svg { background: transparent !important; color: #FF6800 !important; }
+.sf-nav-item:hover, .sf-nav-item:hover svg { background: #F9E3C6 !important; }
+.sf-nav-item:hover svg { background: transparent !important; }
+.sf-nav-item.active, .sf-nav-item.is-active { background: #FF6800 !important; box-shadow: none !important; }
+.sf-nav-item.active svg, .sf-nav-item.is-active svg { background: transparent !important; color: #FFFFFF !important; }
+.sf-kpi-icon, .sf-service-icon { background: #402022 !important; color: #FF6800 !important; }
+.sf-kpi-icon svg, .sf-service-icon svg { color: #FF6800 !important; }
+.sf-hero { box-shadow: none !important; }
+.sf-hero-weather { box-shadow: none !important; }
+
+/* Tugma va maydonlar */
+.sf-btn, .sf-link-btn, .sf-btn-primary, .bo-btn, .btn-primary, .btn-secondary, .btn-danger-outline,
+.settings-wrap button:not(.modal-close), #btnDashCheckout { border-radius: 999px !important; }
+.sf-btn-primary, .bo-btn-primary, .settings-wrap .btn-primary { box-shadow: none !important; }
+.bo-root input, .bo-root select { border-radius: 999px !important; }
+.sf-empty { background: #FBF7F0 !important; border-color: #EADFCD !important; }
+.weather-compact-bg.is-night { background: #402022 !important; border-color: transparent !important; }
+.sf-hero-title, .settings-card h3, .bo-title, .bo-drawer-header h3 { font-family: "Loos Wide", "Montserrat", Arial, sans-serif !important; font-weight: 700 !important; letter-spacing: -0.015em; }
+
+@media (max-width: 640px) {
+  .sf-page-title { min-width: 0; font-size: 15px !important; overflow: hidden; text-overflow: ellipsis; }
+  .sf-header-left { flex: 1 1 auto; overflow: hidden; }
+  #mainHeader.sf-header { gap: 8px; padding-inline: 14px; }
+  .sf-header-right { gap: 6px !important; }
+}
+
+/* ---------- Qorong'i rejim ---------- */
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="dark"], :root[data-theme="dark"] body { background: #2B1416 !important; color: #F6EFE3; }
+:root[data-theme="dark"] .sf-app {
+  --sf-primary: #FF6800; --sf-primary-hover: #FF8F29; --sf-secondary: #CDBFB4;
+  --sf-bg: #2B1416; --sf-white: #402022; --sf-dark: #F6EFE3; --sf-muted: #CDBFB4; --sf-muted-light: #B5A69E;
+  --sf-light: #54302F; --sf-light-soft: #4A2828; --sf-glass: #402022; --sf-glass-strong: #402022;
+}
+:root[data-theme="dark"] .settings-wrap { --set-light: #54302F; --set-light-soft: #4A2828; --set-secondary: #FF8F29; --set-primary: #F6EFE3; --set-primary-hover: #FF8F29; --set-muted: #CDBFB4; --set-muted-light: #B5A69E; }
+:root[data-theme="dark"] .bo-root, :root[data-theme="dark"] .bo-drawer {
+  --bo-primary: #F6EFE3; --bo-primary-soft: rgba(242, 233, 219, 0.12); --bo-primary-border: rgba(242, 233, 219, 0.2);
+  --bo-bg: #2B1416; --bo-surface: #402022; --bo-surface-solid: #402022; --bo-text: #F6EFE3; --bo-muted: #CDBFB4; --bo-border: rgba(242, 233, 219, 0.14);
+  --bo-green: #88D49E; --bo-green-dark: #88D49E; --bo-green-soft: rgba(136, 212, 158, 0.16); --bo-red: #FCA5A5; --bo-red-dark: #FCA5A5; --bo-amber: #FFB267;
+}
+:root[data-theme="dark"] #mainHeader.sf-header { background: rgba(43, 20, 22, 0.94) !important; }
+:root[data-theme="dark"] .sf-sidebar { background: #351A1C !important; }
+:root[data-theme="dark"] :is(.sf-sidebar-help, .dash-card, .sf-card, .sf-kpi-card, .sf-prod-card, .sf-service-card, .settings-card) { background: #402022 !important; border-color: rgba(242, 233, 219, 0.14) !important; }
+:root[data-theme="dark"] .sf-empty { background: #4A2828 !important; border-color: rgba(242, 233, 219, 0.2) !important; }
+:root[data-theme="dark"] :is(.sf-page-title, .sf-brand-title, .sf-card-title, .sf-section-title, .sf-kpi-value, .sf-service-title, .sf-nav-item, .sf-sidebar-help div[style], .sf-sidebar-help a[style]) { color: #F6EFE3 !important; }
+:root[data-theme="dark"] :is(.sf-brand-sub, .sf-nav-label) { color: #CDBFB4 !important; }
+:root[data-theme="dark"] .sf-nav-item:not(.active):hover { background: #54302F !important; }
+:root[data-theme="dark"] .sf-nav-pill { background: rgba(255, 104, 0, 0.24) !important; color: #FFD9B8 !important; }
+:root[data-theme="dark"] :is(.sf-kpi-icon, .sf-service-icon) { background: #2B1416 !important; }
+:root[data-theme="dark"] :is(.sf-icon-btn, .sf-sidebar-help-icon, .sf-empty-icon) { background: #54302F !important; color: #F6EFE3 !important; }
+:root[data-theme="dark"] :is(.sf-btn, .sf-link-btn):not(.sf-btn-primary) { color: #FFB267; }
+:root[data-theme="dark"] .sf-prod-price, :root[data-theme="dark"] .sf-prod-price * { color: #FF8F29 !important; }
+:root[data-theme="dark"] .sf-main :is([style*="#402022"], [class*="text-[#402022]"], [class*="text-slate-7"], [class*="text-slate-8"], [class*="text-slate-9"]):not(button[class*="bg-[#FF6800]"]) { color: #F6EFE3 !important; }
+:root[data-theme="dark"] .sf-main :is([class*="text-slate-5"], [class*="text-slate-6"], [class*="text-slate-4"], [style*="#746767"]) { color: #CDBFB4 !important; }
+:root[data-theme="dark"] .sf-main :is([class~="bg-white"], [class*="bg-slate-50"], [class*="bg-[#FBF7F0]"], [class*="bg-[#F2E9DB]"], [class*="bg-[#F6EFE3]"], [class*="bg-[#FFF1E3]"], [class*="bg-[#E6F4EA]"], [class*="bg-amber-50"], [class*="bg-rose-50"]) { background-color: #4A2828 !important; border-color: rgba(242, 233, 219, 0.18) !important; }
+:root[data-theme="dark"] .sf-main :is([class*="border-slate-"]) { border-color: rgba(242, 233, 219, 0.14) !important; }
+:root[data-theme="dark"] .sf-main :is(input, select, textarea):not([type="checkbox"]) { background-color: #2B1416 !important; color: #F6EFE3 !important; border-color: rgba(242, 233, 219, 0.24) !important; }
+:root[data-theme="dark"] .weather-compact-bg { background: #402022 !important; border-color: rgba(242, 233, 219, 0.14) !important; }
+:root[data-theme="dark"] .sf-main, :root[data-theme="dark"] .sf-app { background: #2B1416 !important; }
+:root[data-theme="dark"] :is(.bo-drawer, .bo-drawer-body) { background: #2B1416 !important; }
+:root[data-theme="dark"] :is(.bo-drawer-header, .bo-panel, .bo-detail-item, .bo-tab, .bo-info-grid > *) { background: #402022 !important; color: #F6EFE3 !important; border-color: rgba(242, 233, 219, 0.14) !important; }
+:root[data-theme="dark"] .bo-tab:is(.active, .is-active) { background: #FF6800 !important; color: #FFFFFF !important; }
+.sf-prod-media { background: #F2E9DB !important; }

@@ -119,7 +119,7 @@
     container.innerHTML = `
       <div class="prd-wrap">
         <section class="prd-card" style="padding:36px 24px;text-align:center;">
-          <div style="width:48px;height:48px;margin:0 auto 12px;border-radius:14px;background:#ecfdf5;color:#15803d;display:flex;align-items:center;justify-content:center;">
+          <div style="width:48px;height:48px;margin:0 auto 12px;border-radius:14px;background:#E6F4EA;color:#00774A;display:flex;align-items:center;justify-content:center;">
             <i data-lucide="${escapeHtml(section.icon || "layers")}" style="width:22px;height:22px;"></i>
           </div>
           <h2 class="prd-title" style="margin-bottom:6px;">${escapeHtml(section.label)}</h2>
@@ -157,13 +157,13 @@
       if (!sidebarEl) return;
 
       sidebarEl.innerHTML = `
-        <div class="bogbon-sidebar-header" style="padding:18px 18px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:10px;">
-          <div style="width:34px;height:34px;border-radius:10px;background:#15803d;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;">
+        <div class="bogbon-sidebar-header" style="padding:18px 18px;border-bottom:1px solid #EADFCD;display:flex;align-items:center;gap:10px;">
+          <div style="width:34px;height:34px;border-radius:10px;background:#FF6800;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;">
             B
           </div>
           <div>
-            <div style="font-weight:800;font-size:15px;color:#0f172a;line-height:1.2;">Bogbon Admin</div>
-            <div style="font-size:11.5px;color:#64748b;">Agromarket CRM</div>
+            <div style="font-weight:800;font-size:15px;color:#402022;line-height:1.2;">Bog‘Bon Admin</div>
+            <div style="font-size:11.5px;color:#746767;">Agromarket CRM</div>
           </div>
         </div>
 
@@ -179,8 +179,8 @@
                   class="bogbon-nav-item ${isAct ? "is-active" : ""}"
                   style="display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:none;border-radius:12px;text-align:left;font-size:13.5px;font-weight:${
                     isAct ? "700" : "600"
-                  };background:${isAct ? "#ecfdf5" : "transparent"};color:${
-                isAct ? "#15803d" : "#334155"
+                  };background:${isAct ? "#E6F4EA" : "transparent"};color:${
+                isAct ? "#00774A" : "#5A3E3F"
               };cursor:pointer;transition:all 0.15s ease;"
                 >
                   <i data-lucide="${escapeHtml(s.icon || "circle")}" style="width:17px;height:17px;flex-shrink:0;"></i>

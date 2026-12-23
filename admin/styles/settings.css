@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BOGBON ADMIN — FOREST GLASSMORPHISM (LIGHT / DARK / SYSTEM) + SETTINGS UI
+   BOGBON ADMIN — BOG'BON BREND MAVZUSI (LIGHT / DARK / SYSTEM) + SETTINGS UI
    Mavjud admin.css, dashboard.css va products.css bilan to'liq mos.
    ========================================================================== */
 
@@ -9,63 +9,60 @@
   box-sizing: border-box;
 }
 
-/* 1. LIGHT VA DARK FOREST GLASS TOKENLARI */
+/* 1. LIGHT VA DARK BREND TOKENLARI */
 :root,
 [data-admin-theme="light"] {
   color-scheme: light;
 
-  --fg-brand: #16a34a;
-  --fg-brand-strong: #15803d;
-  --fg-brand-bright: #22c55e;
-  --fg-brand-gradient: linear-gradient(135deg, #15803d 0%, #22c55e 100%);
-  --fg-brand-soft: rgba(22, 163, 74, 0.12);
-  --fg-brand-border: rgba(22, 163, 74, 0.28);
-  --fg-brand-text: #14532d;
-  --fg-glow: 0 8px 22px rgba(22, 163, 74, 0.24);
+  --fg-brand: #FF6800;
+  --fg-brand-strong: #FF6800;
+  --fg-brand-bright: #FF8F29;
+  --fg-brand-gradient: linear-gradient(#FF6800, #FF6800);
+  --fg-brand-soft: rgba(255, 104, 0, 0.11);
+  --fg-brand-border: rgba(255, 104, 0, 0.34);
+  --fg-brand-text: #402022;
+  --fg-glow: none;
 
-  --fg-page-bg: #eef5f0;
-  --fg-page-gradient:
-    radial-gradient(920px 540px at 8% -10%, rgba(34, 197, 94, 0.18), transparent 60%),
-    radial-gradient(760px 520px at 94% 12%, rgba(16, 185, 129, 0.15), transparent 58%),
-    linear-gradient(160deg, #f3faf5 0%, #e7f2ea 52%, #eef6f0 100%);
+  --fg-page-bg: #FBF7F0;
+  --fg-page-gradient: none;
 
-  --fg-sidebar-bg: rgba(255, 255, 255, 0.78);
-  --fg-topbar-bg: rgba(255, 255, 255, 0.74);
-  --fg-card-bg: rgba(255, 255, 255, 0.80);
-  --fg-card-hover-bg: rgba(255, 255, 255, 0.92);
-  --fg-subsurface-bg: rgba(240, 249, 243, 0.82);
-  --fg-input-bg: rgba(255, 255, 255, 0.88);
-  --fg-popover-bg: rgba(255, 255, 255, 0.96);
+  --fg-sidebar-bg: #FFF1DE;
+  --fg-topbar-bg: rgba(251, 247, 240, 0.94);
+  --fg-card-bg: #FFFFFF;
+  --fg-card-hover-bg: #FFFFFF;
+  --fg-subsurface-bg: #F8F1E6;
+  --fg-input-bg: #FFFFFF;
+  --fg-popover-bg: #FFFFFF;
 
-  --fg-border: rgba(20, 83, 45, 0.12);
-  --fg-border-strong: rgba(20, 83, 45, 0.20);
-  --fg-border-hover: rgba(22, 163, 74, 0.42);
+  --fg-border: rgba(64, 32, 34, 0.10);
+  --fg-border-strong: rgba(64, 32, 34, 0.20);
+  --fg-border-hover: #FF6800;
 
-  --fg-text: #0d2117;
-  --fg-text-secondary: #375244;
-  --fg-muted: #5b7566;
+  --fg-text: #402022;
+  --fg-text-secondary: #5A3E3F;
+  --fg-muted: #746767;
 
-  --fg-badge-green-bg: rgba(22, 163, 74, 0.12);
-  --fg-badge-green-text: #15803d;
-  --fg-badge-green-border: rgba(22, 163, 74, 0.28);
+  --fg-badge-green-bg: #E6F4EA;
+  --fg-badge-green-text: #00774A;
+  --fg-badge-green-border: #B9E4C5;
 
   --fg-badge-amber-bg: rgba(245, 158, 11, 0.14);
   --fg-badge-amber-text: #92400e;
   --fg-badge-amber-border: rgba(245, 158, 11, 0.34);
 
-  --fg-badge-slate-bg: rgba(15, 23, 42, 0.06);
-  --fg-badge-slate-text: #334155;
-  --fg-badge-slate-border: rgba(15, 23, 42, 0.14);
+  --fg-badge-slate-bg: rgba(64, 32, 34, 0.06);
+  --fg-badge-slate-text: #5A3E3F;
+  --fg-badge-slate-border: rgba(64, 32, 34, 0.14);
 
   --fg-danger-bg: rgba(225, 29, 72, 0.10);
   --fg-danger-text: #be123c;
   --fg-danger-border: rgba(225, 29, 72, 0.28);
 
-  --fg-shadow: 0 10px 30px rgba(13, 33, 23, 0.07);
-  --fg-shadow-lg: 0 22px 48px rgba(13, 33, 23, 0.16);
+  --fg-shadow: 0 8px 24px -14px rgba(64, 32, 34, 0.22);
+  --fg-shadow-lg: 0 22px 48px rgba(64, 32, 34, 0.16);
   --fg-blur: blur(16px);
-  --fg-radius: 18px;
-  --fg-radius-sm: 11px;
+  --fg-radius: 22px;
+  --fg-radius-sm: 14px;
 
   --fg-content-pad: 24px 20px;
   --fg-card-pad: 22px;
@@ -77,48 +74,45 @@
 [data-admin-theme="dark"] {
   color-scheme: dark;
 
-  --fg-brand: #22c55e;
-  --fg-brand-strong: #16a34a;
-  --fg-brand-bright: #4ade80;
-  --fg-brand-gradient: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
-  --fg-brand-soft: rgba(34, 197, 94, 0.20);
-  --fg-brand-border: rgba(74, 222, 128, 0.38);
-  --fg-brand-text: #bbf7d0;
-  --fg-glow: 0 8px 24px rgba(22, 163, 74, 0.36);
+  --fg-brand: #FF8F29;
+  --fg-brand-strong: #FF6800;
+  --fg-brand-bright: #FF8F29;
+  --fg-brand-gradient: linear-gradient(#FF6800, #FF6800);
+  --fg-brand-soft: rgba(255, 143, 41, 0.18);
+  --fg-brand-border: rgba(255, 143, 41, 0.45);
+  --fg-brand-text: #F2E9DB;
+  --fg-glow: none;
 
-  --fg-page-bg: #071b11;
-  --fg-page-gradient:
-    radial-gradient(940px 580px at 10% -8%, rgba(22, 163, 74, 0.30), transparent 60%),
-    radial-gradient(780px 560px at 92% 16%, rgba(16, 185, 129, 0.22), transparent 58%),
-    linear-gradient(150deg, #06180f 0%, #0b2618 48%, #071c12 100%);
+  --fg-page-bg: #2B1416;
+  --fg-page-gradient: none;
   /* Ixtiyoriy: o'rmon rasmini qo'shish uchun yuqoridagini url("/images/forest-bg.webp") bilan birlashtiring */
 
-  --fg-sidebar-bg: rgba(9, 32, 20, 0.72);
-  --fg-topbar-bg: rgba(9, 32, 20, 0.62);
+  --fg-sidebar-bg: #402022;
+  --fg-topbar-bg: rgba(43, 20, 22, 0.94);
   --fg-card-bg: rgba(255, 255, 255, 0.08);
   --fg-card-hover-bg: rgba(255, 255, 255, 0.12);
   --fg-subsurface-bg: rgba(255, 255, 255, 0.06);
   --fg-input-bg: rgba(255, 255, 255, 0.10);
-  --fg-popover-bg: rgba(10, 36, 22, 0.94);
+  --fg-popover-bg: #4A2A2C;
 
   --fg-border: rgba(255, 255, 255, 0.16);
   --fg-border-strong: rgba(255, 255, 255, 0.24);
-  --fg-border-hover: rgba(74, 222, 128, 0.48);
+  --fg-border-hover: #FF8F29;
 
-  --fg-text: #f3faf5;
-  --fg-text-secondary: rgba(235, 248, 240, 0.82);
-  --fg-muted: rgba(214, 238, 222, 0.62);
+  --fg-text: #F2E9DB;
+  --fg-text-secondary: rgba(242, 233, 219, 0.86);
+  --fg-muted: rgba(242, 233, 219, 0.66);
 
-  --fg-badge-green-bg: rgba(34, 197, 94, 0.22);
-  --fg-badge-green-text: #bbf7d0;
-  --fg-badge-green-border: rgba(74, 222, 128, 0.42);
+  --fg-badge-green-bg: rgba(136, 212, 158, 0.18);
+  --fg-badge-green-text: #88D49E;
+  --fg-badge-green-border: rgba(136, 212, 158, 0.40);
 
   --fg-badge-amber-bg: rgba(245, 158, 11, 0.20);
   --fg-badge-amber-text: #fde68a;
   --fg-badge-amber-border: rgba(251, 191, 36, 0.40);
 
   --fg-badge-slate-bg: rgba(255, 255, 255, 0.12);
-  --fg-badge-slate-text: rgba(240, 250, 244, 0.88);
+  --fg-badge-slate-text: rgba(242, 233, 219, 0.88);
   --fg-badge-slate-border: rgba(255, 255, 255, 0.22);
 
   --fg-danger-bg: rgba(244, 63, 94, 0.18);
@@ -489,7 +483,7 @@ body {
 }
 
 /* ==========================================================================
-   5. SOZLAMALAR (SETTINGS) MODULI — 2 USTUNLI FOREST GLASS LAYOUT (.stg-*)
+   5. SOZLAMALAR (SETTINGS) MODULI — 2 USTUNLI LAYOUT (.stg-*)
    ========================================================================== */
 
 .stg-wrap {
@@ -807,21 +801,21 @@ body {
   grid-template-columns: 28% 1fr;
   gap: 6px;
   margin-bottom: 10px;
-  border: 1px solid rgba(15, 23, 42, 0.10);
+  border: 1px solid rgba(64, 32, 34, 0.10);
   overflow: hidden;
 }
 
 .stg-theme-preview.is-light {
-  background: linear-gradient(145deg, #f4fbf6, #e4f1e8);
+  background: linear-gradient(145deg, #FBF7F0, #F2E9DB);
 }
 
 .stg-theme-preview.is-dark {
-  background: linear-gradient(145deg, #071e12, #0f3622);
+  background: linear-gradient(145deg, #2B1416, #402022);
   border-color: rgba(255, 255, 255, 0.18);
 }
 
 .stg-theme-preview.is-system {
-  background: linear-gradient(115deg, #f1faf4 0% 50%, #092516 50% 100%);
+  background: linear-gradient(115deg, #FBF7F0 0% 50%, #2B1416 50% 100%);
 }
 
 .stg-prev-side {
@@ -840,11 +834,11 @@ body {
 .stg-prev-bar {
   height: 5px;
   border-radius: 4px;
-  background: rgba(15, 23, 42, 0.18);
+  background: rgba(64, 32, 34, 0.18);
 }
 
 .stg-prev-bar.is-accent {
-  background: #16a34a;
+  background: #FF6800;
 }
 
 .stg-theme-preview.is-dark .stg-prev-bar:not(.is-accent) {
@@ -1420,21 +1414,21 @@ body {
 }
 
 .stg-upload-preview.is-light-bg {
-  background: #f8fafc;
-  color: #475569;
+  background: #FBF7F0;
+  color: #746767;
 }
 
 .stg-upload-preview.is-dark-bg {
-  background: #0a2416;
-  color: #cbd5e1;
+  background: #2B1416;
+  color: #DCCFBA;
 }
 
 .stg-upload-preview.is-checker-bg {
   background-image:
-    linear-gradient(45deg, rgba(15, 23, 42, 0.08) 25%, transparent 25%),
-    linear-gradient(-45deg, rgba(15, 23, 42, 0.08) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, rgba(15, 23, 42, 0.08) 75%),
-    linear-gradient(-45deg, transparent 75%, rgba(15, 23, 42, 0.08) 75%);
+    linear-gradient(45deg, rgba(64, 32, 34, 0.08) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(64, 32, 34, 0.08) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(64, 32, 34, 0.08) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(64, 32, 34, 0.08) 75%);
   background-size: 16px 16px;
   background-position: 0 0, 0 8px, 8px -8px, -8px 0;
   background-color: var(--fg-input-bg);
@@ -2082,8 +2076,8 @@ body {
 
 .stg-sec-bar.is-lvl-1 { background: #dc2626; }
 .stg-sec-bar.is-lvl-2 { background: #d97706; }
-.stg-sec-bar.is-lvl-3 { background: #0284c7; }
-.stg-sec-bar.is-lvl-4 { background: #059669; }
+.stg-sec-bar.is-lvl-3 { background: #004762; }
+.stg-sec-bar.is-lvl-4 { background: #FF6800; }
 
 .stg-sec-factor-card,
 .stg-sec-enroll-card {
@@ -2191,9 +2185,9 @@ body {
 }
 
 .stg-sec-badge-icon.is-ok {
-  color: #059669;
-  border-color: rgba(5, 150, 105, 0.3);
-  background: rgba(5, 150, 105, 0.1);
+  color: #00774A;
+  border-color: rgba(255, 104, 0, 0.3);
+  background: rgba(255, 104, 0, 0.1);
 }
 
 .stg-sec-badge-icon.is-warn {
@@ -2220,8 +2214,8 @@ body {
 }
 
 .stg-sec-status.is-ok {
-  color: #059669;
-  background: rgba(5, 150, 105, 0.12);
+  color: #00774A;
+  background: rgba(255, 104, 0, 0.12);
 }
 
 .stg-sec-status.is-warn {
@@ -2292,7 +2286,7 @@ body {
   height: 7px;
   border-radius: 50%;
   margin-right: 8px;
-  background: #059669;
+  background: #FF6800;
 }
 
 .stg-sec-dot.is-warn { background: #d97706; }

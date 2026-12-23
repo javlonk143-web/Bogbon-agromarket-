@@ -3,18 +3,18 @@
  */
 
 .settings-wrap {
-  --set-primary: #144835;
-  --set-primary-hover: #402022;
+  --set-primary: #402022;
+  --set-primary-hover: #FF8F29;
   --set-secondary: #00774A;
-  --set-accent-start: #144835;
-  --set-accent-end: #00774A;
-  --set-light: #E6F4EA;
+  --set-accent-start: #FF6800;
+  --set-accent-end: #FF6800;
+  --set-light: #FFF1DE;
   --set-light-soft: #F6EFE3;
   --set-surface: #ffffff;
   --set-bg: #FBF7F0;
   --set-dark: #402022;
-  --set-muted: #5a6e63;
-  --set-muted-light: #7c9085;
+  --set-muted: #746767;
+  --set-muted-light: #8a7d7d;
   --set-border: rgba(64, 32, 34, 0.1);
   --set-border-strong: rgba(64, 32, 34, 0.18);
   --set-shadow-sm: 0 4px 16px rgba(64, 32, 34, 0.05);
@@ -475,8 +475,8 @@
   --set-primary: #E6F4EA;
   --set-primary-hover: #256445;
   --set-secondary: #4ea573;
-  --set-accent-start: #1f6244;
-  --set-accent-end: #00774A;
+  --set-accent-start: #FF6800;
+  --set-accent-end: #FF6800;
   --set-light: #402022;
   --set-light-soft: #0e1a15;
   --set-surface: #402022;

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ro‘yxatdan o‘tish — Bog‘Bon Agromarket</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="/js/brand-tailwind.js?v=20261223"></script>
+    <script src="/js/brand-tailwind.js?v=20261223-3"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -793,7 +793,8 @@
     </style>
     <link rel="icon" type="image/svg+xml" href="/images/brand/favicon.svg">
     <meta name="theme-color" content="#FF6800">
-    <link rel="stylesheet" href="/css/brand.css?v=20261223">
+    <link rel="stylesheet" href="/css/brand.css?v=20261223-3">
+    <link rel="stylesheet" href="/css/brand-auth.css?v=20261223-3">
 </head>
 <body>
     <main id="scene" class="scene state-idle">
@@ -824,6 +825,7 @@
                 <div class="card-glow"></div>
 
                 <div class="card-inner">
+                    <img src="/images/brand/logo-orange.svg" alt="Bog‘Bon" class="brand-auth-logo">
                     <!-- STEP 1: Registration Form -->
                     <div id="stepRegister" class="view-panel">
                         <div class="text-center mb-5">
@@ -951,7 +953,7 @@
         </div>
     </main>
 
-    <script src="/js/account/auth.js?v=20261223"></script>
+    <script src="/js/account/auth.js?v=20261223-3"></script>
     <script>
         (function () {
             if (window.BogbonAuth && typeof BogbonAuth.redirectIfLoggedIn === 'function') {

@@ -5,19 +5,19 @@
   global.BogbonAdmin.pages = global.BogbonAdmin.pages || {};
 
   const STATUS_META = {
-    new: { label: "Yangi", bg: "#eff6ff", color: "#1d4ed8", border: "#bfdbfe" },
-    confirmed: { label: "Tasdiqlangan", bg: "#ecfdf5", color: "#15803d", border: "#bbf7d0" },
+    new: { label: "Yangi", bg: "#E3F4F6", color: "#004762", border: "#B6E4E5" },
+    confirmed: { label: "Tasdiqlangan", bg: "#E6F4EA", color: "#00774A", border: "#B9E4C5" },
     processing: { label: "Tayyorlanmoqda", bg: "#fefce8", color: "#a16207", border: "#fde047" },
-    shipped: { label: "Yetkazib berilmoqda", bg: "#f3e8ff", color: "#7e22ce", border: "#e9d5ff" },
-    delivered: { label: "Yetkazib berildi", bg: "#dcfce7", color: "#166534", border: "#86efac" },
+    shipped: { label: "Yetkazib berilmoqda", bg: "#F2E9DB", color: "#402022", border: "#D9C9B0" },
+    delivered: { label: "Yetkazib berildi", bg: "#E6F4EA", color: "#144835", border: "#88D49E" },
     cancelled: { label: "Bekor qilindi", bg: "#fef2f2", color: "#b91c1c", border: "#fecaca" },
   };
 
   const PAYMENT_META = {
     pending: { label: "Kutilmoqda", bg: "#fffbeb", color: "#b45309", border: "#fde68a" },
-    paid: { label: "To‘langan", bg: "#ecfdf5", color: "#15803d", border: "#bbf7d0" },
+    paid: { label: "To‘langan", bg: "#E6F4EA", color: "#00774A", border: "#B9E4C5" },
     failed: { label: "Muvaffaqiyatsiz", bg: "#fef2f2", color: "#b91c1c", border: "#fecaca" },
-    refunded: { label: "Qaytarilgan", bg: "#f1f5f9", color: "#475569", border: "#cbd5e1" },
+    refunded: { label: "Qaytarilgan", bg: "#F6EFE3", color: "#746767", border: "#DCCFBA" },
   };
 
   const PAYMENT_METHODS = {
@@ -79,7 +79,7 @@
   }
 
   function renderBadge(metaMap, key) {
-    const m = metaMap[key] || { label: key || "—", bg: "#f1f5f9", color: "#334155", border: "#e2e8f0" };
+    const m = metaMap[key] || { label: key || "—", bg: "#F6EFE3", color: "#5A3E3F", border: "#EADFCD" };
     return `<span style="display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:${m.bg};color:${m.color};border:1px solid ${m.border};white-space:nowrap;">${escapeHtml(
       m.label
     )}</span>`;
@@ -327,12 +327,12 @@
     _renderStatCards() {
       const { stats, filters } = this.state;
       const cards = [
-        { key: "all", label: "Jami buyurtmalar", count: stats.total, accent: "#0f172a" },
-        { key: "new", label: "Yangi buyurtmalar", count: stats.new, accent: "#1d4ed8" },
-        { key: "confirmed", label: "Tasdiqlangan", count: stats.confirmed, accent: "#15803d" },
+        { key: "all", label: "Jami buyurtmalar", count: stats.total, accent: "#402022" },
+        { key: "new", label: "Yangi buyurtmalar", count: stats.new, accent: "#004762" },
+        { key: "confirmed", label: "Tasdiqlangan", count: stats.confirmed, accent: "#00774A" },
         { key: "processing", label: "Jarayondagi", count: stats.processing, accent: "#a16207" },
-        { key: "shipped", label: "Yo‘ldagi", count: stats.shipped, accent: "#7e22ce" },
-        { key: "delivered", label: "Yetkazilgan", count: stats.delivered, accent: "#166534" },
+        { key: "shipped", label: "Yo‘ldagi", count: stats.shipped, accent: "#746767" },
+        { key: "delivered", label: "Yetkazilgan", count: stats.delivered, accent: "#144835" },
         { key: "cancelled", label: "Bekor qilingan", count: stats.cancelled, accent: "#b91c1c" },
       ];
 
@@ -346,12 +346,12 @@
                   type="button"
                   data-stat-status="${c.key}"
                   style="text-align:left;padding:14px 15px;border-radius:16px;background:#ffffff;border:1.5px solid ${
-                    isSelected ? "#16a34a" : "#e2e8f0"
+                    isSelected ? "#FF6800" : "#EADFCD"
                   };box-shadow:${
                 isSelected ? "0 4px 12px rgba(22,163,74,0.12)" : "none"
               };cursor:pointer;transition:all 0.15s ease;"
                 >
-                  <div style="font-size:12px;font-weight:600;color:#64748b;margin-bottom:6px;">${escapeHtml(c.label)}</div>
+                  <div style="font-size:12px;font-weight:600;color:#746767;margin-bottom:6px;">${escapeHtml(c.label)}</div>
                   <div style="font-size:22px;font-weight:800;color:${c.accent};line-height:1.1;">${c.count}</div>
                 </button>
               `;
@@ -371,16 +371,16 @@
 
       return `
         <div class="prd-modal-backdrop" id="ordDrawerBackdrop" style="justify-content:flex-end;padding:0;">
-          <div style="width:100%;max-width:680px;height:100vh;overflow-y:auto;background:#ffffff;padding:24px;box-shadow:-12px 0 36px rgba(15,23,42,0.16);display:flex;flex-direction:column;gap:16px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:14px;">
+          <div style="width:100%;max-width:680px;height:100vh;overflow-y:auto;background:#ffffff;padding:24px;box-shadow:-12px 0 36px rgba(64, 32, 34,0.16);display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #EADFCD;padding-bottom:14px;">
               <div>
                 <div style="display:flex;align-items:center;gap:10px;">
-                  <h3 style="margin:0;font-size:19px;font-weight:800;color:#0f172a;">
+                  <h3 style="margin:0;font-size:19px;font-weight:800;color:#402022;">
                     Buyurtma ${escapeHtml(order.order_number || `#${order.id}`)}
                   </h3>
                   ${renderBadge(STATUS_META, currentStatus)}
                 </div>
-                <div style="font-size:12.5px;color:#64748b;margin-top:4px;">
+                <div style="font-size:12.5px;color:#746767;margin-top:4px;">
                   Yaratilgan vaqt: ${formatDateTime(order.created_at)}
                 </div>
               </div>
@@ -394,14 +394,14 @@
 
             ${
               this.state.detailLoading
-                ? `<div style="padding:48px;text-align:center;color:#64748b;font-weight:700;">Buyurtma tafsilotlari yuklanmoqda...</div>`
+                ? `<div style="padding:48px;text-align:center;color:#746767;font-weight:700;">Buyurtma tafsilotlari yuklanmoqda...</div>`
                 : `
               <!-- HOLATNI O'ZGARTIRISH PANELI -->
               ${
                 transitions.length > 0
                   ? `
-                <section style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px;">
-                  <div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:8px;">Buyurtma holatini boshqarish</div>
+                <section style="background:#FBF7F0;border:1px solid #EADFCD;border-radius:14px;padding:14px;">
+                  <div style="font-size:13px;font-weight:800;color:#402022;margin-bottom:8px;">Buyurtma holatini boshqarish</div>
                   <input id="ordStatusNoteInput" type="text" placeholder="Holat o‘zgarishi uchun izoh (ixtiyoriy)..." class="prd-input" style="margin-bottom:10px;" />
                   <div style="display:flex;flex-wrap:wrap;gap:8px;">
                     ${transitions
@@ -427,11 +427,11 @@
               }
 
               <!-- A. MIJOZ MA'LUMOTLARI -->
-              <section style="border:1px solid #e2e8f0;border-radius:14px;padding:14px;">
-                <h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:#0f172a;">A. Mijoz ma'lumotlari</h4>
+              <section style="border:1px solid #EADFCD;border-radius:14px;padding:14px;">
+                <h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:#402022;">A. Mijoz ma'lumotlari</h4>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;">
-                  <div><span style="color:#64748b;">Mijoz ismi:</span> <strong>${escapeHtml(order.customer_name || "Ko‘rsatilmagan")}</strong></div>
-                  <div><span style="color:#64748b;">Telefon:</span> <strong>${escapeHtml(order.customer_phone || "—")}</strong></div>
+                  <div><span style="color:#746767;">Mijoz ismi:</span> <strong>${escapeHtml(order.customer_name || "Ko‘rsatilmagan")}</strong></div>
+                  <div><span style="color:#746767;">Telefon:</span> <strong>${escapeHtml(order.customer_phone || "—")}</strong></div>
                 </div>
                 <div style="margin-top:10px;">
                   <label class="prd-label">Yetkazib berish manzili</label>
@@ -439,7 +439,7 @@
                 </div>
                 ${
                   order.customer_note
-                    ? `<div style="margin-top:8px;font-size:12.5px;color:#475569;background:#f8fafc;padding:8px 10px;border-radius:10px;">
+                    ? `<div style="margin-top:8px;font-size:12.5px;color:#746767;background:#FBF7F0;padding:8px 10px;border-radius:10px;">
                          <strong>Mijoz izohi:</strong> ${escapeHtml(order.customer_note)}
                        </div>`
                     : ""
@@ -454,8 +454,8 @@
               </section>
 
               <!-- B. MAHSULOTLAR -->
-              <section style="border:1px solid #e2e8f0;border-radius:14px;padding:14px;">
-                <h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:#0f172a;">B. Buyurtma mahsulotlari (${items.length} xil)</h4>
+              <section style="border:1px solid #EADFCD;border-radius:14px;padding:14px;">
+                <h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:#402022;">B. Buyurtma mahsulotlari (${items.length} xil)</h4>
                 <div class="prd-table-wrap">
                   <table class="prd-table">
                     <thead>
@@ -499,28 +499,28 @@
 
               <!-- C. HISOB-KITOB VA D. TO'LOV -->
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-                <section style="border:1px solid #e2e8f0;border-radius:14px;padding:14px;font-size:13px;">
-                  <h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:#0f172a;">C. Hisob-kitob</h4>
+                <section style="border:1px solid #EADFCD;border-radius:14px;padding:14px;font-size:13px;">
+                  <h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:#402022;">C. Hisob-kitob</h4>
                   <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
-                    <span style="color:#64748b;">Mahsulotlar jami:</span>
+                    <span style="color:#746767;">Mahsulotlar jami:</span>
                     <strong>${formatMoney(order.subtotal)}</strong>
                   </div>
                   <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
-                    <span style="color:#64748b;">Chegirma:</span>
-                    <strong style="color:#15803d;">-${formatMoney(order.discount_amount)}</strong>
+                    <span style="color:#746767;">Chegirma:</span>
+                    <strong style="color:#00774A;">-${formatMoney(order.discount_amount)}</strong>
                   </div>
                   <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
-                    <span style="color:#64748b;">Yetkazib berish:</span>
+                    <span style="color:#746767;">Yetkazib berish:</span>
                     <strong>${formatMoney(order.delivery_amount)}</strong>
                   </div>
-                  <div style="display:flex;justify-content:space-between;padding-top:8px;border-top:1px solid #e2e8f0;font-size:15px;">
-                    <span style="font-weight:800;color:#0f172a;">Yakuniy summa:</span>
-                    <strong style="color:#15803d;">${formatMoney(order.total_amount)}</strong>
+                  <div style="display:flex;justify-content:space-between;padding-top:8px;border-top:1px solid #EADFCD;font-size:15px;">
+                    <span style="font-weight:800;color:#402022;">Yakuniy summa:</span>
+                    <strong style="color:#00774A;">${formatMoney(order.total_amount)}</strong>
                   </div>
                 </section>
 
-                <section style="border:1px solid #e2e8f0;border-radius:14px;padding:14px;font-size:13px;">
-                  <h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:#0f172a;">D. To‘lov holati</h4>
+                <section style="border:1px solid #EADFCD;border-radius:14px;padding:14px;font-size:13px;">
+                  <h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:#402022;">D. To‘lov holati</h4>
                   <div style="display:flex;flex-direction:column;gap:8px;">
                     <select id="ordPayMethodSelect" class="prd-select">
                       ${Object.entries(PAYMENT_METHODS)
@@ -551,26 +551,26 @@
               </div>
 
               <!-- E. BUYURTMA TARIXI -->
-              <section style="border:1px solid #e2e8f0;border-radius:14px;padding:14px;">
-                <h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:#0f172a;">E. Buyurtma tarixi</h4>
+              <section style="border:1px solid #EADFCD;border-radius:14px;padding:14px;">
+                <h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:#402022;">E. Buyurtma tarixi</h4>
                 <div style="display:flex;flex-direction:column;gap:8px;">
                   ${history
                     .map(
                       (h) => `
-                      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:10px;background:#f8fafc;font-size:12.5px;">
+                      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:10px;background:#FBF7F0;font-size:12.5px;">
                         <div>
                           <div>
                             ${h.old_status ? `${renderBadge(STATUS_META, h.old_status)} → ` : ""}
                             ${renderBadge(STATUS_META, h.new_status)}
                           </div>
-                          ${h.note ? `<div style="color:#334155;margin-top:4px;">${escapeHtml(h.note)}</div>` : ""}
+                          ${h.note ? `<div style="color:#5A3E3F;margin-top:4px;">${escapeHtml(h.note)}</div>` : ""}
                           ${
                             h.changed_by_email
-                              ? `<div style="color:#64748b;font-size:11.5px;margin-top:2px;">Admin: ${escapeHtml(h.changed_by_email)}</div>`
+                              ? `<div style="color:#746767;font-size:11.5px;margin-top:2px;">Admin: ${escapeHtml(h.changed_by_email)}</div>`
                               : ""
                           }
                         </div>
-                        <span style="color:#64748b;white-space:nowrap;">${formatDateTime(h.created_at)}</span>
+                        <span style="color:#746767;white-space:nowrap;">${formatDateTime(h.created_at)}</span>
                       </div>
                     `
                     )
@@ -594,7 +594,7 @@
             <h3 style="margin:0 0 8px;font-size:17px;font-weight:800;color:#b91c1c;">
               Buyurtmani bekor qilish (${escapeHtml(cm.orderNumber)})
             </h3>
-            <p style="margin:0 0 12px;font-size:13px;color:#475569;">
+            <p style="margin:0 0 12px;font-size:13px;color:#746767;">
               Bekor qilish sababini kiriting. Agar buyurtma avval tasdiqlangan bo‘lsa, mahsulotlar ombor qoldig‘iga avtomatik qaytariladi.
             </p>
             <textarea id="ordCancelReasonTextarea" class="prd-textarea" placeholder="Masalan: Mijoz fikridan qaytdi yoki manzil noto‘g‘ri..." required></textarea>
@@ -617,7 +617,7 @@
         <div class="prd-modal-backdrop" style="z-index:10040;">
           <div class="prd-modal" style="max-width:640px;max-height:90vh;overflow-y:auto;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-              <h3 style="margin:0;font-size:18px;font-weight:800;color:#0f172a;">Yangi buyurtma yaratish</h3>
+              <h3 style="margin:0;font-size:18px;font-weight:800;color:#402022;">Yangi buyurtma yaratish</h3>
               <button id="newOrdCloseBtn" type="button" class="prd-btn">Yopish</button>
             </div>
 
@@ -722,9 +722,9 @@
                 <input id="newOrdNote" type="text" value="${escapeHtml(createForm.customer_note)}" placeholder="Qo‘shimcha ma'lumot..." class="prd-input" />
               </div>
 
-              <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid #e2e8f0;">
-                <div style="font-size:14px;font-weight:800;color:#0f172a;">
-                  Mahsulotlar jami: <span style="color:#15803d;">${formatMoney(subtotal)}</span>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid #EADFCD;">
+                <div style="font-size:14px;font-weight:800;color:#402022;">
+                  Mahsulotlar jami: <span style="color:#00774A;">${formatMoney(subtotal)}</span>
                 </div>
                 <button type="submit" class="prd-btn prd-btn-primary" ${actionBusy ? "disabled" : ""}>
                   ${actionBusy ? "Saqlanmoqda..." : "Buyurtmani saqlash"}
@@ -760,7 +760,7 @@
               </button>
             </div>
 
-            <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;gap:8px;margin-top:14px;">
+            <div class="bg-filter-row" style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;gap:8px;margin-top:14px;">
               <input
                 id="ordSearchInput"
                 type="search"
@@ -811,10 +811,10 @@
           <section class="prd-card">
             ${
               loading
-                ? `<div style="padding:36px;text-align:center;color:#64748b;font-weight:700;">Buyurtmalar yuklanmoqda...</div>`
+                ? `<div style="padding:36px;text-align:center;color:#746767;font-weight:700;">Buyurtmalar yuklanmoqda...</div>`
                 : items.length === 0
-                ? `<div style="padding:36px;text-align:center;color:#64748b;">
-                     <strong style="display:block;color:#0f172a;margin-bottom:4px;">Buyurtmalar topilmadi</strong>
+                ? `<div style="padding:36px;text-align:center;color:#746767;">
+                     <strong style="display:block;color:#402022;margin-bottom:4px;">Buyurtmalar topilmadi</strong>
                      Tanlangan filtr bo‘yicha buyurtma mavjud emas.
                    </div>`
                 : `
@@ -846,7 +846,7 @@
                           <td>${escapeHtml(o.customer_phone || "—")}</td>
                           <td>${formatDateTime(o.created_at)}</td>
                           <td><strong>${o.items_count} ta</strong></td>
-                          <td><strong style="color:#15803d;">${formatMoney(o.total_amount)}</strong></td>
+                          <td><strong style="color:#00774A;">${formatMoney(o.total_amount)}</strong></td>
                           <td>${renderBadge(PAYMENT_META, o.payment_status)}</td>
                           <td>${renderBadge(STATUS_META, o.status)}</td>
                           <td>
@@ -863,7 +863,7 @@
                 </table>
               </div>
 
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #f1f5f9;font-size:13px;color:#64748b;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #F6EFE3;font-size:13px;color:#746767;">
                 <span>Sahifa ${pagination.page} / ${pagination.totalPages} (Jami: ${pagination.totalItems} ta)</span>
                 <div style="display:flex;gap:8px;">
                   <button id="ordPrevPageBtn" type="button" class="prd-btn" ${pagination.page <= 1 ? "disabled" : ""}>Oldingi</button>

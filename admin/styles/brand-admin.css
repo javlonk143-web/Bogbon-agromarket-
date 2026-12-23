@@ -1,0 +1,96 @@
+/* ==========================================================================
+   BOG'BON — ADMIN PANEL BREND QATLAMI (oxirgi ulanadi)
+   Ranglar settings.css ichidagi --fg-* o'zgaruvchilaridan olinadi.
+   ========================================================================== */
+@font-face {
+  font-family: "Loos Wide";
+  src: url("/fonts/loos-wide-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+body, button, input, select, textarea { font-family: "Montserrat", Arial, sans-serif; }
+
+h1, h2, .bogbon-page-title, .db-title, .prd-title, .stg-hero-title {
+  font-family: "Loos Wide", "Montserrat", Arial, sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em;
+}
+
+.db-kpi-value { font-variant-numeric: tabular-nums; }
+
+/* Yon menyu */
+#bogbonSidebar.bogbon-sidebar { box-shadow: none; }
+#bogbonSidebar .bogbon-sidebar-header {
+  height: auto;
+  min-height: 82px;
+  flex-direction: column;
+  align-items: flex-start !important;
+  justify-content: center;
+  gap: 5px !important;
+  padding: 16px 24px !important;
+}
+#bogbonSidebar .bogbon-sidebar-header .bogbon-dynamic-logo { display: block; width: auto; height: 27px; max-width: 190px; object-fit: contain; }
+#bogbonSidebar .bogbon-sidebar-header > div:first-child { width: auto !important; height: auto !important; border-radius: 0 !important; background: transparent !important; }
+#bogbonSidebar .bogbon-logo-mark { display: none; width: 34px; height: 37px; }
+#bogbonSidebar .bogbon-nav-item { border-radius: 999px !important; padding: 11px 16px !important; }
+#bogbonSidebar .bogbon-nav-item:not(.is-active) svg { color: var(--fg-brand); }
+@media (min-width: 1024px) {
+  [data-admin-sidebar="collapsed"] #bogbonSidebar .bogbon-sidebar-header { align-items: center !important; padding: 16px 8px !important; }
+  [data-admin-sidebar="collapsed"] #bogbonSidebar .bogbon-logo-mark { display: block; }
+  [data-admin-sidebar="collapsed"] #bogbonSidebar .bogbon-logo-mark ~ .bogbon-dynamic-logo { display: none; }
+}
+
+/* Tugma va maydonlar */
+.prd-btn, .db-primary-btn, .db-quick-btn, .db-period-tab, .db-period-tabs, .db-profile-pill, .stg-btn,
+.bogbon-store-link, #bogbonTopbarAuthBtn, #bgAuthSubmitBtn { border-radius: 999px !important; }
+.prd-input, .prd-select, .db-input, .db-select, .stg-search-input { border-radius: 999px !important; padding-left: 16px; }
+.stg-search-input { padding-left: 36px; }
+#bgAuthForm input { border-radius: 999px !important; }
+.prd-textarea { border-radius: 18px !important; }
+.prd-icon-action, .db-action-icon-btn, .bogbon-icon-btn { border-radius: 50% !important; }
+.db-primary-btn, .prd-btn-primary { box-shadow: none !important; }
+.db-primary-btn:hover, .prd-btn-primary:hover { background: #ff8f29 !important; border-color: #ff8f29 !important; color: #fff !important; }
+.db-header-card, .db-card, .db-kpi-card, .prd-card, .bogbon-placeholder-card { border-radius: 22px !important; }
+.db-kpi-icon { background: #402022 !important; color: #ff6800 !important; border-color: transparent !important; border-radius: 14px !important; }
+:focus-visible { outline: 2px solid #ff6800; outline-offset: 2px; }
+
+/* Filtrlar va yuqori panel: planshet va telefon */
+@media (max-width: 1100px) {
+  .bg-filter-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .bg-filter-row > :first-child { grid-column: 1 / -1; }
+  .bg-filter-row > * { min-width: 0; width: 100%; }
+}
+@media (max-width: 640px) {
+  .bogbon-topbar { padding-inline: 12px !important; gap: 8px; }
+  .bogbon-topbar-left { min-width: 0; }
+  .bogbon-topbar code, .bogbon-topbar .bogbon-route-badge { display: none; }
+  .bogbon-page-title { font-size: 15px !important; }
+  .bogbon-store-link { font-size: 0 !important; gap: 0 !important; width: 40px; height: 40px; padding: 0 !important; justify-content: center; }
+  #bogbonTopbarAuthBtn { white-space: nowrap; }
+}
+
+/* Qorong'i rejim: inline ranglar */
+[data-admin-theme="dark"] .bogbon-main-shell :is([style*="background:#fff;"], [style*="background:#fff"], [style*="background:#ffffff"]) { background: #402022 !important; border-color: rgba(242, 233, 219, 0.16) !important; }
+[data-admin-theme="dark"] .bogbon-main-shell :is([style*="background:#F6EFE3"], [style*="background:#FBF7F0"], [style*="background:#EADFCD"], [style*="background:#F2E9DB"]) { background: #54302F !important; border-color: rgba(242, 233, 219, 0.16) !important; }
+[data-admin-theme="dark"] .bogbon-main-shell :is([style*="background:#E6F4EA"]) { background: rgba(136, 212, 158, 0.16) !important; border-color: rgba(136, 212, 158, 0.34) !important; }
+[data-admin-theme="dark"] .bogbon-main-shell :is([style*="background:#E3F4F6"]) { background: rgba(89, 192, 209, 0.16) !important; border-color: rgba(89, 192, 209, 0.34) !important; }
+[data-admin-theme="dark"] .bogbon-main-shell :is([style*="background:#fef2f2"]) { background: rgba(248, 113, 113, 0.16) !important; border-color: rgba(248, 113, 113, 0.34) !important; }
+[data-admin-theme="dark"] .bogbon-main-shell :is([style*="background:#fffbeb"], [style*="background:#ffedd5"], [style*="background:#fef3c7"], [style*="background:#fefce8"], [style*="background:#fef9c3"], [style*="background:#FFF1DE"]) { background: rgba(255, 143, 41, 0.18) !important; border-color: rgba(255, 143, 41, 0.36) !important; }
+[data-admin-theme="dark"] .bogbon-main-shell :is([style*="background:#402022"]) { background: #6B4341 !important; }
+[data-admin-theme="dark"] .bogbon-main-shell :is([style*=";color:#402022"], [style*=";color:#5A3E3F"], [style^="color:#402022"], [style^="color:#5A3E3F"]) { color: #F6EFE3 !important; }
+[data-admin-theme="dark"] .bogbon-main-shell :is([style*="color:#746767"]) { color: #CDBFB4 !important; }
+[data-admin-theme="dark"] .bogbon-main-shell :is([style*="color:#00774A"], [style*="color:#144835"]) { color: #88D49E !important; }
+[data-admin-theme="dark"] .bogbon-main-shell :is([style*="color:#004762"], [style*="color:#075985"], [style*="color:#1e40af"], [style*="color:#1d4ed8"]) { color: #8FDBE8 !important; }
+[data-admin-theme="dark"] .bogbon-main-shell :is([style*="color:#b91c1c"], [style*="color:#991b1b"], [style*="color:#dc2626"]) { color: #FCA5A5 !important; }
+[data-admin-theme="dark"] .bogbon-main-shell :is([style*="color:#b45309"], [style*="color:#92400e"], [style*="color:#a16207"], [style*="color:#854d0e"], [style*="color:#c2410c"]) { color: #FFB267 !important; }
+[data-admin-theme="dark"] .bogbon-main-shell svg line { stroke: rgba(242, 233, 219, 0.16) !important; }
+[data-admin-theme="dark"] .bogbon-main-shell svg text { fill: #CDBFB4 !important; }
+[data-admin-theme="dark"] :is(.db-link-btn) { color: #FFB267 !important; }
+[data-admin-theme="dark"] .db-kpi-icon { background: #2B1416 !important; }
+
+/* Sozlamalar: tor ekranda sahifa yonga chiqib ketmasligi uchun */
+@media (max-width: 1100px) {
+  .stg-layout { grid-template-columns: minmax(0, 1fr) !important; }
+  .stg-layout > * { min-width: 0; max-width: 100%; }
+}

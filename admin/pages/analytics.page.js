@@ -88,25 +88,25 @@
   function renderGrowthBadge(growth) {
     if (!growth) return "";
     if (growth.isNew) {
-      return `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#dcfce7;color:#166534;">Yangi o‘sish</span>`;
+      return `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#E6F4EA;color:#144835;">Yangi o‘sish</span>`;
     }
     const pct = Number(growth.percent || 0);
     if (pct > 0) {
-      return `<span style="display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#dcfce7;color:#166534;">+${pct}%</span>`;
+      return `<span style="display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#E6F4EA;color:#144835;">+${pct}%</span>`;
     }
     if (pct < 0) {
       return `<span style="display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#fef2f2;color:#b91c1c;">${pct}%</span>`;
     }
-    return `<span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#f1f5f9;color:#475569;">0%</span>`;
+    return `<span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#F6EFE3;color:#746767;">0%</span>`;
   }
 
   function renderSegmentBadge(segmentId, label) {
     const styles = {
       vip: "background:#fef3c7;color:#92400e;border:1px solid #fde68a;",
-      loyal: "background:#dcfce7;color:#166534;border:1px solid #bbf7d0;",
-      one_time: "background:#e0f2fe;color:#075985;border:1px solid #bae6fd;",
+      loyal: "background:#E6F4EA;color:#144835;border:1px solid #B9E4C5;",
+      one_time: "background:#E3F4F6;color:#075985;border:1px solid #B6E4E5;",
       at_risk: "background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;",
-      no_purchase: "background:#f1f5f9;color:#475569;border:1px solid #e2e8f0;",
+      no_purchase: "background:#F6EFE3;color:#746767;border:1px solid #EADFCD;",
     };
     const st = styles[segmentId] || styles.no_purchase;
     return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;${st}">${esc(label)}</span>`;
@@ -114,10 +114,10 @@
 
   function renderStockStatusBadge(statusId, label) {
     const styles = {
-      healthy: "background:#dcfce7;color:#166534;border:1px solid #bbf7d0;",
+      healthy: "background:#E6F4EA;color:#144835;border:1px solid #B9E4C5;",
       low_stock: "background:#fffbeb;color:#b45309;border:1px solid #fde68a;",
       out_of_stock: "background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;",
-      dead_stock: "background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;",
+      dead_stock: "background:#F6EFE3;color:#746767;border:1px solid #DCCFBA;",
     };
     const st = styles[statusId] || styles.healthy;
     return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;${st}">${esc(label)}</span>`;
@@ -125,12 +125,12 @@
 
   function renderMovementKindBadge(kind, label) {
     const styles = {
-      inflow: "background:#dcfce7;color:#166534;border:1px solid #bbf7d0;",
+      inflow: "background:#E6F4EA;color:#144835;border:1px solid #B9E4C5;",
       outflow: "background:#ffedd5;color:#c2410c;border:1px solid #fed7aa;",
-      adjust: "background:#e0f2fe;color:#075985;border:1px solid #bae6fd;",
+      adjust: "background:#E3F4F6;color:#075985;border:1px solid #B6E4E5;",
       reserve: "background:#f3e8ff;color:#6b21a8;border:1px solid #e9d5ff;",
-      release: "background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;",
-      other: "background:#f1f5f9;color:#475569;border:1px solid #e2e8f0;",
+      release: "background:#F6EFE3;color:#746767;border:1px solid #DCCFBA;",
+      other: "background:#F6EFE3;color:#746767;border:1px solid #EADFCD;",
     };
     const st = styles[kind] || styles.other;
     return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;${st}">${esc(label)}</span>`;
@@ -558,15 +558,15 @@
             .map(
               () => `
               <div class="prd-card" style="padding:18px;">
-                <div style="height:12px;width:45%;background:#e2e8f0;border-radius:6px;margin-bottom:12px;"></div>
-                <div style="height:26px;width:70%;background:#e2e8f0;border-radius:8px;margin-bottom:10px;"></div>
-                <div style="height:12px;width:55%;background:#f1f5f9;border-radius:6px;"></div>
+                <div style="height:12px;width:45%;background:#EADFCD;border-radius:6px;margin-bottom:12px;"></div>
+                <div style="height:26px;width:70%;background:#EADFCD;border-radius:8px;margin-bottom:10px;"></div>
+                <div style="height:12px;width:55%;background:#F6EFE3;border-radius:6px;"></div>
               </div>
             `
             )
             .join("")}
         </div>
-        <div class="prd-card" style="height:280px;display:flex;align-items:center;justify-content:center;color:#64748b;font-weight:600;">
+        <div class="prd-card" style="height:280px;display:flex;align-items:center;justify-content:center;color:#746767;font-weight:600;">
           Supabase ma'lumotlari tahlil qilinmoqda (Asia/Tashkent UTC+5)...
         </div>
       `;
@@ -577,8 +577,8 @@
       const meta = this.state.meta;
       if (!payload) {
         return `
-          <div class="prd-card" style="padding:36px;text-align:center;color:#64748b;">
-            <strong style="display:block;color:#0f172a;margin-bottom:6px;">Tahlil ma'lumotlari topilmadi</strong>
+          <div class="prd-card" style="padding:36px;text-align:center;color:#746767;">
+            <strong style="display:block;color:#402022;margin-bottom:6px;">Tahlil ma'lumotlari topilmadi</strong>
             Tanlangan davr bo‘yicha ko‘rsatkichlar mavjud emas.
           </div>
         `;
@@ -595,28 +595,28 @@
           value: formatMoney(kpis.totalRevenue?.value),
           prev: formatMoney(kpis.totalRevenue?.previousValue),
           growth: kpis.totalRevenue?.growth,
-          accent: "#15803d",
+          accent: "#00774A",
         },
         {
           title: "Buyurtmalar soni",
           value: `${Number(kpis.ordersCount?.value || 0)} ta`,
           prev: `${Number(kpis.ordersCount?.previousValue || 0)} ta (Jami faol: ${Number(kpis.ordersCount?.activeOrdersCount || 0)} ta)`,
           growth: kpis.ordersCount?.growth,
-          accent: "#0f172a",
+          accent: "#402022",
         },
         {
           title: "O‘rtacha chek",
           value: formatMoney(kpis.averageOrderValue?.value),
           prev: formatMoney(kpis.averageOrderValue?.previousValue),
           growth: kpis.averageOrderValue?.growth,
-          accent: "#0369a1",
+          accent: "#004762",
         },
         {
           title: "Yangi mijozlar soni",
           value: `${Number(kpis.newCustomersCount?.value || 0)} nafar`,
           prev: `${Number(kpis.newCustomersCount?.previousValue || 0)} nafar`,
           growth: kpis.newCustomersCount?.growth,
-          accent: "#6d28d9",
+          accent: "#402022",
         },
       ];
 
@@ -631,14 +631,14 @@
               (c) => `
               <div class="prd-card" style="padding:16px 18px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-                  <span style="font-size:12.5px;font-weight:600;color:#64748b;">${esc(c.title)}</span>
+                  <span style="font-size:12.5px;font-weight:600;color:#746767;">${esc(c.title)}</span>
                   ${renderGrowthBadge(c.growth)}
                 </div>
                 <div style="font-size:22px;font-weight:800;color:${c.accent};line-height:1.2;margin-bottom:8px;">
                   ${esc(c.value)}
                 </div>
-                <div style="font-size:11.5px;color:#64748b;">
-                  Oldingi davr: <strong style="color:#334155;">${esc(c.prev)}</strong>
+                <div style="font-size:11.5px;color:#746767;">
+                  Oldingi davr: <strong style="color:#5A3E3F;">${esc(c.prev)}</strong>
                 </div>
               </div>
             `
@@ -649,8 +649,8 @@
         <section class="prd-card" style="margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
             <div>
-              <h3 style="margin:0;font-size:15px;font-weight:800;color:#0f172a;">Moliyaviy aniqlik va buyurtmalar tasnifi</h3>
-              <p style="margin:2px 0 0;font-size:12px;color:#64748b;">
+              <h3 style="margin:0;font-size:15px;font-weight:800;color:#402022;">Moliyaviy aniqlik va buyurtmalar tasnifi</h3>
+              <p style="margin:2px 0 0;font-size:12px;color:#746767;">
                 Bekor qilingan va to‘lanmagan buyurtmalar haqiqiy tushumga qo‘shilmaydi (${esc(prevLabel)} bilan taqqoslangan)
               </p>
             </div>
@@ -658,16 +658,16 @@
           </div>
 
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
-            <div style="padding:12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;">
-              <div style="font-size:11.5px;color:#64748b;">Buyurtmalar jami summasi</div>
-              <div style="font-size:16px;font-weight:800;color:#0f172a;margin-top:3px;">${esc(formatMoney(financials.grossOrdersAmount))}</div>
+            <div style="padding:12px;border-radius:12px;background:#FBF7F0;border:1px solid #EADFCD;">
+              <div style="font-size:11.5px;color:#746767;">Buyurtmalar jami summasi</div>
+              <div style="font-size:16px;font-weight:800;color:#402022;margin-top:3px;">${esc(formatMoney(financials.grossOrdersAmount))}</div>
             </div>
-            <div style="padding:12px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0;">
-              <div style="font-size:11.5px;color:#166534;">Haqiqiy tushum (To‘langan / Yetkazilgan)</div>
-              <div style="font-size:16px;font-weight:800;color:#15803d;margin-top:3px;">${esc(formatMoney(financials.realRevenue))}</div>
+            <div style="padding:12px;border-radius:12px;background:#E6F4EA;border:1px solid #B9E4C5;">
+              <div style="font-size:11.5px;color:#144835;">Haqiqiy tushum (To‘langan / Yetkazilgan)</div>
+              <div style="font-size:16px;font-weight:800;color:#00774A;margin-top:3px;">${esc(formatMoney(financials.realRevenue))}</div>
             </div>
-            <div style="padding:12px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;">
-              <div style="font-size:11.5px;color:#1d4ed8;">To‘langan, ammo bajarilmagan (${financials.paidUnfulfilledCount} ta)</div>
+            <div style="padding:12px;border-radius:12px;background:#E3F4F6;border:1px solid #B6E4E5;">
+              <div style="font-size:11.5px;color:#004762;">To‘langan, ammo bajarilmagan (${financials.paidUnfulfilledCount} ta)</div>
               <div style="font-size:16px;font-weight:800;color:#1e40af;margin-top:3px;">${esc(formatMoney(financials.paidUnfulfilledAmount))}</div>
             </div>
             <div style="padding:12px;border-radius:12px;background:#fffbeb;border:1px solid #fde68a;">
@@ -678,9 +678,9 @@
               <div style="font-size:11.5px;color:#b91c1c;">Bekor qilingan / Qaytarilgan (${financials.cancelledCount + financials.returnedCount} ta)</div>
               <div style="font-size:16px;font-weight:800;color:#991b1b;margin-top:3px;">${esc(formatMoney(financials.cancelledAmount + financials.returnedAmount))}</div>
             </div>
-            <div style="padding:12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;">
-              <div style="font-size:11.5px;color:#64748b;">Yalpi foyda (Tannarx asosida)</div>
-              <div style="font-size:14px;font-weight:800;color:${financials.profit?.hasCostData ? "#15803d" : "#64748b"};margin-top:4px;">
+            <div style="padding:12px;border-radius:12px;background:#FBF7F0;border:1px solid #EADFCD;">
+              <div style="font-size:11.5px;color:#746767;">Yalpi foyda (Tannarx asosida)</div>
+              <div style="font-size:14px;font-weight:800;color:${financials.profit?.hasCostData ? "#00774A" : "#746767"};margin-top:4px;">
                 ${esc(profitText)}
               </div>
             </div>
@@ -689,18 +689,18 @@
 
         <section class="prd-card" style="margin-bottom:14px;">
           <div style="margin-bottom:12px;">
-            <h3 style="margin:0;font-size:15px;font-weight:800;color:#0f172a;">Savdo dinamikasi (Kunlik haqiqiy tushum)</h3>
-            <p style="margin:2px 0 0;font-size:12px;color:#64748b;">Ustun ustiga sichqonchani olib boring — aniq sana, tushum va buyurtmalar soni ko‘rinadi</p>
+            <h3 style="margin:0;font-size:15px;font-weight:800;color:#402022;">Savdo dinamikasi (Kunlik haqiqiy tushum)</h3>
+            <p style="margin:2px 0 0;font-size:12px;color:#746767;">Ustun ustiga sichqonchani olib boring — aniq sana, tushum va buyurtmalar soni ko‘rinadi</p>
           </div>
           <div id="anOverviewChartHost"></div>
         </section>
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;">
           <section class="prd-card">
-            <h3 style="margin:0 0 10px;font-size:15px;font-weight:800;color:#0f172a;">Top-5 eng ko‘p tushum keltirgan mahsulotlar</h3>
+            <h3 style="margin:0 0 10px;font-size:15px;font-weight:800;color:#402022;">Top-5 eng ko‘p tushum keltirgan mahsulotlar</h3>
             ${
               topProducts.length === 0
-                ? `<div style="padding:24px;text-align:center;color:#64748b;font-size:13px;">Ushbu davrda yakunlangan mahsulot sotuvlari yo‘q.</div>`
+                ? `<div style="padding:24px;text-align:center;color:#746767;font-size:13px;">Ushbu davrda yakunlangan mahsulot sotuvlari yo‘q.</div>`
                 : `
               <div class="prd-table-wrap">
                 <table class="prd-table">
@@ -721,7 +721,7 @@
                             <div class="prd-name-sub">${esc(p.sku)}</div>
                           </td>
                           <td>${formatQty(p.quantity, p.unit)}</td>
-                          <td><strong style="color:#15803d;">${esc(formatMoney(p.revenue))}</strong></td>
+                          <td><strong style="color:#00774A;">${esc(formatMoney(p.revenue))}</strong></td>
                         </tr>
                       `
                       )
@@ -734,10 +734,10 @@
           </section>
 
           <section class="prd-card">
-            <h3 style="margin:0 0 10px;font-size:15px;font-weight:800;color:#0f172a;">Kategoriyalar bo‘yicha sotuv ulushi</h3>
+            <h3 style="margin:0 0 10px;font-size:15px;font-weight:800;color:#402022;">Kategoriyalar bo‘yicha sotuv ulushi</h3>
             ${
               categoryBreakdown.length === 0
-                ? `<div style="padding:24px;text-align:center;color:#64748b;font-size:13px;">Kategoriyalar bo‘yicha ma'lumot mavjud emas.</div>`
+                ? `<div style="padding:24px;text-align:center;color:#746767;font-size:13px;">Kategoriyalar bo‘yicha ma'lumot mavjud emas.</div>`
                 : `
               <div style="display:flex;flex-direction:column;gap:12px;">
                 ${categoryBreakdown
@@ -745,11 +745,11 @@
                     (c) => `
                     <div>
                       <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
-                        <strong style="color:#0f172a;">${esc(c.category)}</strong>
-                        <span style="color:#475569;">${esc(formatMoney(c.revenue))} (<strong>${c.sharePercent}%</strong>)</span>
+                        <strong style="color:#402022;">${esc(c.category)}</strong>
+                        <span style="color:#746767;">${esc(formatMoney(c.revenue))} (<strong>${c.sharePercent}%</strong>)</span>
                       </div>
-                      <div style="height:8px;border-radius:999px;background:#f1f5f9;overflow:hidden;">
-                        <div style="height:100%;width:${Math.min(c.sharePercent, 100)}%;background:#16a34a;border-radius:999px;"></div>
+                      <div style="height:8px;border-radius:999px;background:#F6EFE3;overflow:hidden;">
+                        <div style="height:100%;width:${Math.min(c.sharePercent, 100)}%;background:#FF6800;border-radius:999px;"></div>
                       </div>
                     </div>
                   `
@@ -770,8 +770,8 @@
 
       if (!payload) {
         return `
-          <div class="prd-card" style="padding:36px;text-align:center;color:#64748b;">
-            <strong style="display:block;color:#0f172a;margin-bottom:6px;">Savdo hisoboti ma'lumotlari topilmadi</strong>
+          <div class="prd-card" style="padding:36px;text-align:center;color:#746767;">
+            <strong style="display:block;color:#402022;margin-bottom:6px;">Savdo hisoboti ma'lumotlari topilmadi</strong>
             Tanlangan davr bo‘yicha buyurtmalar mavjud emas.
           </div>
         `;
@@ -788,28 +788,28 @@
           value: formatMoney(kpis.realRevenue?.value),
           prev: formatMoney(kpis.realRevenue?.previousValue),
           growth: kpis.realRevenue?.growth,
-          accent: "#15803d",
+          accent: "#00774A",
         },
         {
           title: "Tasdiqlangan sotuvlar soni",
           value: `${Number(kpis.ordersCount?.value || 0)} ta`,
           prev: `${Number(kpis.ordersCount?.previousValue || 0)} ta (Faol jami: ${Number(kpis.ordersCount?.activeOrdersCount || 0)} ta)`,
           growth: kpis.ordersCount?.growth,
-          accent: "#0f172a",
+          accent: "#402022",
         },
         {
           title: "O‘rtacha chek",
           value: formatMoney(kpis.averageOrderValue?.value),
           prev: formatMoney(kpis.averageOrderValue?.previousValue),
           growth: kpis.averageOrderValue?.growth,
-          accent: "#0369a1",
+          accent: "#004762",
         },
         {
           title: "Buyurtmalar jami summasi",
           value: formatMoney(kpis.grossOrdersAmount?.value),
           prev: formatMoney(kpis.grossOrdersAmount?.previousValue),
           growth: kpis.grossOrdersAmount?.growth,
-          accent: "#475569",
+          accent: "#746767",
         },
       ];
 
@@ -824,7 +824,7 @@
         <section class="prd-card" style="margin-bottom:14px;padding:14px 18px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <span style="font-size:12.5px;font-weight:700;color:#475569;margin-right:4px;">Davr kesimi:</span>
+              <span style="font-size:12.5px;font-weight:700;color:#746767;margin-right:4px;">Davr kesimi:</span>
               ${GRANULARITIES.map(
                 (g) => `
                 <button
@@ -839,7 +839,7 @@
             </div>
 
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <span style="font-size:12.5px;font-weight:700;color:#475569;margin-right:4px;">Grafik ko‘rsatkichi:</span>
+              <span style="font-size:12.5px;font-weight:700;color:#746767;margin-right:4px;">Grafik ko‘rsatkichi:</span>
               <button
                 type="button"
                 data-an-metric="revenue"
@@ -864,14 +864,14 @@
               (c) => `
               <div class="prd-card" style="padding:16px 18px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-                  <span style="font-size:12.5px;font-weight:600;color:#64748b;">${esc(c.title)}</span>
+                  <span style="font-size:12.5px;font-weight:600;color:#746767;">${esc(c.title)}</span>
                   ${renderGrowthBadge(c.growth)}
                 </div>
                 <div style="font-size:22px;font-weight:800;color:${c.accent};line-height:1.2;margin-bottom:8px;">
                   ${esc(c.value)}
                 </div>
-                <div style="font-size:11.5px;color:#64748b;">
-                  Oldingi davr (${esc(prevLabel)}): <strong style="color:#334155;">${esc(c.prev)}</strong>
+                <div style="font-size:11.5px;color:#746767;">
+                  Oldingi davr (${esc(prevLabel)}): <strong style="color:#5A3E3F;">${esc(c.prev)}</strong>
                 </div>
               </div>
             `
@@ -880,8 +880,8 @@
         </div>
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;margin-bottom:14px;">
-          <div class="prd-card" style="padding:12px 14px;background:#eff6ff;border-color:#bfdbfe;">
-            <div style="font-size:11.5px;color:#1d4ed8;">To‘langan, bajarilmagan (${breakdown.paidUnfulfilledCount} ta)</div>
+          <div class="prd-card" style="padding:12px 14px;background:#E3F4F6;border-color:#B6E4E5;">
+            <div style="font-size:11.5px;color:#004762;">To‘langan, bajarilmagan (${breakdown.paidUnfulfilledCount} ta)</div>
             <div style="font-size:15px;font-weight:800;color:#1e40af;margin-top:3px;">${esc(formatMoney(breakdown.paidUnfulfilledAmount))}</div>
           </div>
           <div class="prd-card" style="padding:12px 14px;background:#fffbeb;border-color:#fde68a;">
@@ -897,8 +897,8 @@
             <div style="font-size:15px;font-weight:800;color:#991b1b;margin-top:3px;">${esc(formatMoney(breakdown.returnedAmount))}</div>
           </div>
           <div class="prd-card" style="padding:12px 14px;">
-            <div style="font-size:11.5px;color:#64748b;">Chegirmalar / Yetkazib berish</div>
-            <div style="font-size:13px;font-weight:700;color:#0f172a;margin-top:3px;">
+            <div style="font-size:11.5px;color:#746767;">Chegirmalar / Yetkazib berish</div>
+            <div style="font-size:13px;font-weight:700;color:#402022;margin-top:3px;">
               -${esc(formatMoney(breakdown.discountTotal))} / +${esc(formatMoney(breakdown.deliveryTotal))}
             </div>
           </div>
@@ -907,12 +907,12 @@
         <section class="prd-card" style="margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
             <div>
-              <h3 style="margin:0;font-size:15px;font-weight:800;color:#0f172a;">
+              <h3 style="margin:0;font-size:15px;font-weight:800;color:#402022;">
                 ${esc(granTitleMap[granularity] || "Kunlik")} savdo dinamikasi — ${
         salesMetric === "orders" ? "Buyurtmalar soni" : "Haqiqiy tushum"
       }
               </h3>
-              <p style="margin:2px 0 0;font-size:12px;color:#64748b;">
+              <p style="margin:2px 0 0;font-size:12px;color:#746767;">
                 Ustun ustiga olib boring — davr, haqiqiy tushum, jami buyurtmalar summasi va o‘rtacha chek ko‘rinadi
               </p>
             </div>
@@ -923,10 +923,10 @@
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:14px;">
           <section class="prd-card">
-            <h3 style="margin:0 0 10px;font-size:15px;font-weight:800;color:#0f172a;">Buyurtmalar holati bo‘yicha tahlil</h3>
+            <h3 style="margin:0 0 10px;font-size:15px;font-weight:800;color:#402022;">Buyurtmalar holati bo‘yicha tahlil</h3>
             ${
               statusBreakdown.length === 0
-                ? `<div style="padding:24px;text-align:center;color:#64748b;font-size:13px;">Ushbu davrda buyurtmalar mavjud emas.</div>`
+                ? `<div style="padding:24px;text-align:center;color:#746767;font-size:13px;">Ushbu davrda buyurtmalar mavjud emas.</div>`
                 : `
               <div class="prd-table-wrap">
                 <table class="prd-table">
@@ -944,7 +944,7 @@
                         (s) => `
                         <tr>
                           <td>
-                            <strong style="color:${s.isExcludedFromRevenue ? "#b91c1c" : "#0f172a"};">${esc(s.statusLabel)}</strong>
+                            <strong style="color:${s.isExcludedFromRevenue ? "#b91c1c" : "#402022"};">${esc(s.statusLabel)}</strong>
                             ${
                               s.isExcludedFromRevenue
                                 ? `<div style="font-size:11px;color:#b91c1c;">Tushumga kirmaydi</div>`
@@ -966,10 +966,10 @@
           </section>
 
           <section class="prd-card">
-            <h3 style="margin:0 0 10px;font-size:15px;font-weight:800;color:#0f172a;">To‘lov usullari bo‘yicha tahlil</h3>
+            <h3 style="margin:0 0 10px;font-size:15px;font-weight:800;color:#402022;">To‘lov usullari bo‘yicha tahlil</h3>
             ${
               paymentBreakdown.length === 0
-                ? `<div style="padding:24px;text-align:center;color:#64748b;font-size:13px;">To‘lov usullari bo‘yicha ma'lumot mavjud emas.</div>`
+                ? `<div style="padding:24px;text-align:center;color:#746767;font-size:13px;">To‘lov usullari bo‘yicha ma'lumot mavjud emas.</div>`
                 : `
               <div class="prd-table-wrap">
                 <table class="prd-table">
@@ -988,7 +988,7 @@
                         <tr>
                           <td><strong>${esc(p.paymentMethod)}</strong></td>
                           <td>${p.ordersCount} ta (${p.sharePercent}%)</td>
-                          <td style="color:#15803d;font-weight:700;">${esc(formatMoney(p.paidAmount))}</td>
+                          <td style="color:#00774A;font-weight:700;">${esc(formatMoney(p.paidAmount))}</td>
                           <td style="color:#b45309;">${esc(formatMoney(p.unpaidAmount))}</td>
                         </tr>
                       `
@@ -1004,13 +1004,13 @@
 
         <section class="prd-card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <h3 style="margin:0;font-size:15px;font-weight:800;color:#0f172a;">
+            <h3 style="margin:0;font-size:15px;font-weight:800;color:#402022;">
               ${esc(granTitleMap[granularity] || "Kunlik")} savdo ko‘rsatkichlari jadvali
             </h3>
           </div>
           ${
             series.length === 0
-              ? `<div style="padding:24px;text-align:center;color:#64748b;font-size:13px;">Jadval uchun ma'lumot topilmadi.</div>`
+              ? `<div style="padding:24px;text-align:center;color:#746767;font-size:13px;">Jadval uchun ma'lumot topilmadi.</div>`
               : `
             <div class="prd-table-wrap">
               <table class="prd-table">
@@ -1036,9 +1036,9 @@
                         <td>${row.activeOrders} ta</td>
                         <td>${row.orders} ta</td>
                         <td>${esc(formatMoney(row.grossAmount))}</td>
-                        <td><strong style="color:#15803d;">${esc(formatMoney(row.revenue))}</strong></td>
+                        <td><strong style="color:#00774A;">${esc(formatMoney(row.revenue))}</strong></td>
                         <td>${esc(formatMoney(row.averageOrderValue))}</td>
-                        <td style="color:#64748b;">${row.cancelledOrders + row.returnedOrders} ta</td>
+                        <td style="color:#746767;">${row.cancelledOrders + row.returnedOrders} ta</td>
                       </tr>
                     `
                     )
@@ -1066,8 +1066,8 @@
 
       if (!payload) {
         return `
-          <div class="prd-card" style="padding:36px;text-align:center;color:#64748b;">
-            <strong style="display:block;color:#0f172a;margin-bottom:6px;">Mahsulotlar tahlili ma'lumotlari topilmadi</strong>
+          <div class="prd-card" style="padding:36px;text-align:center;color:#746767;">
+            <strong style="display:block;color:#402022;margin-bottom:6px;">Mahsulotlar tahlili ma'lumotlari topilmadi</strong>
             Katalog yoki buyurtmalar ma'lumotlari yuklanmadi.
           </div>
         `;
@@ -1103,28 +1103,28 @@
           value: formatMoney(kpis.productRevenue?.value),
           prev: formatMoney(kpis.productRevenue?.previousValue),
           growth: kpis.productRevenue?.growth,
-          accent: "#15803d",
+          accent: "#00774A",
         },
         {
           title: "Sotilgan mahsulot turlari",
           value: `${Number(kpis.soldProductsCount?.value || 0)} / ${Number(kpis.soldProductsCount?.totalCatalogCount || 0)} xil`,
           prev: `${Number(kpis.soldProductsCount?.previousValue || 0)} xil`,
           growth: kpis.soldProductsCount?.growth,
-          accent: "#0f172a",
+          accent: "#402022",
         },
         {
           title: "Sotuv miqdori (Birliklar kesimida)",
           value: unitSummaryText,
           prev: `${Number(kpis.soldLinesCount?.previousValue || 0)} ta savdo qatori`,
           growth: kpis.soldLinesCount?.growth,
-          accent: "#6d28d9",
+          accent: "#402022",
         },
         {
           title: "Umuman sotilmagan mahsulotlar",
           value: `${Number(kpis.unsoldProductsCount?.value || 0)} ta`,
           prev: `${Number(kpis.unsoldProductsCount?.previousValue || 0)} ta (Tanlangan davrda 0 sotuv)`,
           growth: null,
-          accent: Number(kpis.unsoldProductsCount?.value || 0) > 0 ? "#b45309" : "#15803d",
+          accent: Number(kpis.unsoldProductsCount?.value || 0) > 0 ? "#b45309" : "#00774A",
         },
       ];
 
@@ -1167,14 +1167,14 @@
               (c) => `
               <div class="prd-card" style="padding:16px 18px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-                  <span style="font-size:12.5px;font-weight:600;color:#64748b;">${esc(c.title)}</span>
+                  <span style="font-size:12.5px;font-weight:600;color:#746767;">${esc(c.title)}</span>
                   ${renderGrowthBadge(c.growth)}
                 </div>
                 <div style="font-size:19px;font-weight:800;color:${c.accent};line-height:1.25;margin-bottom:8px;">
                   ${esc(c.value)}
                 </div>
-                <div style="font-size:11.5px;color:#64748b;">
-                  Oldingi davr (${esc(prevLabel)}): <strong style="color:#334155;">${esc(c.prev)}</strong>
+                <div style="font-size:11.5px;color:#746767;">
+                  Oldingi davr (${esc(prevLabel)}): <strong style="color:#5A3E3F;">${esc(c.prev)}</strong>
                 </div>
               </div>
             `
@@ -1185,12 +1185,12 @@
         <section class="prd-card" style="margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
             <div>
-              <h3 style="margin:0;font-size:15px;font-weight:800;color:#0f172a;">
+              <h3 style="margin:0;font-size:15px;font-weight:800;color:#402022;">
                 Mahsulotlar sotuv dinamikasi — ${
                   selectedProduct ? esc(selectedProduct.name) : "Barcha mahsulotlar"
                 }
               </h3>
-              <p style="margin:2px 0 0;font-size:12px;color:#64748b;">
+              <p style="margin:2px 0 0;font-size:12px;color:#746767;">
                 Aniq mahsulotni tanlab, uning ${esc((granTitleMap[granularity] || "kunlik").toLowerCase())} sotuv miqdori va tushum o‘zgarishini kuzating
               </p>
             </div>
@@ -1246,15 +1246,15 @@
         <section class="prd-card" style="margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
             <div>
-              <h3 style="margin:0;font-size:15px;font-weight:800;color:#0f172a;">Kategoriyalar bo‘yicha sotuv tahlili</h3>
-              <p style="margin:2px 0 0;font-size:12px;color:#64748b;">Har bir kategoriyaning tushum ulushi, sotilgan miqdori va yalpi foydasi</p>
+              <h3 style="margin:0;font-size:15px;font-weight:800;color:#402022;">Kategoriyalar bo‘yicha sotuv tahlili</h3>
+              <p style="margin:2px 0 0;font-size:12px;color:#746767;">Har bir kategoriyaning tushum ulushi, sotilgan miqdori va yalpi foydasi</p>
             </div>
             <span class="prd-count-pill">${categoriesSummary.length} ta kategoriya</span>
           </div>
 
           ${
             categoriesSummary.length === 0
-              ? `<div style="padding:24px;text-align:center;color:#64748b;font-size:13px;">Kategoriyalar bo‘yicha ma'lumot mavjud emas.</div>`
+              ? `<div style="padding:24px;text-align:center;color:#746767;font-size:13px;">Kategoriyalar bo‘yicha ma'lumot mavjud emas.</div>`
               : `
             <div class="prd-table-wrap">
               <table class="prd-table">
@@ -1276,16 +1276,16 @@
                         <td><strong>${esc(c.category)}</strong></td>
                         <td>${c.soldProductsCount} / ${c.catalogProductsCount} xil</td>
                         <td>${esc(c.unitSummary || "0")}</td>
-                        <td><strong style="color:#15803d;">${esc(formatMoney(c.revenue))}</strong></td>
+                        <td><strong style="color:#00774A;">${esc(formatMoney(c.revenue))}</strong></td>
                         <td style="min-width:130px;">
                           <div style="display:flex;align-items:center;gap:8px;">
-                            <div style="flex:1;height:7px;background:#f1f5f9;border-radius:999px;overflow:hidden;">
-                              <div style="height:100%;width:${Math.min(c.sharePercent, 100)}%;background:#16a34a;"></div>
+                            <div style="flex:1;height:7px;background:#F6EFE3;border-radius:999px;overflow:hidden;">
+                              <div style="height:100%;width:${Math.min(c.sharePercent, 100)}%;background:#FF6800;"></div>
                             </div>
-                            <span style="font-size:12px;font-weight:700;color:#334155;">${c.sharePercent}%</span>
+                            <span style="font-size:12px;font-weight:700;color:#5A3E3F;">${c.sharePercent}%</span>
                           </div>
                         </td>
-                        <td style="color:${c.hasCostData ? "#15803d" : "#64748b"};font-weight:600;">
+                        <td style="color:${c.hasCostData ? "#00774A" : "#746767"};font-weight:600;">
                           ${c.hasCostData ? esc(formatMoney(c.grossProfit)) : "Tannarx yo‘q"}
                         </td>
                       </tr>
@@ -1344,7 +1344,7 @@
 
           ${
             filteredRows.length === 0
-              ? `<div style="padding:32px;text-align:center;color:#64748b;font-size:13px;">
+              ? `<div style="padding:32px;text-align:center;color:#746767;font-size:13px;">
                    Tanlangan filtr bo‘yicha mahsulotlar topilmadi.
                  </div>`
               : `
@@ -1367,7 +1367,7 @@
                     .map(
                       (p, idx) => `
                       <tr>
-                        <td style="color:#64748b;font-weight:700;">${idx + 1}</td>
+                        <td style="color:#746767;font-weight:700;">${idx + 1}</td>
                         <td>
                           <div class="prd-name-title">${esc(p.name)}</div>
                           <div class="prd-name-sub">
@@ -1386,22 +1386,22 @@
                         </td>
                         <td>${esc(p.category)}</td>
                         <td>
-                          <strong style="color:${p.soldQuantity > 0 ? "#0f172a" : "#94a3b8"};">
+                          <strong style="color:${p.soldQuantity > 0 ? "#402022" : "#A39A97"};">
                             ${formatQty(p.soldQuantity, p.unit)}
                           </strong>
                         </td>
                         <td>${p.ordersCount} ta</td>
                         <td>
-                          <strong style="color:${p.revenue > 0 ? "#15803d" : "#94a3b8"};">
+                          <strong style="color:${p.revenue > 0 ? "#00774A" : "#A39A97"};">
                             ${esc(formatMoney(p.revenue))}
                           </strong>
                           ${
                             p.sharePercent > 0
-                              ? `<div style="font-size:11px;color:#64748b;">Ulush: ${p.sharePercent}%</div>`
+                              ? `<div style="font-size:11px;color:#746767;">Ulush: ${p.sharePercent}%</div>`
                               : ""
                           }
                         </td>
-                        <td style="color:${p.hasCostData ? "#15803d" : "#64748b"};font-weight:600;">
+                        <td style="color:${p.hasCostData ? "#00774A" : "#746767"};font-weight:600;">
                           ${p.hasCostData ? esc(formatMoney(p.grossProfit)) : "Tannarx yo‘q"}
                         </td>
                         <td>
@@ -1410,7 +1410,7 @@
                               ? "#b91c1c"
                               : p.stockQuantity <= p.minStock
                               ? "#b45309"
-                              : "#334155"
+                              : "#5A3E3F"
                           };">
                             ${formatQty(p.stockQuantity, p.unit)}
                           </span>
@@ -1442,8 +1442,8 @@
 
       if (!payload) {
         return `
-          <div class="prd-card" style="padding:36px;text-align:center;color:#64748b;">
-            <strong style="display:block;color:#0f172a;margin-bottom:6px;">Mijozlar tahlili ma'lumotlari topilmadi</strong>
+          <div class="prd-card" style="padding:36px;text-align:center;color:#746767;">
+            <strong style="display:block;color:#402022;margin-bottom:6px;">Mijozlar tahlili ma'lumotlari topilmadi</strong>
             Tanlangan davr bo‘yicha mijozlar yoki buyurtmalar mavjud emas.
           </div>
         `;
@@ -1478,21 +1478,21 @@
           value: `${Number(kpis.newCustomers?.value || 0)} nafar`,
           prev: `${Number(kpis.newCustomers?.previousValue || 0)} nafar`,
           growth: kpis.newCustomers?.growth,
-          accent: "#6d28d9",
+          accent: "#402022",
         },
         {
           title: "Takroriy xarid (Retention)",
           value: `${Number(kpis.repeatRate?.value || 0)}%`,
           prev: `${Number(kpis.repeatRate?.previousValue || 0)}% (Doimiy: ${Number(kpis.repeatRate?.repeatBuyersCount || 0)} nafar)`,
           growth: kpis.repeatRate?.growth,
-          accent: "#15803d",
+          accent: "#00774A",
         },
         {
           title: "Mijozdan o‘rtacha tushum (ARPU)",
           value: formatMoney(kpis.avgRevenuePerBuyer?.value),
           prev: formatMoney(kpis.avgRevenuePerBuyer?.previousValue),
           growth: kpis.avgRevenuePerBuyer?.growth,
-          accent: "#0369a1",
+          accent: "#004762",
         },
       ];
 
@@ -1527,14 +1527,14 @@
               (c) => `
               <div class="prd-card" style="padding:16px 18px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-                  <span style="font-size:12.5px;font-weight:600;color:#64748b;">${esc(c.title)}</span>
+                  <span style="font-size:12.5px;font-weight:600;color:#746767;">${esc(c.title)}</span>
                   ${renderGrowthBadge(c.growth)}
                 </div>
                 <div style="font-size:21px;font-weight:800;color:${c.accent};line-height:1.2;margin-bottom:8px;">
                   ${esc(c.value)}
                 </div>
-                <div style="font-size:11.5px;color:#64748b;">
-                  Oldingi davr (${esc(prevLabel)}): <strong style="color:#334155;">${esc(c.prev)}</strong>
+                <div style="font-size:11.5px;color:#746767;">
+                  Oldingi davr (${esc(prevLabel)}): <strong style="color:#5A3E3F;">${esc(c.prev)}</strong>
                 </div>
               </div>
             `
@@ -1545,8 +1545,8 @@
         <section class="prd-card" style="margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
             <div>
-              <h3 style="margin:0;font-size:15px;font-weight:800;color:#0f172a;">Mijozlar segmentatsiyasi (Xarid faolligi bo‘yicha)</h3>
-              <p style="margin:2px 0 0;font-size:12px;color:#64748b;">Segment ustiga bosing — pastdagi mijozlar jadvali avtomatik filtrlanadi</p>
+              <h3 style="margin:0;font-size:15px;font-weight:800;color:#402022;">Mijozlar segmentatsiyasi (Xarid faolligi bo‘yicha)</h3>
+              <p style="margin:2px 0 0;font-size:12px;color:#746767;">Segment ustiga bosing — pastdagi mijozlar jadvali avtomatik filtrlanadi</p>
             </div>
             <span class="prd-count-pill">Jami baza: ${allCustomers.length} nafar mijoz</span>
           </div>
@@ -1560,20 +1560,20 @@
                     type="button"
                     data-an-cust-seg-card="${esc(seg.id)}"
                     style="text-align:left;padding:12px 14px;border-radius:12px;cursor:pointer;background:${
-                      isSelected ? "#f0fdf4" : "#f8fafc"
-                    };border:1.5px solid ${isSelected ? "#16a34a" : "#e2e8f0"};transition:all 0.15s;"
+                      isSelected ? "#E6F4EA" : "#FBF7F0"
+                    };border:1.5px solid ${isSelected ? "#00774A" : "#EADFCD"};transition:all 0.15s;"
                   >
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-                      <span style="font-size:12px;font-weight:700;color:#0f172a;">${esc(seg.label)}</span>
-                      <span style="font-size:11px;font-weight:700;color:#64748b;">${seg.sharePercent}%</span>
+                      <span style="font-size:12px;font-weight:700;color:#402022;">${esc(seg.label)}</span>
+                      <span style="font-size:11px;font-weight:700;color:#746767;">${seg.sharePercent}%</span>
                     </div>
-                    <div style="font-size:18px;font-weight:800;color:#15803d;margin-bottom:2px;">
+                    <div style="font-size:18px;font-weight:800;color:#00774A;margin-bottom:2px;">
                       ${seg.count} nafar
                     </div>
-                    <div style="font-size:11.5px;color:#334155;font-weight:600;">
+                    <div style="font-size:11.5px;color:#5A3E3F;font-weight:600;">
                       Davr tushumi: ${esc(formatMoney(seg.revenue))}
                     </div>
-                    <div style="font-size:11px;color:#64748b;margin-top:2px;">${esc(seg.desc)}</div>
+                    <div style="font-size:11px;color:#746767;margin-top:2px;">${esc(seg.desc)}</div>
                   </button>
                 `;
               })
@@ -1584,10 +1584,10 @@
         <section class="prd-card" style="margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
             <div>
-              <h3 style="margin:0;font-size:15px;font-weight:800;color:#0f172a;">
+              <h3 style="margin:0;font-size:15px;font-weight:800;color:#402022;">
                 ${esc(granTitleMap[granularity] || "Kunlik")} mijozlar xarid dinamikasi
               </h3>
-              <p style="margin:2px 0 0;font-size:12px;color:#64748b;">
+              <p style="margin:2px 0 0;font-size:12px;color:#746767;">
                 Ustun ustiga olib boring — faol xaridorlar soni, yangi mijozlar va tushum ko‘rinadi
               </p>
             </div>
@@ -1628,15 +1628,15 @@
         <section class="prd-card" style="margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
             <div>
-              <h3 style="margin:0;font-size:15px;font-weight:800;color:#0f172a;">Hududlar bo‘yicha mijozlar va savdo tahlili</h3>
-              <p style="margin:2px 0 0;font-size:12px;color:#64748b;">Mijozlar geografiyasi va hududiy tushum ulushi</p>
+              <h3 style="margin:0;font-size:15px;font-weight:800;color:#402022;">Hududlar bo‘yicha mijozlar va savdo tahlili</h3>
+              <p style="margin:2px 0 0;font-size:12px;color:#746767;">Mijozlar geografiyasi va hududiy tushum ulushi</p>
             </div>
             <span class="prd-count-pill">${regionBreakdown.length} ta hudud</span>
           </div>
 
           ${
             regionBreakdown.length === 0
-              ? `<div style="padding:24px;text-align:center;color:#64748b;font-size:13px;">Hududlar bo‘yicha ma'lumot mavjud emas.</div>`
+              ? `<div style="padding:24px;text-align:center;color:#746767;font-size:13px;">Hududlar bo‘yicha ma'lumot mavjud emas.</div>`
               : `
             <div class="prd-table-wrap">
               <table class="prd-table">
@@ -1659,13 +1659,13 @@
                         <td>${r.customersCount} nafar</td>
                         <td>${r.activeBuyersCount} nafar</td>
                         <td>${r.ordersCount} ta</td>
-                        <td><strong style="color:#15803d;">${esc(formatMoney(r.revenue))}</strong></td>
+                        <td><strong style="color:#00774A;">${esc(formatMoney(r.revenue))}</strong></td>
                         <td style="min-width:130px;">
                           <div style="display:flex;align-items:center;gap:8px;">
-                            <div style="flex:1;height:7px;background:#f1f5f9;border-radius:999px;overflow:hidden;">
+                            <div style="flex:1;height:7px;background:#F6EFE3;border-radius:999px;overflow:hidden;">
                               <div style="height:100%;width:${Math.min(r.sharePercent, 100)}%;background:#0d9488;"></div>
                             </div>
-                            <span style="font-size:12px;font-weight:700;color:#334155;">${r.sharePercent}%</span>
+                            <span style="font-size:12px;font-weight:700;color:#5A3E3F;">${r.sharePercent}%</span>
                           </div>
                         </td>
                       </tr>
@@ -1735,7 +1735,7 @@
 
           ${
             filteredRows.length === 0
-              ? `<div style="padding:32px;text-align:center;color:#64748b;font-size:13px;">
+              ? `<div style="padding:32px;text-align:center;color:#746767;font-size:13px;">
                    Tanlangan filtr bo‘yicha mijozlar topilmadi.
                  </div>`
               : `
@@ -1758,7 +1758,7 @@
                     .map(
                       (c, idx) => `
                       <tr>
-                        <td style="color:#64748b;font-weight:700;">${idx + 1}</td>
+                        <td style="color:#746767;font-weight:700;">${idx + 1}</td>
                         <td>
                           <div class="prd-name-title">${esc(c.name)}</div>
                           <div class="prd-name-sub">${esc(c.phone)}</div>
@@ -1767,29 +1767,29 @@
                         <td>${renderSegmentBadge(c.segmentId, c.segmentLabel)}</td>
                         <td>
                           <strong>${c.periodOrdersCount} ta</strong>
-                          <span style="color:#64748b;font-size:12px;"> / ${c.totalOrdersCount} ta</span>
+                          <span style="color:#746767;font-size:12px;"> / ${c.totalOrdersCount} ta</span>
                         </td>
                         <td>
-                          <strong style="color:${c.periodRevenue > 0 ? "#15803d" : "#94a3b8"};">
+                          <strong style="color:${c.periodRevenue > 0 ? "#00774A" : "#A39A97"};">
                             ${esc(formatMoney(c.periodRevenue))}
                           </strong>
                           ${
                             c.sharePercent > 0
-                              ? `<div style="font-size:11px;color:#64748b;">Ulush: ${c.sharePercent}%</div>`
+                              ? `<div style="font-size:11px;color:#746767;">Ulush: ${c.sharePercent}%</div>`
                               : ""
                           }
                         </td>
                         <td>
-                          <strong style="color:#0f172a;">${esc(formatMoney(c.totalLifetimeRevenue))}</strong>
-                          <div style="font-size:11px;color:#64748b;">O‘rtacha: ${esc(formatMoney(c.averageOrderValue))}</div>
+                          <strong style="color:#402022;">${esc(formatMoney(c.totalLifetimeRevenue))}</strong>
+                          <div style="font-size:11px;color:#746767;">O‘rtacha: ${esc(formatMoney(c.averageOrderValue))}</div>
                         </td>
                         <td>
-                          <div style="font-size:12.5px;font-weight:600;color:#0f172a;">
+                          <div style="font-size:12.5px;font-weight:600;color:#402022;">
                             ${esc(c.lastOrderDate)}
                             ${
                               c.daysSinceLastOrder !== null
                                 ? `<span style="color:${
-                                    c.daysSinceLastOrder > 60 ? "#b91c1c" : "#64748b"
+                                    c.daysSinceLastOrder > 60 ? "#b91c1c" : "#746767"
                                   };font-weight:500;"> (${c.daysSinceLastOrder} kun oldin)</span>`
                                 : ""
                             }
@@ -1829,8 +1829,8 @@
 
       if (!payload) {
         return `
-          <div class="prd-card" style="padding:36px;text-align:center;color:#64748b;">
-            <strong style="display:block;color:#0f172a;margin-bottom:6px;">Ombor hisoboti ma'lumotlari topilmadi</strong>
+          <div class="prd-card" style="padding:36px;text-align:center;color:#746767;">
+            <strong style="display:block;color:#402022;margin-bottom:6px;">Ombor hisoboti ma'lumotlari topilmadi</strong>
             Mahsulotlar yoki ombor harakatlari jurnali yuklanmadi.
           </div>
         `;
@@ -1857,21 +1857,21 @@
           value: formatMoney(kpis.retailStockValue?.value),
           sub: `Jami: ${Number(kpis.retailStockValue?.totalProductsCount || 0)} xil tovar (${formatQty(kpis.retailStockValue?.totalStockUnits || 0)} birlik)`,
           growth: null,
-          accent: "#15803d",
+          accent: "#00774A",
         },
         {
           title: "Ombor qiymati (Tannarx bo‘yicha)",
           value: formatMoney(kpis.costStockValue?.value),
           sub: `Kutilayotgan yalpi foyda: ${formatMoney(kpis.costStockValue?.potentialGrossProfit)} (${Number(kpis.costStockValue?.coveredProductsCount || 0)}/${Number(kpis.costStockValue?.totalProductsCount || 0)} tovarda tannarx bor)`,
           growth: null,
-          accent: "#0369a1",
+          accent: "#004762",
         },
         {
           title: "Diqqat talab tovarlar (Kam / Tugagan)",
           value: `${Number(kpis.attentionItemsCount?.value || 0)} xil`,
           sub: `Tugagan: ${Number(kpis.attentionItemsCount?.outOfStockCount || 0)} • Kam qoldiq: ${Number(kpis.attentionItemsCount?.lowStockCount || 0)} • Harakatsiz: ${Number(kpis.attentionItemsCount?.deadStockCount || 0)}`,
           growth: null,
-          accent: Number(kpis.attentionItemsCount?.value || 0) > 0 ? "#b91c1c" : "#15803d",
+          accent: Number(kpis.attentionItemsCount?.value || 0) > 0 ? "#b91c1c" : "#00774A",
         },
         {
           title: "Davr ichidagi chiqim qiymati",
@@ -1888,7 +1888,7 @@
           label: "Yetarli qoldiq",
           count: Number(healthSummary.healthyCount || 0),
           desc: "Minimal chegaradan yuqori faol tovarlar",
-          accent: "#15803d",
+          accent: "#00774A",
         },
         {
           id: "low_stock",
@@ -1909,7 +1909,7 @@
           label: "Harakatsiz zaxira (60+ kun)",
           count: Number(healthSummary.deadStockCount || 0),
           desc: "Oxirgi 60 kunda sotilmagan qoldiqlar",
-          accent: "#475569",
+          accent: "#746767",
         },
       ];
 
@@ -1968,13 +1968,13 @@
               (c) => `
               <div class="prd-card" style="padding:16px 18px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-                  <span style="font-size:12.5px;font-weight:600;color:#64748b;">${esc(c.title)}</span>
+                  <span style="font-size:12.5px;font-weight:600;color:#746767;">${esc(c.title)}</span>
                   ${renderGrowthBadge(c.growth)}
                 </div>
                 <div style="font-size:21px;font-weight:800;color:${c.accent};line-height:1.2;margin-bottom:8px;">
                   ${esc(c.value)}
                 </div>
-                <div style="font-size:11.5px;color:#64748b;">
+                <div style="font-size:11.5px;color:#746767;">
                   ${esc(c.sub)}
                 </div>
               </div>
@@ -1986,8 +1986,8 @@
         <section class="prd-card" style="margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
             <div>
-              <h3 style="margin:0;font-size:15px;font-weight:800;color:#0f172a;">Ombor zaxirasi holati va band qilingan tovarlar</h3>
-              <p style="margin:2px 0 0;font-size:12px;color:#64748b;">Holat kartochkasini bosing — pastdagi ombor jadvali avtomatik filtrlanadi</p>
+              <h3 style="margin:0;font-size:15px;font-weight:800;color:#402022;">Ombor zaxirasi holati va band qilingan tovarlar</h3>
+              <p style="margin:2px 0 0;font-size:12px;color:#746767;">Holat kartochkasini bosing — pastdagi ombor jadvali avtomatik filtrlanadi</p>
             </div>
             <span class="prd-count-pill">Band qilingan zaxira: ${formatQty(healthSummary.totalReservedUnits || 0)} birlik</span>
           </div>
@@ -2001,12 +2001,12 @@
                     type="button"
                     data-an-inv-status-card="${esc(hc.id)}"
                     style="text-align:left;padding:12px 14px;border-radius:12px;cursor:pointer;background:${
-                      isSelected ? "#f0fdf4" : "#f8fafc"
-                    };border:1.5px solid ${isSelected ? "#16a34a" : "#e2e8f0"};transition:all 0.15s;"
+                      isSelected ? "#E6F4EA" : "#FBF7F0"
+                    };border:1.5px solid ${isSelected ? "#00774A" : "#EADFCD"};transition:all 0.15s;"
                   >
-                    <div style="font-size:12px;font-weight:700;color:#0f172a;margin-bottom:4px;">${esc(hc.label)}</div>
+                    <div style="font-size:12px;font-weight:700;color:#402022;margin-bottom:4px;">${esc(hc.label)}</div>
                     <div style="font-size:20px;font-weight:800;color:${hc.accent};margin-bottom:3px;">${hc.count} xil</div>
-                    <div style="font-size:11px;color:#64748b;">${esc(hc.desc)}</div>
+                    <div style="font-size:11px;color:#746767;">${esc(hc.desc)}</div>
                   </button>
                 `;
               })
@@ -2017,10 +2017,10 @@
         <section class="prd-card" style="margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
             <div>
-              <h3 style="margin:0;font-size:15px;font-weight:800;color:#0f172a;">
+              <h3 style="margin:0;font-size:15px;font-weight:800;color:#402022;">
                 ${esc(granTitleMap[granularity] || "Kunlik")} ombor kirim va chiqim dinamikasi
               </h3>
-              <p style="margin:2px 0 0;font-size:12px;color:#64748b;">
+              <p style="margin:2px 0 0;font-size:12px;color:#746767;">
                 Yashil ustun — omborga kirim, to‘q sariq ustun — sotuv va hisobdan chiqarish chiqimi
               </p>
             </div>
@@ -2061,15 +2061,15 @@
         <section class="prd-card" style="margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
             <div>
-              <h3 style="margin:0;font-size:15px;font-weight:800;color:#0f172a;">Kategoriyalar bo‘yicha ombor qoldig‘i va qiymati</h3>
-              <p style="margin:2px 0 0;font-size:12px;color:#64748b;">Har bir kategoriyadagi mavjud tovarlar, band zaxira va ombor kapitali</p>
+              <h3 style="margin:0;font-size:15px;font-weight:800;color:#402022;">Kategoriyalar bo‘yicha ombor qoldig‘i va qiymati</h3>
+              <p style="margin:2px 0 0;font-size:12px;color:#746767;">Har bir kategoriyadagi mavjud tovarlar, band zaxira va ombor kapitali</p>
             </div>
             <span class="prd-count-pill">${categoryBreakdown.length} ta kategoriya</span>
           </div>
 
           ${
             categoryBreakdown.length === 0
-              ? `<div style="padding:24px;text-align:center;color:#64748b;font-size:13px;">Kategoriyalar bo‘yicha ombor ma'lumoti topilmadi.</div>`
+              ? `<div style="padding:24px;text-align:center;color:#746767;font-size:13px;">Kategoriyalar bo‘yicha ombor ma'lumoti topilmadi.</div>`
               : `
             <div class="prd-table-wrap">
               <table class="prd-table">
@@ -2095,7 +2095,7 @@
                           <strong>${formatQty(c.totalStockQty)}</strong>
                           ${
                             c.reservedQty > 0
-                              ? `<span style="font-size:11.5px;color:#6d28d9;"> (Band: ${formatQty(c.reservedQty)})</span>`
+                              ? `<span style="font-size:11.5px;color:#402022;"> (Band: ${formatQty(c.reservedQty)})</span>`
                               : ""
                           }
                         </td>
@@ -2103,14 +2103,14 @@
                           <span style="color:#b45309;font-weight:700;">${c.lowStockCount}</span> /
                           <span style="color:#b91c1c;font-weight:700;">${c.outOfStockCount}</span>
                         </td>
-                        <td><strong style="color:#15803d;">${esc(formatMoney(c.retailValue))}</strong></td>
-                        <td style="color:#334155;">${esc(formatMoney(c.costValue))}</td>
+                        <td><strong style="color:#00774A;">${esc(formatMoney(c.retailValue))}</strong></td>
+                        <td style="color:#5A3E3F;">${esc(formatMoney(c.costValue))}</td>
                         <td style="min-width:120px;">
                           <div style="display:flex;align-items:center;gap:8px;">
-                            <div style="flex:1;height:7px;background:#f1f5f9;border-radius:999px;overflow:hidden;">
-                              <div style="height:100%;width:${Math.min(c.sharePercent, 100)}%;background:#16a34a;"></div>
+                            <div style="flex:1;height:7px;background:#F6EFE3;border-radius:999px;overflow:hidden;">
+                              <div style="height:100%;width:${Math.min(c.sharePercent, 100)}%;background:#FF6800;"></div>
                             </div>
-                            <span style="font-size:12px;font-weight:700;color:#334155;">${c.sharePercent}%</span>
+                            <span style="font-size:12px;font-weight:700;color:#5A3E3F;">${c.sharePercent}%</span>
                           </div>
                         </td>
                       </tr>
@@ -2184,7 +2184,7 @@
           ${
             isMovementsView
               ? filteredMovements.length === 0
-                ? `<div style="padding:32px;text-align:center;color:#64748b;font-size:13px;">
+                ? `<div style="padding:32px;text-align:center;color:#746767;font-size:13px;">
                      Tanlangan davr va filtr bo‘yicha ombor harakatlari topilmadi.
                    </div>`
                 : `
@@ -2207,8 +2207,8 @@
                         .map(
                           (m, idx) => `
                           <tr>
-                            <td style="color:#64748b;font-weight:700;">${idx + 1}</td>
-                            <td style="white-space:nowrap;font-size:12.5px;color:#334155;">${esc(m.createdAtFormatted)}</td>
+                            <td style="color:#746767;font-weight:700;">${idx + 1}</td>
+                            <td style="white-space:nowrap;font-size:12.5px;color:#5A3E3F;">${esc(m.createdAtFormatted)}</td>
                             <td>
                               <div class="prd-name-title">${esc(m.productName)}</div>
                               <div class="prd-name-sub">${esc(m.sku)}</div>
@@ -2217,15 +2217,15 @@
                             <td>
                               <strong style="color:${
                                 m.kind === "inflow"
-                                  ? "#15803d"
+                                  ? "#00774A"
                                   : m.kind === "outflow"
                                   ? "#c2410c"
-                                  : "#0f172a"
+                                  : "#402022"
                               };">
                                 ${m.kind === "inflow" ? "+" : m.kind === "outflow" ? "-" : ""}${formatQty(m.absQuantity, m.unit)}
                               </strong>
                             </td>
-                            <td style="font-size:12.5px;color:#475569;">
+                            <td style="font-size:12.5px;color:#746767;">
                               ${
                                 m.previousStock !== null && m.newStock !== null
                                   ? `${formatQty(m.previousStock)} → <strong>${formatQty(m.newStock)}</strong>`
@@ -2233,7 +2233,7 @@
                               }
                             </td>
                             <td><strong>${esc(formatMoney(m.estimatedValue))}</strong></td>
-                            <td style="font-size:12.5px;color:#475569;max-width:220px;">${esc(m.reason)}</td>
+                            <td style="font-size:12.5px;color:#746767;max-width:220px;">${esc(m.reason)}</td>
                           </tr>
                         `
                         )
@@ -2243,7 +2243,7 @@
                 </div>
               `
               : filteredItems.length === 0
-              ? `<div style="padding:32px;text-align:center;color:#64748b;font-size:13px;">
+              ? `<div style="padding:32px;text-align:center;color:#746767;font-size:13px;">
                    Tanlangan filtr bo‘yicha ombor mahsulotlari topilmadi.
                  </div>`
               : `
@@ -2266,7 +2266,7 @@
                       .map(
                         (item, idx) => `
                         <tr>
-                          <td style="color:#64748b;font-weight:700;">${idx + 1}</td>
+                          <td style="color:#746767;font-weight:700;">${idx + 1}</td>
                           <td>
                             <div class="prd-name-title">${esc(item.name)}</div>
                             <div class="prd-name-sub">
@@ -2277,12 +2277,12 @@
                           <td>
                             <strong>${formatQty(item.stockQuantity, item.unit)}</strong>
                             <div class="prd-name-sub">
-                              Band: ${formatQty(item.reservedQuantity)} • Mavjud: <strong style="color:#0f172a;">${formatQty(item.availableQuantity)}</strong>
+                              Band: ${formatQty(item.reservedQuantity)} • Mavjud: <strong style="color:#402022;">${formatQty(item.availableQuantity)}</strong>
                             </div>
                           </td>
                           <td>${item.minStock > 0 ? formatQty(item.minStock, item.unit) : "—"}</td>
                           <td>
-                            <div style="font-size:12.5px;color:#0f172a;">
+                            <div style="font-size:12.5px;color:#402022;">
                               ${item.dailyVelocity > 0 ? `${item.dailyVelocity} ${esc(item.unit)}/kun` : "0 / kun"}
                             </div>
                             <div class="prd-name-sub">
@@ -2294,7 +2294,7 @@
                             </div>
                           </td>
                           <td>
-                            <strong style="color:#15803d;">${esc(formatMoney(item.retailValue))}</strong>
+                            <strong style="color:#00774A;">${esc(formatMoney(item.retailValue))}</strong>
                             <div class="prd-name-sub">
                               Tannarx: ${item.costValue !== null ? esc(formatMoney(item.costValue)) : "Yo‘q"}
                             </div>
@@ -2323,8 +2323,8 @@
 
       if (!payload) {
         return `
-          <div class="prd-card" style="padding:36px;text-align:center;color:#64748b;">
-            <strong style="display:block;color:#0f172a;margin-bottom:6px;">Hisobotlar arxivi ma'lumotlari yuklanmadi</strong>
+          <div class="prd-card" style="padding:36px;text-align:center;color:#746767;">
+            <strong style="display:block;color:#402022;margin-bottom:6px;">Hisobotlar arxivi ma'lumotlari yuklanmadi</strong>
             Audit jurnali bilan bog‘lanishda xatolik yuz berdi.
           </div>
         `;
@@ -2337,7 +2337,7 @@
           title: "Jami eksport qilingan hisobotlar",
           value: `${Number(kpis.totalExports || 0)} ta`,
           sub: `Tanlangan davrda yuklangan: ${Number(kpis.periodExports || 0)} ta`,
-          accent: "#0f172a",
+          accent: "#402022",
         },
         {
           title: "Oxirgi yuklab olingan hisobot",
@@ -2345,7 +2345,7 @@
           sub: kpis.latestReport
             ? `${kpis.latestReport.createdAtFormatted} (${kpis.latestReport.format})`
             : "Yuqoridagi Excel tugmasi orqali hisobot yarating",
-          accent: "#15803d",
+          accent: "#00774A",
         },
         {
           title: "Eng ko‘p yuklangan bo‘lim",
@@ -2353,13 +2353,13 @@
           sub: kpis.mostPopularSection
             ? `${kpis.mostPopularSection.count} marta (${kpis.mostPopularSection.sharePercent}%)`
             : "Statistika shakllanmoqda",
-          accent: "#0369a1",
+          accent: "#004762",
         },
         {
           title: "Faol administratorlar",
           value: `${Number(kpis.activeAdminsCount || 0)} nafar`,
           sub: "Barcha eksportlar audit jurnalida qayd etiladi",
-          accent: "#6d28d9",
+          accent: "#402022",
         },
       ];
 
@@ -2381,11 +2381,11 @@
             .map(
               (c) => `
               <div class="prd-card" style="padding:16px 18px;">
-                <div style="font-size:12.5px;font-weight:600;color:#64748b;margin-bottom:8px;">${esc(c.title)}</div>
+                <div style="font-size:12.5px;font-weight:600;color:#746767;margin-bottom:8px;">${esc(c.title)}</div>
                 <div style="font-size:19px;font-weight:800;color:${c.accent};line-height:1.25;margin-bottom:8px;">
                   ${esc(c.value)}
                 </div>
-                <div style="font-size:11.5px;color:#64748b;">
+                <div style="font-size:11.5px;color:#746767;">
                   ${esc(c.sub)}
                 </div>
               </div>
@@ -2396,16 +2396,16 @@
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:14px;">
           <section class="prd-card">
-            <h3 style="margin:0 0 4px;font-size:15px;font-weight:800;color:#0f172a;">Bo‘limlar bo‘yicha yuklab olishlar grafigi</h3>
-            <p style="margin:0 0 12px;font-size:12px;color:#64748b;">Qaysi hisobot turlari eng ko‘p eksport qilinayotganini ko‘rsatadi</p>
+            <h3 style="margin:0 0 4px;font-size:15px;font-weight:800;color:#402022;">Bo‘limlar bo‘yicha yuklab olishlar grafigi</h3>
+            <p style="margin:0 0 12px;font-size:12px;color:#746767;">Qaysi hisobot turlari eng ko‘p eksport qilinayotganini ko‘rsatadi</p>
             <div id="anArchiveChartHost"></div>
           </section>
 
           <section class="prd-card">
-            <h3 style="margin:0 0 10px;font-size:15px;font-weight:800;color:#0f172a;">Bo‘limlar kesimida eksport ulushi</h3>
+            <h3 style="margin:0 0 10px;font-size:15px;font-weight:800;color:#402022;">Bo‘limlar kesimida eksport ulushi</h3>
             ${
               sectionBreakdown.length === 0
-                ? `<div style="padding:24px;text-align:center;color:#64748b;font-size:13px;">Hali birorta ham hisobot eksport qilinmagan.</div>`
+                ? `<div style="padding:24px;text-align:center;color:#746767;font-size:13px;">Hali birorta ham hisobot eksport qilinmagan.</div>`
                 : `
               <div style="display:flex;flex-direction:column;gap:12px;">
                 ${sectionBreakdown
@@ -2413,11 +2413,11 @@
                     (s) => `
                     <div>
                       <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
-                        <strong style="color:#0f172a;">${esc(s.sectionLabel)}</strong>
-                        <span style="color:#475569;">${s.count} ta (<strong>${s.sharePercent}%</strong>) • Oxirgi: ${esc(s.lastExportedAt)}</span>
+                        <strong style="color:#402022;">${esc(s.sectionLabel)}</strong>
+                        <span style="color:#746767;">${s.count} ta (<strong>${s.sharePercent}%</strong>) • Oxirgi: ${esc(s.lastExportedAt)}</span>
                       </div>
-                      <div style="height:8px;border-radius:999px;background:#f1f5f9;overflow:hidden;">
-                        <div style="height:100%;width:${Math.min(s.sharePercent, 100)}%;background:#0284c7;border-radius:999px;"></div>
+                      <div style="height:8px;border-radius:999px;background:#F6EFE3;overflow:hidden;">
+                        <div style="height:100%;width:${Math.min(s.sharePercent, 100)}%;background:#004762;border-radius:999px;"></div>
                       </div>
                     </div>
                   `
@@ -2432,8 +2432,8 @@
         <section class="prd-card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
             <div>
-              <h3 style="margin:0;font-size:15px;font-weight:800;color:#0f172a;">Eksport qilingan hisobotlar jurnali (Audit tarixi)</h3>
-              <p style="margin:2px 0 0;font-size:12px;color:#64748b;">
+              <h3 style="margin:0;font-size:15px;font-weight:800;color:#402022;">Eksport qilingan hisobotlar jurnali (Audit tarixi)</h3>
+              <p style="margin:2px 0 0;font-size:12px;color:#746767;">
                 Istalgan avvalgi hisobotni «Qayta yuklash» tugmasi orqali o‘sha davr parametrlari bilan qayta yuklab olishingiz mumkin
               </p>
             </div>
@@ -2466,8 +2466,8 @@
 
           ${
             filteredEntries.length === 0
-              ? `<div style="padding:36px;text-align:center;color:#64748b;font-size:13px;">
-                   <strong style="display:block;color:#0f172a;margin-bottom:4px;">Arxiv yozuvlari topilmadi</strong>
+              ? `<div style="padding:36px;text-align:center;color:#746767;font-size:13px;">
+                   <strong style="display:block;color:#402022;margin-bottom:4px;">Arxiv yozuvlari topilmadi</strong>
                    Yuqoridagi «Excel (Joriy bo‘lim)» yoki «Yig‘ma Excel (Barchasi)» tugmasini bosganingizda har bir yuklab olish shu yerda saqlanadi.
                  </div>`
               : `
@@ -2489,17 +2489,17 @@
                     .map(
                       (item, idx) => `
                       <tr>
-                        <td style="color:#64748b;font-weight:700;">${idx + 1}</td>
-                        <td style="white-space:nowrap;font-size:12.5px;color:#334155;">
+                        <td style="color:#746767;font-weight:700;">${idx + 1}</td>
+                        <td style="white-space:nowrap;font-size:12.5px;color:#5A3E3F;">
                           <strong>${esc(item.createdAtFormatted)}</strong>
                         </td>
                         <td>
-                          <span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#e0f2fe;color:#075985;">
+                          <span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#E3F4F6;color:#075985;">
                             ${esc(item.sectionLabel)}
                           </span>
                         </td>
                         <td>
-                          <div style="font-size:12.5px;font-weight:600;color:#0f172a;">${esc(item.periodLabel)}</div>
+                          <div style="font-size:12.5px;font-weight:600;color:#402022;">${esc(item.periodLabel)}</div>
                           <div class="prd-name-sub">${esc(item.presetLabel)}</div>
                         </td>
                         <td>
@@ -2510,7 +2510,7 @@
                           </div>
                         </td>
                         <td>
-                          <div style="font-size:12.5px;font-weight:600;color:#0f172a;">${esc(item.actorName)}</div>
+                          <div style="font-size:12.5px;font-weight:600;color:#402022;">${esc(item.actorName)}</div>
                           ${item.actorEmail ? `<div class="prd-name-sub">${esc(item.actorEmail)}</div>` : ""}
                         </td>
                         <td>
@@ -2518,7 +2518,7 @@
                             type="button"
                             data-an-reexport-id="${esc(item.id)}"
                             class="prd-btn"
-                            style="border-color:#16a34a;color:#15803d;font-weight:700;padding:5px 10px;font-size:12px;"
+                            style="border-color:#FF6800;color:#00774A;font-weight:700;padding:5px 10px;font-size:12px;"
                             ${this.state.exportingType ? "disabled" : ""}
                           >
                             Qayta yuklash
@@ -2541,8 +2541,8 @@
       return `
         <section class="prd-card" style="padding:36px;text-align:center;">
           <span class="prd-count-pill" style="margin-bottom:10px;">${esc(tabObj.stage || "Rejada")}</span>
-          <h3 style="margin:6px 0;font-size:17px;font-weight:800;color:#0f172a;">«${esc(tabObj.label)}» bo‘limi</h3>
-          <p style="margin:0 auto;max-width:520px;font-size:13px;color:#64748b;">
+          <h3 style="margin:6px 0;font-size:17px;font-weight:800;color:#402022;">«${esc(tabObj.label)}» bo‘limi</h3>
+          <p style="margin:0 auto;max-width:520px;font-size:13px;color:#746767;">
             Ushbu bo‘lim tez orada faollashtiriladi.
           </p>
         </section>
@@ -2598,7 +2598,7 @@
                   id="anExportSectionBtn"
                   type="button"
                   class="prd-btn"
-                  style="border-color:#16a34a;color:#15803d;font-weight:700;"
+                  style="border-color:#FF6800;color:#00774A;font-weight:700;"
                   ${!activeTabObj.ready || loading || exportingType ? "disabled" : ""}
                   title="Joriy ochiq bo‘limni alohida Excel faylga yuklash"
                 >
@@ -2610,7 +2610,7 @@
                   id="anExportFullBtn"
                   type="button"
                   class="prd-btn"
-                  style="background:#0f172a;color:#ffffff;border-color:#0f172a;font-weight:700;"
+                  style="background:#402022;color:#ffffff;border-color:#402022;font-weight:700;"
                   ${loading || exportingType ? "disabled" : ""}
                   title="Barcha bo‘limlarni bitta yig‘ma jadval va Excel faylga yuklash"
                 >
@@ -2620,7 +2620,7 @@
               </div>
             </div>
 
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #f1f5f9;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #F6EFE3;">
               ${TABS.map(
                 (t) => `
                 <button
@@ -2637,7 +2637,7 @@
 
           ${
             notice
-              ? `<div style="margin-bottom:12px;padding:11px 14px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+              ? `<div style="margin-bottom:12px;padding:11px 14px;border-radius:12px;background:#E6F4EA;border:1px solid #B9E4C5;color:#144835;font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px;">
                    <span>${esc(notice)}</span>
                    <button id="anCloseNoticeBtn" type="button" class="prd-btn" style="padding:3px 9px;font-size:12px;">Yopish</button>
                  </div>`

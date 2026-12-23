@@ -29,16 +29,20 @@
 
   /** @type {BrandColors} */
   const DEFAULT_COLORS = {
-    primary: "#16A34A",
-    accent: "#22C55E",
-    forest_dark: "#14532D",
+    primary: "#FF6800",
+    accent: "#FF8F29",
+    forest_dark: "#402022",
   };
+
+  // Eski standart yashil palitra bazada saqlangan bo'lsa, yangi brend ranglari ishlatiladi
+  const LEGACY_COLORS = { primary: "#16A34A", accent: "#22C55E", forest_dark: "#14532D" };
+  const DEFAULT_LOGO = "/images/brand/logo-orange.svg";
 
   /** @type {CompanySettings} */
   const DEFAULTS = {
     id: 1,
-    company_name: "Bog‘bon Agromarket",
-    site_name: "Bogbon Admin",
+    company_name: "Bog‘Bon Agromarket",
+    site_name: "Bog‘Bon Admin",
     short_description: "Agromarket CRM",
     logo_light_path: null,
     logo_light_url: null,
@@ -71,6 +75,10 @@
 
   function sanitizeColors(raw) {
     const src = raw && typeof raw === "object" ? raw : {};
+    const isLegacy = Object.keys(LEGACY_COLORS).every(
+      (key) => String(src[key] || "").toUpperCase() === LEGACY_COLORS[key]
+    );
+    if (isLegacy) return Object.assign({}, DEFAULT_COLORS);
     return {
       primary: HEX_RE.test(src.primary) ? src.primary.toUpperCase() : DEFAULT_COLORS.primary,
       accent: HEX_RE.test(src.accent) ? src.accent.toUpperCase() : DEFAULT_COLORS.accent,
@@ -180,7 +188,7 @@
       "--fg-brand-border",
       `rgba(${isDark ? aRgb.r : pRgb.r}, ${isDark ? aRgb.g : pRgb.g}, ${isDark ? aRgb.b : pRgb.b}, ${isDark ? 0.42 : 0.30})`
     );
-    rootStyle.setProperty("--fg-brand-text", isDark ? "#F0FDF4" : colors.forest_dark);
+    rootStyle.setProperty("--fg-brand-text", isDark ? "#F2E9DB" : colors.forest_dark);
     rootStyle.setProperty(
       "--fg-glow",
       `0 8px 22px rgba(${pRgb.r}, ${pRgb.g}, ${pRgb.b}, ${isDark ? 0.36 : 0.24})`
@@ -228,18 +236,26 @@
         markEl.appendChild(img);
       } else {
         markEl.classList.remove("has-custom-logo");
-        markEl.style.background = current.brand_colors.primary;
-        markEl.textContent = (current.site_name || current.company_name || "B")
-          .trim()
-          .charAt(0)
-          .toUpperCase();
+        const mark = document.createElement("img");
+        mark.src = "/images/brand/mark-orange.svg";
+        mark.alt = "";
+        mark.className = "bogbon-logo-mark";
+        const logo = document.createElement("img");
+        logo.src = DEFAULT_LOGO;
+        logo.alt = current.site_name;
+        logo.className = "bogbon-dynamic-logo";
+        markEl.append(mark, logo);
       }
     }
 
     if (metaEl) {
       const titleEl = metaEl.children[0];
       const subEl = metaEl.children[1];
-      if (titleEl) titleEl.textContent = current.site_name;
+      if (titleEl) {
+        titleEl.textContent = current.site_name;
+        // Standart logotipning o‘zi nomni bildiradi
+        titleEl.hidden = !logoUrl;
+      }
       if (subEl) subEl.textContent = current.short_description || current.company_name;
     }
   }

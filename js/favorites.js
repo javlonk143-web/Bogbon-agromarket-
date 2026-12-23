@@ -440,7 +440,7 @@
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button type="button" data-fav-cart="${safeId}"
-                        class="px-3 py-2 rounded-xl bg-[#144835] hover:bg-[#402022] text-white text-xs font-bold transition cursor-pointer">
+                        class="px-3 py-2 rounded-xl bg-[#FF6800] hover:bg-[#FF8F29] text-white text-xs font-bold transition cursor-pointer">
                   Savatga
                 </button>
                 <button type="button" data-fav-remove="${safeId}" title="O‘chirish"

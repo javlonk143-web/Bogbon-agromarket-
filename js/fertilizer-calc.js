@@ -55,10 +55,10 @@
       .fc-topbar-left { display: flex; align-items: center; gap: 12px; }
       .fc-topbar-icon {
         width: 40px; height: 40px; border-radius: 12px;
-        background: linear-gradient(135deg, #00774A, #00774A);
+        background: #FF6800;
         color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 18px;
       }
-      .fc-topbar-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; color: #00774A; text-transform: uppercase; }
+      .fc-topbar-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; color: #C24E00; text-transform: uppercase; }
       .fc-topbar-title { font-size: 17px; font-weight: 800; color: #402022; margin: 0; }
       .fc-topbar-actions { display: flex; align-items: center; gap: 8px; }
       .fc-close-pill {
@@ -78,8 +78,8 @@
         position: relative;
         background-image:
           linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.93) 47%, rgba(255,255,255,0.35) 73%, rgba(255,255,255,0.05) 100%),
-          url('/images/fertilizer-hero.webp'),
-          linear-gradient(135deg, #E6F4EA 0%, #E6F4EA 100%);
+          url('/images/fertilizer-hero.webp');
+        background-color: #FFF1DE;
         background-size: cover;
         background-position: right center;
         padding: 20px 24px;
@@ -104,10 +104,10 @@
 
       .fc-badge-chip {
         display: inline-flex; align-items: center; gap: 6px;
-        background: #E6F4EA; color: #00774A; border: 1px solid #88D49E;
+        background: #FBF7F0; color: #C24E00; border: 1px solid #EADFCD;
         padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800; margin-bottom: 6px;
       }
-      .fc-main-heading { font-size: 25px; line-height: 1.15; font-weight: 900; color: #144835; margin: 0 0 6px 0; }
+      .fc-main-heading { font-size: 25px; line-height: 1.15; font-weight: 900; color: #402022; margin: 0 0 6px 0; }
       .fc-main-desc { font-size: 13px; color: #5A3E3F; margin: 0 0 14px 0; max-width: 540px; }
 
       .fc-form-card {
@@ -125,7 +125,7 @@
       }
       .fc-field { display: flex; flex-direction: column; gap: 4px; }
       .fc-label { font-size: 11.5px; font-weight: 700; color: #402022; display: flex; align-items: center; gap: 5px; }
-      .fc-label i { color: #00774A; width: 14px; text-align: center; }
+      .fc-label i { color: #C24E00; width: 14px; text-align: center; }
 
       .fc-supply-box {
         background: #FBF7F0;
@@ -150,14 +150,14 @@
         font-size: 12.5px; font-weight: 600; color: #402022; background: #ffffff;
         outline: none; box-sizing: border-box;
       }
-      .fc-input:focus, .fc-select:focus { border-color: #00774A; box-shadow: 0 0 0 3px rgba(0, 119, 74, 0.14); }
+      .fc-input:focus, .fc-select:focus { border-color: #FF6800; box-shadow: 0 0 0 3px rgba(255, 104, 0, 0.14); }
 
       .fc-btn-row { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-top: 6px; }
       .fc-btn-calc {
         background: #FF6800;
         color: #ffffff; border: none; border-radius: 11px; padding: 11px 16px;
         font-size: 14px; font-weight: 800; cursor: pointer;
-        box-shadow: 0 6px 16px rgba(0, 119, 74, 0.28);
+        box-shadow: 0 6px 16px rgba(255, 104, 0, 0.28);
         display: flex; align-items: center; justify-content: center; gap: 8px;
       }
       .fc-btn-calc:hover { filter: brightness(1.05); }
@@ -180,7 +180,7 @@
         flex: 1; padding: 8px 10px; border: none; border-radius: 8px;
         background: transparent; color: #746767; font-size: 12px; font-weight: 700; cursor: pointer;
       }
-      .fc-tab.active { background: #ffffff; color: #00774A; box-shadow: 0 2px 6px rgba(64, 32, 34, 0.08); }
+      .fc-tab.active { background: #ffffff; color: #C24E00; box-shadow: 0 2px 6px rgba(64, 32, 34, 0.08); }
 
       .fc-npk-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
       .fc-npk-item { padding: 9px 11px; border-radius: 12px; border: 1px solid #EADFCD; }
@@ -200,7 +200,7 @@
         padding: 7px 8px; border-bottom: 1px solid #EADFCD;
       }
       .fc-table td { padding: 7px 8px; border-bottom: 1px solid #F6EFE3; vertical-align: middle; }
-      .fc-bag-tag { background: #E6F4EA; color: #00774A; padding: 3px 7px; border-radius: 6px; font-weight: 800; font-size: 11px; white-space: nowrap; }
+      .fc-bag-tag { background: #FBF7F0; color: #C24E00; padding: 3px 7px; border-radius: 6px; font-weight: 800; font-size: 11px; white-space: nowrap; }
       .fc-phys-pill {
         display: inline-block; background: #F6EFE3; color: #402022; border: 1px solid #EADFCD;
         padding: 1px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 700; margin-top: 2px;
@@ -210,7 +210,7 @@
         padding: 2px 7px; border-radius: 6px; font-size: 10.5px; font-weight: 700;
       }
       .fc-agro-note {
-        background: #E6F4EA; border: 1px solid #88D49E; color: #144835;
+        background: #FBF7F0; border: 1px solid #EADFCD; color: #402022;
         padding: 8px 11px; border-radius: 10px; font-size: 12px; margin-bottom: 10px;
       }
       .fc-warn-note {
@@ -232,7 +232,7 @@
       .fc-bottom-trust {
         display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
         padding: 11px 24px; background: #ffffff; border-top: 1px solid #EADFCD;
-        font-size: 12px; font-weight: 700; color: #00774A;
+        font-size: 12px; font-weight: 700; color: #C24E00;
       }
       @media (max-width: 768px) { .fc-bottom-trust { grid-template-columns: 1fr 1fr; } }
       .fc-trust-cell { display: flex; align-items: center; gap: 7px; }
@@ -463,7 +463,7 @@
 
   async function loadCalculatorData() {
     const win = ensureModalContainer();
-    win.innerHTML = `<div style="padding:50px;text-align:center;font-weight:700;color:#00774A;">⏳ Agrokimyoviy baza va o‘g‘itlar katalogi yuklanmoqda...</div>`;
+    win.innerHTML = `<div style="padding:50px;text-align:center;font-weight:700;color:#C24E00;">⏳ Agrokimyoviy baza va o‘g‘itlar katalogi yuklanmoqda...</div>`;
 
     const sb = getSupabase();
     if (!sb) {
@@ -619,7 +619,7 @@
               <!-- 5 DARAJALI TUPROQ TA'MINLANGANLIK DARAJASI (N, P, K ALOHIDA) -->
               <div class="fc-supply-box">
                 <div class="fc-supply-title">
-                  <i class="fa-solid fa-vial-circle-check" style="color:#00774A;"></i>
+                  <i class="fa-solid fa-vial-circle-check" style="color:#FF6800;"></i>
                   Tuproq tahlili: oziqa moddalar bilan ta’minlanganlik (ixtiyoriy)
                 </div>
                 <div class="fc-f-grid-3" style="margin-bottom:4px;">
@@ -823,7 +823,7 @@
                   <td><b>${d.element_name_uz} (${d.element_symbol})</b></td>
                   <td>${d.visual_symptoms_uz}</td>
                   <td>${d.leaf_optimal_pct || "-"}</td>
-                  <td style="color:#00774A;font-weight:600;">${d.remedy_uz}</td>
+                  <td style="color:#C24E00;font-weight:600;">${d.remedy_uz}</td>
                 </tr>`).join("")}
             </tbody>
           </table>
@@ -884,7 +884,7 @@
                 ${pureN > 0 ? `
                   <div style="color:#004762;font-weight:800;">Sof: ${pureN} kg/ga</div>
                   <span class="fc-phys-pill">Fizik: ${physN} kg/ga</span>
-                  ${bonusNFromP > 0 ? `<div style="font-size:9.8px;color:#00774A;margin-top:2px;">+${bonusNFromP} kg N (${pMeta.shortName}dan)</div>` : ""}
+                  ${bonusNFromP > 0 ? `<div style="font-size:9.8px;color:#C24E00;margin-top:2px;">+${bonusNFromP} kg N (${pMeta.shortName}dan)</div>` : ""}
                 ` : `<span style="color:#A39A97;">0</span>`}
               </td>
               <td>
@@ -1001,9 +1001,9 @@
                 <td>
                   <b>${f.name}</b>
                   <span style="display:inline-block;background:#E3F4F6;color:#004762;font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px;margin-left:3px;">${f.pctLabel}</span>
-                  ${f.deducted_n_from_complex_kg_ha > 0 ? `<br><span style="font-size:10.5px;color:#00774A;">*Murakkab o‘g‘itdan ${f.deducted_n_from_complex_kg_ha} kg/ga sof N chegirildi</span>` : ""}
+                  ${f.deducted_n_from_complex_kg_ha > 0 ? `<br><span style="font-size:10.5px;color:#C24E00;">*Murakkab o‘g‘itdan ${f.deducted_n_from_complex_kg_ha} kg/ga sof N chegirildi</span>` : ""}
                 </td>
-                <td style="color:#00774A;font-weight:700;">${f.pureDeliveredText}</td>
+                <td style="color:#C24E00;font-weight:700;">${f.pureDeliveredText}</td>
                 <td><b>${f.kg_per_ha} kg</b></td>
                 <td><b>${f.total_kg_for_area} kg</b></td>
                 <td><span class="fc-bag-tag">${f.bags_needed} qop</span></td>
@@ -1016,7 +1016,7 @@
           const unpriced = enrichedItems.filter(f => f.lineTotal <= 0).map(f => f.name);
           if (grandTotalUzs <= 0) return "";
           return `<div style="text-align:right;font-weight:800;font-size:14px;margin-bottom:8px;color:#402022;">
-            Taxminiy jami: <span style="color:#00774A;">${grandTotalUzs.toLocaleString("uz-UZ")} so'm</span>
+            Taxminiy jami: <span style="color:#C24E00;">${grandTotalUzs.toLocaleString("uz-UZ")} so'm</span>
             ${unpriced.length > 0 ? `<div style="font-size:11px;font-weight:600;color:#746767;">(${unpriced.join(", ")} narxisiz)</div>` : ""}
           </div>`;
         })()}

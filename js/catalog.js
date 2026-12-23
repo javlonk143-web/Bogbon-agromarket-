@@ -360,7 +360,7 @@ function switchCatalogTab(tab, subCategory = 'Barchasi') {
         if (!btn) return;
         btn.className = key === tab
             ? "px-3.5 py-2 rounded-full text-xs font-extrabold bg-[#FF6800] text-white shadow-sm transition shrink-0"
-            : "px-3.5 py-2 rounded-full text-xs font-extrabold bg-white text-slate-700 border border-slate-200 hover:border-[#00774A] transition shrink-0";
+            : "px-3.5 py-2 rounded-full text-xs font-extrabold bg-white text-slate-700 border border-slate-200 hover:border-[#FF6800] transition shrink-0";
     });
 
     renderCatalogCategories();
@@ -417,7 +417,7 @@ function renderCatalogCategories() {
         return `
             <button type="button" data-cat="${safeEscapeHTML(cat)}" onclick="selectCatalogCategory(this.dataset.cat)"
                     class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold border transition inline-flex items-center gap-1.5 ${
-                        active ? 'bg-[#FF6800] text-white border-[#00774A]' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#00774A]'
+                        active ? 'bg-[#FF6800] text-white border-[#FF6800]' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#FF6800]'
                     }">
                 <span>${safeEscapeHTML(label)}</span>
                 <span class="px-1.5 py-0.5 rounded-md text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-white text-slate-600'}">${count}</span>
@@ -684,22 +684,22 @@ function openProductDetail(id, type) {
     const box = document.getElementById('productDetailContent');
     if (!modal || !box) return;
     box.innerHTML = `
-        <div class="h-20 bg-gradient-to-r from-[#144835] to-[#00774A] flex items-center justify-between px-6 text-white">
+        <div class="h-20 bg-[#FFF1DE] flex items-center justify-between px-6 text-[#402022]">
             <div>
-                <span class="text-xs uppercase font-bold text-emerald-100">${safeEscapeHTML(item.brand || item.origin || 'Bog‘bon')}</span>
+                <span class="text-xs uppercase font-bold text-[#FF6800]">${safeEscapeHTML(item.brand || item.origin || 'Bog‘bon')}</span>
                 <h4 class="font-extrabold text-base">${safeEscapeHTML(displayCat)}</h4>
             </div>
-            <button type="button" onclick="closeProductDetail()" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            <button type="button" onclick="closeProductDetail()" class="w-8 h-8 rounded-xl bg-white hover:bg-[#F2E9DB] text-[#402022] flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
         </div>
         ${detailImage}
         <div class="p-6 space-y-4">
             <h3 class="text-xl font-extrabold text-slate-900">${safeEscapeHTML(displayName)}</h3>
-            ${item.composition ? `<p class="p-3 rounded-xl bg-emerald-50 text-xs font-bold text-[#144835]">${safeEscapeHTML(dict.comp_label)} ${safeEscapeHTML(item.composition)}</p>` : ''}
+            ${item.composition ? `<p class="p-3 rounded-xl bg-[#FBF7F0] text-xs font-bold text-[#402022]">${safeEscapeHTML(dict.comp_label)} ${safeEscapeHTML(item.composition)}</p>` : ''}
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${safeEscapeHTML(displayDesc)}</p>
             <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-500">${safeEscapeHTML(dict.price_label)}</span>
                 <div class="text-right">
-                    <span class="text-base font-extrabold text-[#00774A]">${safeEscapeHTML(displayPrice)}</span>
+                    <span class="text-base font-extrabold text-[#C24E00]">${safeEscapeHTML(displayPrice)}</span>
                     ${item.priceNum > 0 ? `<span class="text-xs font-bold text-slate-500"> / ${safeEscapeHTML(unitText)}</span>` : ''}
                     ${item.oldPriceNum > item.priceNum ? `<span class="block text-xs text-slate-400 line-through">${item.oldPriceNum.toLocaleString('uz-UZ')} so‘m</span>` : ''}
                 </div>
@@ -718,7 +718,7 @@ function openProductDetail(id, type) {
                 <button type="button" onclick="addCardQtyToCart('${safeEscapeHTML(item.id)}', '${resolvedTab}', '${detailQtyId}'); closeProductDetail();" class="py-3 rounded-xl bg-[#FF6800] hover:bg-[#FF8F29] text-white font-extrabold text-xs flex items-center justify-center gap-1.5">
                     <i class="fa-solid fa-cart-plus"></i> ${safeEscapeHTML(dict.add_to_cart)}
                 </button>
-                <a href="https://t.me/Mr_kamolov_571?text=${encodeURIComponent(`Assalomu alaykum, Javlon Kamolov! "${item.name}" mahsuloti bo‘yicha ma'lumot olmoqchi edim.`)}" target="_blank" rel="noopener" class="py-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs flex items-center justify-center gap-1.5">
+                <a href="https://t.me/Mr_kamolov_571?text=${encodeURIComponent(`Assalomu alaykum, Javlon Kamolov! "${item.name}" mahsuloti bo‘yicha ma'lumot olmoqchi edim.`)}" target="_blank" rel="noopener" class="py-3 rounded-xl bg-[#402022] hover:bg-[#5A3E3F] text-white font-extrabold text-xs flex items-center justify-center gap-1.5">
                     <i class="fa-brands fa-telegram"></i> ${safeEscapeHTML(dict.ask_agronom)}
                 </a>
             </div>

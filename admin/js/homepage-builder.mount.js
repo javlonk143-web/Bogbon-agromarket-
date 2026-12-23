@@ -47,7 +47,7 @@
         .trim();
     } else {
       item.style.cssText =
-        "display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;font-size:13.5px;font-weight:600;color:#334155;text-decoration:none;margin-top:4px;";
+        "display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;font-size:13.5px;font-weight:600;color:#5A3E3F;text-decoration:none;margin-top:4px;";
     }
 
     item.innerHTML = `
@@ -90,8 +90,8 @@
       if (active) {
         if (isHpb) {
           el.classList.add("active", "is-active");
-          el.style.background = "#ecfdf5";
-          el.style.color = "#15803d";
+          el.style.background = "#E6F4EA";
+          el.style.color = "#00774A";
         } else {
           el.classList.remove("active", "is-active");
         }

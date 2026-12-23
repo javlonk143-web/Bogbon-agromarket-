@@ -1,14 +1,14 @@
 /* =========================================================
    BOGBON SMART FARMER — BUYURTMALARIM (MODUL UI)
-   Palitra: #144835 (Primary) | #00774A (Green) | #C42121 (Red)
+   Palitra: #FF6800 (tugmalar) | #402022 (matn) | #00774A (Green) | #C42121 (Red)
    Uslub: Light Glassmorphism & Minimalist E-commerce
    ========================================================= */
 
 :root {
-  --bo-primary: #144835;
-  --bo-primary-dark: #402022;
-  --bo-primary-soft: rgba(20, 72, 53, 0.08);
-  --bo-primary-border: rgba(20, 72, 53, 0.16);
+  --bo-primary: #402022;
+  --bo-primary-dark: #FF8F29;
+  --bo-primary-soft: rgba(64, 32, 34, 0.08);
+  --bo-primary-border: rgba(64, 32, 34, 0.16);
 
   --bo-green: #00774A;
   --bo-green-dark: #00774A;
@@ -24,11 +24,11 @@
   --bo-bg: #F6EFE3;
   --bo-surface: rgba(255, 255, 255, 0.86);
   --bo-surface-solid: #ffffff;
-  --bo-text: #182230;
-  --bo-muted: #5c6b7f;
-  --bo-border: rgba(20, 72, 53, 0.1);
-  --bo-shadow: 0 8px 28px rgba(20, 72, 53, 0.06);
-  --bo-shadow-hover: 0 12px 32px rgba(20, 72, 53, 0.11);
+  --bo-text: #402022;
+  --bo-muted: #746767;
+  --bo-border: rgba(64, 32, 34, 0.1);
+  --bo-shadow: 0 8px 28px rgba(64, 32, 34, 0.06);
+  --bo-shadow-hover: 0 12px 32px rgba(64, 32, 34, 0.11);
   --bo-radius: 18px;
 }
 
@@ -66,7 +66,7 @@
   width: 46px;
   height: 46px;
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(20, 72, 53, 0.12), rgba(0, 119, 74, 0.12));
+  background: linear-gradient(135deg, rgba(64, 32, 34, 0.12), rgba(255, 104, 0, 0.12));
   border: 1px solid var(--bo-primary-border);
   color: var(--bo-primary);
   display: flex;
@@ -127,7 +127,7 @@
 }
 
 .bo-search-input:focus {
-  border-color: var(--bo-primary);
+  border-color: #FF6800;
   box-shadow: 0 0 0 3px var(--bo-primary-soft);
 }
 
@@ -153,9 +153,9 @@
 }
 
 .bo-btn-primary {
-  background: var(--bo-primary);
+  background: #FF6800;
   color: #ffffff;
-  box-shadow: 0 6px 16px rgba(20, 72, 53, 0.22);
+  box-shadow: 0 6px 16px rgba(64, 32, 34, 0.22);
 }
 
 .bo-btn-primary:hover {
@@ -169,7 +169,7 @@
 }
 
 .bo-btn-soft:hover {
-  background: rgba(20, 72, 53, 0.14);
+  background: rgba(64, 32, 34, 0.14);
 }
 
 .bo-btn-green {
@@ -216,7 +216,7 @@
 }
 
 .bo-kpi-card.is-active {
-  border-color: var(--bo-primary);
+  border-color: #FF6800;
   box-shadow: 0 0 0 2px var(--bo-primary-soft);
 }
 
@@ -307,8 +307,8 @@
 }
 
 .bo-pill.is-active {
-  background: var(--bo-primary);
-  border-color: var(--bo-primary);
+  background: #FF6800;
+  border-color: #FF6800;
   color: #ffffff;
 }
 
@@ -345,7 +345,7 @@
 }
 
 .bo-select:focus {
-  border-color: var(--bo-primary);
+  border-color: #FF6800;
 }
 
 /* ---------- 4. Status Badges ---------- */
@@ -360,10 +360,10 @@
   white-space: nowrap;
 }
 
-.bo-badge.st-new { background: rgba(20, 72, 53, 0.1); color: #144835; }
+.bo-badge.st-new { background: rgba(64, 32, 34, 0.1); color: #402022; }
 .bo-badge.st-confirmed { background: rgba(14, 116, 144, 0.12); color: #0e7490; }
 .bo-badge.st-processing { background: rgba(217, 119, 6, 0.14); color: #b45309; }
-.bo-badge.st-shipped { background: rgba(20, 72, 53, 0.14); color: #402022; }
+.bo-badge.st-shipped { background: rgba(64, 32, 34, 0.14); color: #402022; }
 .bo-badge.st-delivered { background: rgba(0, 119, 74, 0.14); color: #00774A; }
 .bo-badge.st-cancelled { background: rgba(196, 33, 33, 0.12); color: #c42121; }
 
@@ -403,7 +403,7 @@
   border: 1px solid var(--bo-border);
   border-radius: 16px;
   padding: 16px 18px;
-  box-shadow: 0 4px 16px rgba(20, 72, 53, 0.04);
+  box-shadow: 0 4px 16px rgba(64, 32, 34, 0.04);
   transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   display: grid;
   grid-template-columns: 1.2fr 2fr 1.1fr 1.1fr auto;
@@ -485,7 +485,7 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: var(--bo-primary);
+  background: #FF6800;
   color: #ffffff;
   font-size: 11px;
   font-weight: 700;
@@ -618,7 +618,7 @@
   max-width: 680px;
   height: 100%;
   background: #F6EFE3;
-  box-shadow: -12px 0 40px rgba(20, 72, 53, 0.16);
+  box-shadow: -12px 0 40px rgba(64, 32, 34, 0.16);
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
@@ -753,7 +753,7 @@
 }
 
 .bo-tl-step.current .bo-tl-dot {
-  background: var(--bo-primary);
+  background: #FF6800;
   color: #ffffff;
   box-shadow: 0 0 0 4px var(--bo-primary-soft);
 }

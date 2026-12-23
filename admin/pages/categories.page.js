@@ -72,7 +72,7 @@
       show_title: true,
       text_size: 14,
       section_bg: "#ffffff",
-      card_bg: "#f8fafc",
+      card_bg: "#FBF7F0",
       gap: 12,
       cols_desktop: 4,
       cols_tablet: 3,
@@ -402,7 +402,7 @@
               </button>
             </div>
 
-            <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;margin-top:14px;">
+            <div class="bg-filter-row" style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;margin-top:14px;">
               <input id="catSearchInput" type="search" value="${escapeHtml(filters.q)}" placeholder="Nomi, slug yoki tavsif..." class="prd-input" />
               <select id="catParentFilter" class="prd-select">
                 <option value="all" ${filters.parent === "all" ? "selected" : ""}>Daraja: Barchasi</option>
@@ -434,9 +434,9 @@
           <section class="prd-card">
             ${
               loading
-                ? `<div style="padding:36px;text-align:center;color:#64748b;font-weight:700;">Kataloglar yuklanmoqda...</div>`
+                ? `<div style="padding:36px;text-align:center;color:#746767;font-weight:700;">Kataloglar yuklanmoqda...</div>`
                 : items.length === 0
-                ? `<div style="padding:36px;text-align:center;color:#64748b;">Katalog topilmadi.</div>`
+                ? `<div style="padding:36px;text-align:center;color:#746767;">Katalog topilmadi.</div>`
                 : `
                 <div class="prd-table-wrap">
                   <table class="prd-table">
@@ -467,14 +467,14 @@
                           </td>
                           <td class="prd-name-cell">
                             <div class="prd-name-title">
-                              ${c.parent_id ? `<span style="color:#16a34a;margin-right:4px;">↳</span>` : ""}
+                              ${c.parent_id ? `<span style="color:#00774A;margin-right:4px;">↳</span>` : ""}
                               ${escapeHtml(c.name)}
                             </div>
                             <div class="prd-name-sub"><code>${escapeHtml(c.slug)}</code>${c.parent_name ? ` • ${escapeHtml(c.parent_name)}` : ""}</div>
                           </td>
                           <td>
-                            <div style="font-size:12px;font-weight:700;color:#0f172a;">${c.children_count} ichki</div>
-                            <div style="font-size:12px;font-weight:700;color:#15803d;">${c.products_count} mahsulot</div>
+                            <div style="font-size:12px;font-weight:700;color:#402022;">${c.children_count} ichki</div>
+                            <div style="font-size:12px;font-weight:700;color:#00774A;">${c.products_count} mahsulot</div>
                           </td>
                           <td style="max-width:190px;">
                             <div style="display:flex;flex-wrap:wrap;gap:4px;">
@@ -482,14 +482,14 @@
                                 .slice(0, 3)
                                 .map(
                                   (p) =>
-                                    `<span style="font-size:10px;padding:2px 6px;border-radius:6px;background:#f1f5f9;color:#334155;font-weight:700;">${escapeHtml(
+                                    `<span style="font-size:10px;padding:2px 6px;border-radius:6px;background:#F6EFE3;color:#5A3E3F;font-weight:700;">${escapeHtml(
                                       pLabels[p] || p
                                     )}</span>`
                                 )
                                 .join("")}
                             </div>
                           </td>
-                          <td><span style="font-size:12px;font-weight:600;color:#334155;">${escapeHtml(
+                          <td><span style="font-size:12px;font-weight:600;color:#5A3E3F;">${escapeHtml(
                             dLabels[c.display_type] || c.display_type || "compact_card"
                           )}</span></td>
                           <td>
@@ -512,7 +512,7 @@
                               }
                             </span>
                           </td>
-                          <td style="font-size:12px;color:#64748b;white-space:nowrap;">${formatDate(c.updated_at || c.created_at)}</td>
+                          <td style="font-size:12px;color:#746767;white-space:nowrap;">${formatDate(c.updated_at || c.created_at)}</td>
                           <td>
                             <div class="prd-actions-cell">
                               <button type="button" data-cat-action="preview" data-cat-id="${escapeHtml(c.id)}" title="Ko‘rish" class="prd-icon-action"><i data-lucide="eye" style="width:14px;height:14px;"></i></button>
@@ -551,8 +551,8 @@
         : `<div style="padding:16px;color:#b91c1c;">category-renderer.js ulanmagan!</div>`;
 
       return `
-        <div style="background:#f1f5f9;padding:16px;border-radius:14px;display:flex;justify-content:center;overflow-x:auto;">
-          <div style="width:${widthMap[device] || "100%"};max-width:100%;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:12px;box-sizing:border-box;">
+        <div style="background:#F6EFE3;padding:16px;border-radius:14px;display:flex;justify-content:center;overflow-x:auto;">
+          <div style="width:${widthMap[device] || "100%"};max-width:100%;background:#fff;border:1px solid #DCCFBA;border-radius:12px;padding:12px;box-sizing:border-box;">
             ${html}
           </div>
         </div>
@@ -623,7 +623,7 @@
             <div class="prd-field">
               <label class="prd-label">Katalog rasmi</label>
               <div class="prd-image-box">
-                ${form.image_url ? `<img src="${escapeHtml(form.image_url)}" class="prd-main-preview" />` : `<div class="prd-main-preview" style="display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12px;">Rasm yo‘q</div>`}
+                ${form.image_url ? `<img src="${escapeHtml(form.image_url)}" class="prd-main-preview" />` : `<div class="prd-main-preview" style="display:flex;align-items:center;justify-content:center;color:#A39A97;font-size:12px;">Rasm yo‘q</div>`}
                 <div style="flex:1;display:flex;flex-direction:column;gap:8px;">
                   <label class="prd-btn prd-btn-primary" style="cursor:pointer;width:fit-content;">
                     <span>${uploading ? "Yuklanmoqda..." : "Rasm yuklash"}</span>
@@ -636,7 +636,7 @@
             <div class="prd-field">
               <label class="prd-label">Banner rasmi (Banner dizayni uchun)</label>
               <div class="prd-image-box">
-                ${form.banner_url ? `<img src="${escapeHtml(form.banner_url)}" class="prd-main-preview" />` : `<div class="prd-main-preview" style="display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12px;">Banner yo‘q</div>`}
+                ${form.banner_url ? `<img src="${escapeHtml(form.banner_url)}" class="prd-main-preview" />` : `<div class="prd-main-preview" style="display:flex;align-items:center;justify-content:center;color:#A39A97;font-size:12px;">Banner yo‘q</div>`}
                 <div style="flex:1;display:flex;flex-direction:column;gap:8px;">
                   <label class="prd-btn" style="cursor:pointer;width:fit-content;">
                     <span>${uploadingBanner ? "Yuklanmoqda..." : "Banner yuklash"}</span>
@@ -660,17 +660,17 @@
           </div>
           ${
             !this.state.productsLoaded
-              ? `<div style="padding:24px;text-align:center;color:#64748b;">Mahsulotlar yuklanmoqda...</div>`
-              : `<div style="max-height:360px;overflow-y:auto;border:1px solid #e2e8f0;border-radius:12px;">
+              ? `<div style="padding:24px;text-align:center;color:#746767;">Mahsulotlar yuklanmoqda...</div>`
+              : `<div style="max-height:360px;overflow-y:auto;border:1px solid #EADFCD;border-radius:12px;">
                   ${filtered
                     .map((p) => {
                       const pid = String(p.id);
                       const checked = this.state.selectedProductIds.includes(pid);
                       return `
-                        <label style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #f1f5f9;cursor:pointer;">
+                        <label style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #F6EFE3;cursor:pointer;">
                           <input type="checkbox" data-prod-check="${escapeHtml(pid)}" ${checked ? "checked" : ""} />
-                          <span style="font-weight:700;font-size:13px;color:#0f172a;flex:1;">${escapeHtml(p.name)}</span>
-                          <span style="font-size:12px;color:#64748b;">${escapeHtml(p.category || "—")}</span>
+                          <span style="font-weight:700;font-size:13px;color:#402022;flex:1;">${escapeHtml(p.name)}</span>
+                          <span style="font-size:12px;color:#746767;">${escapeHtml(p.category || "—")}</span>
                         </label>`;
                     })
                     .join("")}
@@ -685,7 +685,7 @@
               ${PLACEMENT_OPTIONS.map(([key, label]) => {
                 const checked = form.placements.includes(key);
                 return `
-                  <label class="prd-check-label" style="padding:10px 12px;border:1px solid ${checked ? "#16a34a" : "#e2e8f0"};background:${checked ? "#f0fdf4" : "#fff"};border-radius:10px;">
+                  <label class="prd-check-label" style="padding:10px 12px;border:1px solid ${checked ? "#FF6800" : "#EADFCD"};background:${checked ? "#FFF1DE" : "#fff"};border-radius:10px;">
                     <input type="checkbox" data-placement="${key}" ${checked ? "checked" : ""} />
                     <span>${label}</span>
                   </label>`;
@@ -795,7 +795,7 @@
       } else if (formTab === "preview") {
         bodyHtml = `
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-            <div style="font-size:13px;font-weight:700;color:#334155;">Haqiqiy sayt renderer bilan jonli ko‘rinish</div>
+            <div style="font-size:13px;font-weight:700;color:#5A3E3F;">Haqiqiy sayt renderer bilan jonli ko‘rinish</div>
             <div style="display:flex;gap:6px;">
               ${["desktop", "tablet", "mobile"]
                 .map(
@@ -822,7 +822,7 @@
               <button id="catBackBtn" type="button" class="prd-btn">← Ro‘yxatga qaytish</button>
             </div>
 
-            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;border-bottom:1px solid #e2e8f0;padding-bottom:10px;">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;border-bottom:1px solid #EADFCD;padding-bottom:10px;">
               ${tabs
                 .map(
                   ([key, label]) =>
@@ -837,7 +837,7 @@
           <section class="prd-card">
             ${bodyHtml}
 
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:14px;border-top:1px solid #e2e8f0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:14px;border-top:1px solid #EADFCD;">
               <button id="catCancelBtn" type="button" class="prd-btn">Bekor qilish</button>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button id="catSaveDraftBtn" type="button" class="prd-btn" ${saving ? "disabled" : ""}>Qoralama saqlash (Draft)</button>
@@ -859,7 +859,7 @@
           <div class="prd-modal-backdrop">
             <div class="prd-modal">
               <h3 style="margin:0 0 8px;font-size:17px;font-weight:800;color:#b91c1c;">O‘chirishni tasdiqlang</h3>
-              <p style="margin:0 0 18px;font-size:13px;color:#475569;line-height:1.5;">
+              <p style="margin:0 0 18px;font-size:13px;color:#746767;line-height:1.5;">
                 <strong>${escapeHtml(dlg.category.name)}</strong><br/>${escapeHtml(dlg.message)}
               </p>
               <div style="display:flex;justify-content:flex-end;gap:8px;">

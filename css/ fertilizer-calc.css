@@ -3,8 +3,8 @@
   --calc-bg: #FBF7F0;
   --calc-card: #ffffff;
   --calc-border: #EADFCD;
-  --calc-primary: #00774A;
-  --calc-primary-hover: #00774A;
+  --calc-primary: #C24E00;
+  --calc-primary-hover: #C24E00;
   --calc-text: #402022;
   --calc-muted: #746767;
   --n-color: #004762;
@@ -87,7 +87,7 @@
 
 .calc-input:focus, .calc-select:focus {
   border-color: var(--calc-primary);
-  box-shadow: 0 0 0 3px rgba(0, 119, 74, 0.12);
+  box-shadow: 0 0 0 3px rgba(255, 104, 0, 0.12);
 }
 
 /* Qo'shimcha agrokimyoviy tahlil akkordeoni */
@@ -152,9 +152,9 @@
 }
 
 .calc-tab-btn.active {
-  background: #E6F4EA;
-  color: #00774A;
-  border-color: #88D49E;
+  background: #FBF7F0;
+  color: #C24E00;
+  border-color: #EADFCD;
 }
 
 /* Sof moddalar NPK kartochkalari */
@@ -212,9 +212,9 @@
 }
 
 .fert-agrotech-box {
-  background: #E6F4EA;
-  border: 1px solid #88D49E;
-  color: #144835;
+  background: #FBF7F0;
+  border: 1px solid #EADFCD;
+  color: #402022;
   padding: 10px 12px;
   border-radius: 8px;
   font-size: 12.5px;
@@ -229,7 +229,7 @@
 
 .btn-add-cart-all {
   flex: 1;
-  background: #00774A;
+  background: #FF6800;
   color: #fff;
   border: none;
   border-radius: 9px;

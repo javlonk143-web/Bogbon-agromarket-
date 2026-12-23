@@ -1,0 +1,63 @@
+/* ==========================================================================
+   BOG'BON — KIRISH VA RO'YXATDAN O'TISH (bosh sahifa uslubida, yorug' fon)
+   ========================================================================== */
+:root {
+  --bg-deep: #fbf7f0;
+  --text-main: #402022;
+  --text-muted: #746767;
+}
+html, body { background: #fbf7f0; color: #402022; }
+.scene {
+  background: #ff6800 url("/images/brand/pattern-orange.svg") center / cover !important;
+}
+.orb, .bg-grid, .glass-cube, .card-glow { display: none !important; }
+.back-link, .sound-btn, .brand-pill { color: #402022 !important; background: #fff1de !important; border: 0 !important; border-radius: 999px; }
+.back-link { padding: 9px 16px; }
+.sound-btn { width: 36px; height: 36px; }
+.brand-pill { padding: 9px 16px; }
+.brand-pill i { display: none; }
+.back-link:hover, .sound-btn:hover, .brand-pill:hover { background: #ffffff !important; color: #ff6800 !important; }
+.brand-auth-logo { display: block; height: 30px; width: auto; margin: 0 auto 22px; }
+
+.glass-card, .scene.state-error .glass-card, .scene.state-success .glass-card {
+  background: #ffffff !important;
+  border: 0 !important;
+  box-shadow: 0 24px 60px -24px rgba(64, 32, 34, 0.45) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.glass-card h1, .glass-card h2, .otp-title { color: #402022 !important; }
+.glass-card p, .otp-subtitle, .otp-footer, .bottom-note { color: #746767 !important; }
+.otp-subtitle strong { color: #402022 !important; }
+.glass-label { color: #402022 !important; }
+.glass-input {
+  border-radius: 999px !important;
+  background: #f6efe3 !important;
+  border: 1.5px solid transparent !important;
+  color: #402022 !important;
+  box-shadow: none !important;
+}
+.glass-input::placeholder { color: #8a7d7d !important; }
+.glass-input:focus { background: #ffffff !important; border-color: #ff6800 !important; }
+.glass-input:-webkit-autofill { -webkit-text-fill-color: #402022 !important; box-shadow: 0 0 0 100px #f6efe3 inset !important; }
+.input-icon, .pwd-toggle { color: #746767 !important; }
+.btn-emerald { border-radius: 999px !important; background: #ff6800 !important; color: #ffffff !important; box-shadow: none !important; }
+.btn-emerald:hover { background: #ff8f29 !important; }
+.bottom-note a, .resend-btn:not(:disabled) { color: #c24e00 !important; }
+.edit-contact-btn { color: #402022 !important; background: #f6efe3 !important; border-color: transparent !important; border-radius: 999px !important; }
+.otp-tile, .otp-tile.is-filled { background: #f6efe3; color: #402022; border-color: #eadfcd; box-shadow: none; }
+.otp-tile.is-active { background: #ffffff; border-color: #ff6800; box-shadow: none; }
+.otp-tile.is-error { background: #fef2f2 !important; color: #991b1b !important; border-color: #f87171 !important; box-shadow: none !important; }
+.otp-tile.is-success { background: #e6f4ea !important; color: #00774a !important; border-color: #88d49e !important; box-shadow: none !important; }
+.resend-btn:disabled { color: #8a7d7d !important; }
+.sms-pill { background: #fff1de !important; border-color: #ffd0a3 !important; color: #402022 !important; }
+.sms-pill * { color: #402022 !important; }
+.sms-pill .fill-btn, .sms-pill-icon { background: #ff6800 !important; }
+.sms-pill .fill-btn, .sms-pill-icon i { color: #ffffff !important; }
+.demo-hint { background: #402022 !important; border-radius: 18px; padding: 10px 18px !important; }
+.demo-hint, .demo-hint * { color: #ffffff !important; }
+.err-banner { background: #fef2f2 !important; border-color: #fecaca !important; }
+.err-banner, .err-banner * { color: #991b1b !important; }
+.mode-tabs { background: #f6efe3 !important; border: 0 !important; border-radius: 999px !important; }
+.mode-tab { border-radius: 999px !important; color: #746767 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.mode-tab.active, .mode-tab.is-active, .mode-tab[aria-selected="true"], .mode-tabs .mode-tab:only-child { background: #402022 !important; color: #ffffff !important; }

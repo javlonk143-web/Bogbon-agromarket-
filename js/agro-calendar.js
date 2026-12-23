@@ -885,7 +885,7 @@
                 pill.removeAttribute('style');
                 pill.innerHTML = `
                     <span class="bhaw-weather-part">
-                        <span class="bhaw-icon-wrap" style="background:${disp.isNight ? '#402022' : '#E6F4EA'};">
+                        <span class="bhaw-icon-wrap" style="background:${disp.isNight ? '#402022' : '#FBF7F0'};">
                             <i class="fa-solid ${iconCls}" style="color:${iconClr};font-size:13px;"></i>
                             ${hasDanger ? `<span style="position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#DC2626;color:#fff;font-size:7.5px;font-weight:900;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;">!</span>` : ''}
                         </span>
@@ -1002,7 +1002,7 @@
                 margin-left: 8px;
                 border-radius: 999px;
                 background: rgba(255, 255, 255, 0.95);
-                border: 1px solid #88D49E;
+                border: 1px solid #EADFCD;
                 cursor: pointer;
                 transition: all 0.2s ease;
                 box-shadow: 0 2px 8px rgba(64, 32, 34, 0.12);
@@ -1012,7 +1012,7 @@
             #bogbonHeaderAgroWeatherBtn:hover {
                 transform: translateY(-1px);
                 background: #FFFFFF;
-                box-shadow: 0 4px 12px rgba(0, 119, 74, 0.2);
+                box-shadow: 0 4px 12px rgba(255, 104, 0, 0.2);
             }
             #bogbonHeaderAgroWeatherBtn .bhaw-weather-part {
                 display: inline-flex;
@@ -1037,7 +1037,7 @@
                 gap: 4px;
                 font-size: 11.5px;
                 font-weight: 800;
-                color: #00774A;
+                color: #C24E00;
                 white-space: nowrap;
             }
 
@@ -1056,7 +1056,7 @@
             }
             #bogbonAgroCalRoot {
                 font-family: 'Montserrat', 'Inter', system-ui, -apple-system, sans-serif;
-                background: #F4F9F4;
+                background: #FBF7F0;
                 border: 1px solid #EADFCD;
                 border-radius: 26px;
                 padding: 16px;
@@ -1105,13 +1105,13 @@
                 justify-content: space-between;
                 background-size: cover;
                 background-position: center right;
-                border: 1px solid #E6F4EA;
+                border: 1px solid #FBF7F0;
                 min-width: 0;
             }
             .bac-hero-overlay {
                 position: absolute;
                 inset: 0;
-                background: linear-gradient(95deg, rgba(244,250,242,0.96) 0%, rgba(244,250,242,0.82) 48%, rgba(244,250,242,0.12) 100%);
+                background: linear-gradient(95deg, rgba(251, 247, 240,0.96) 0%, rgba(251, 247, 240,0.82) 48%, rgba(251, 247, 240,0.12) 100%);
             }
             .bac-btn-green {
                 display: inline-flex;
@@ -1126,7 +1126,7 @@
                 border-radius: 999px;
                 border: none;
                 cursor: pointer;
-                box-shadow: 0 4px 12px rgba(0, 119, 74, 0.25);
+                box-shadow: 0 4px 12px rgba(255, 104, 0, 0.25);
                 transition: all 0.2s;
                 width: fit-content;
             }
@@ -1136,17 +1136,17 @@
                 align-items: center;
                 justify-content: center;
                 gap: 5px;
-                background: #EEF7EE;
-                color: #00774A !important;
+                background: #FBF7F0;
+                color: #C24E00 !important;
                 font-weight: 800;
                 font-size: 11px;
                 padding: 6px 11px;
                 border-radius: 999px;
-                border: 1px solid #E6F4EA;
+                border: 1px solid #FBF7F0;
                 cursor: pointer;
                 transition: all 0.2s;
             }
-            .bac-btn-soft:hover { background: #00774A; color: #FFFFFF !important; }
+            .bac-btn-soft:hover { background: #FF6800; color: #FFFFFF !important; }
 
             /* OB-HAVO KARTASI (KUNDUZGI VA TUNGI TEMALAR) */
             .bac-live-weather-card {
@@ -1166,7 +1166,7 @@
             .bac-live-weather-card.theme-partly_cloudy { background: linear-gradient(145deg, #FEF3C7 0%, #E3F4F6 60%, #FFFFFF 100%); border-color: #B6E4E5; }
             .bac-live-weather-card.theme-rain { background: linear-gradient(145deg, #E3F4F6 0%, #E3F4F6 60%, #FFFFFF 100%); border-color: #93C5FD; }
             .bac-live-weather-card.theme-snow { background: linear-gradient(145deg, #E3F4F6 0%, #FBF7F0 65%, #FFFFFF 100%); border-color: #B6E4E5; }
-            .bac-live-weather-card.theme-wind { background: linear-gradient(145deg, #CCFBF1 0%, #F0FDFA 60%, #FFFFFF 100%); border-color: #99F6E4; }
+            .bac-live-weather-card.theme-wind { background: linear-gradient(145deg, #FFF1DE 0%, #FBF7F0 60%, #FFFFFF 100%); border-color: #EADFCD; }
             .bac-live-weather-card.theme-cloudy { background: linear-gradient(145deg, #F6EFE3 0%, #FBF7F0 65%, #FFFFFF 100%); border-color: #EADFCD; }
 
             /* TUNGI OSOMON TEMASI */
@@ -1301,20 +1301,20 @@
                 padding: 8px 4px;
                 border-radius: 14px;
                 border: 1px solid #EADFCD;
-                background: #F8FBF8;
+                background: #FBF7F0;
                 cursor: pointer;
                 transition: all 0.15s;
             }
-            .bac-day-pill:hover { border-color: #00774A; background: #E6F4EA; }
+            .bac-day-pill:hover { border-color: #FF6800; background: #FBF7F0; }
             .bac-day-pill.active {
-                background: #E6F4EA;
-                border: 1.5px solid #00774A;
-                box-shadow: 0 3px 8px rgba(0, 119, 74, 0.15);
+                background: #FBF7F0;
+                border: 1.5px solid #FF6800;
+                box-shadow: 0 3px 8px rgba(255, 104, 0, 0.15);
             }
 
             .bac-cal-colorful-box {
-                background: linear-gradient(180deg, #E6F4EA 0%, #E3F4F6 100%);
-                border: 1px solid #88D49E;
+                background: #FFF1DE;
+                border: 1px solid #EADFCD;
                 border-radius: 20px;
                 padding: 15px;
                 min-width: 0;
@@ -1342,10 +1342,10 @@
                 cursor: pointer;
                 transition: all 0.15s;
             }
-            .bac-cal-day:hover { border-color: #00774A; }
-            .bac-cal-day.selected { background: #00774A !important; color: #FFFFFF !important; border-color: #00774A !important; }
+            .bac-cal-day:hover { border-color: #FF6800; }
+            .bac-cal-day.selected { background: #FF6800 !important; color: #FFFFFF !important; border-color: #FF6800 !important; }
             .bac-cal-day.frost-day { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
-            .bac-cal-day.rain-day { background: #E3F4F6; border-color: #B6E4E5; color: #144835; }
+            .bac-cal-day.rain-day { background: #E3F4F6; border-color: #B6E4E5; color: #402022; }
             .bac-cal-day.wind-day { background: #FFF1E3; border-color: #FDE68A; color: #92400E; }
             .bac-cal-day.task-day { background: #E6F4EA; border-color: #88D49E; color: #065F46; }
             .bac-cal-badge-mini {
@@ -1409,13 +1409,13 @@
                 gap: 16px;
                 background-size: cover;
                 background-position: center;
-                border: 1px solid #E6F4EA;
+                border: 1px solid #FBF7F0;
                 min-width: 0;
             }
             .bac-bottom-banner-overlay {
                 position: absolute;
                 inset: 0;
-                background: linear-gradient(90deg, rgba(246,251,244,0.95) 0%, rgba(246,251,244,0.75) 45%, rgba(246,251,244,0.12) 100%);
+                background: linear-gradient(90deg, rgba(251, 247, 240,0.95) 0%, rgba(251, 247, 240,0.75) 45%, rgba(251, 247, 240,0.12) 100%);
             }
 
             /* DALALARIM TADBIR KARTOCHKASI */
@@ -1432,10 +1432,10 @@
                 cursor: pointer;
             }
             .bac-task-card:hover {
-                border-color: #00774A;
-                background: #F4FBF5;
+                border-color: #FF6800;
+                background: #FBF7F0;
                 transform: translateY(-1px);
-                box-shadow: 0 6px 16px rgba(0, 119, 74, 0.1);
+                box-shadow: 0 6px 16px rgba(255, 104, 0, 0.1);
             }
             .bac-task-thumb {
                 width: 62px;
@@ -1525,7 +1525,7 @@
         const weatherAlertByDate = {};
         w.days10.forEach(d => { if (d.alertLevel) weatherAlertByDate[d.dateStr] = d; });
 
-        let calCellsHtml = WEEKDAYS_SHORT.map(d => `<div style="text-align:center;font-size:11px;font-weight:800;color:#144835;padding:3px 0;">${d}</div>`).join('');
+        let calCellsHtml = WEEKDAYS_SHORT.map(d => `<div style="text-align:center;font-size:11px;font-weight:800;color:#402022;padding:3px 0;">${d}</div>`).join('');
         for (let i = 0; i < startWeekday; i++) calCellsHtml += `<div></div>`;
 
         for (let day = 1; day <= daysInMonth; day++) {
@@ -1556,7 +1556,7 @@
             <div id="bogbonAgroCalRoot">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #EADFCD;flex-wrap:wrap;">
                     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                        <span style="width:36px;height:36px;border-radius:12px;background:#00774A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;">
+                        <span style="width:36px;height:36px;border-radius:12px;background:#FF6800;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;">
                             <i class="fa-solid fa-seedling"></i>
                         </span>
                         <div>
@@ -1564,8 +1564,8 @@
                             <div style="font-size:11px;color:#746767;">${w.sourceLabel} • ${w.district}, ${w.region}</div>
                         </div>
                         <div style="display:flex;gap:6px;margin-left:6px;">
-                            <button type="button" onclick="window.switchAgroPopupView('dashboard')" style="padding:6px 14px;border-radius:999px;font-size:11.5px;font-weight:800;cursor:pointer;border:1px solid #E6F4EA;background:${calState.activeView === 'dashboard' ? '#00774A' : '#fff'};color:${calState.activeView === 'dashboard' ? '#fff' : '#402022'};">Asosiy oyna</button>
-                            <button type="button" onclick="window.switchAgroPopupView('my_fields')" style="padding:6px 14px;border-radius:999px;font-size:11.5px;font-weight:800;cursor:pointer;border:1px solid #E6F4EA;background:${calState.activeView === 'my_fields' ? '#00774A' : '#fff'};color:${calState.activeView === 'my_fields' ? '#fff' : '#402022'};">🌱 Dalalarim (${calState.fields.length})</button>
+                            <button type="button" onclick="window.switchAgroPopupView('dashboard')" style="padding:6px 14px;border-radius:999px;font-size:11.5px;font-weight:800;cursor:pointer;border:1px solid #FBF7F0;background:${calState.activeView === 'dashboard' ? '#FF6800' : '#fff'};color:${calState.activeView === 'dashboard' ? '#fff' : '#402022'};">Asosiy oyna</button>
+                            <button type="button" onclick="window.switchAgroPopupView('my_fields')" style="padding:6px 14px;border-radius:999px;font-size:11.5px;font-weight:800;cursor:pointer;border:1px solid #FBF7F0;background:${calState.activeView === 'my_fields' ? '#FF6800' : '#fff'};color:${calState.activeView === 'my_fields' ? '#fff' : '#402022'};">🌱 Dalalarim (${calState.fields.length})</button>
                         </div>
                     </div>
                     <button type="button" onclick="window.closeAgroCalendarPopup()" style="width:34px;height:34px;border-radius:12px;border:1px solid #EADFCD;background:#FFFFFF;font-weight:900;cursor:pointer;">✕</button>
@@ -1576,11 +1576,11 @@
                         <div class="bac-hero-card" style="background-image:url('${PHOTOS.heroBanner}'), url('${PHOTOS.fallbackHero}');">
                             <div class="bac-hero-overlay"></div>
                             <div style="position:relative;z-index:2;max-width:330px;">
-                                <span style="display:inline-block;background:#E6F4EA;color:#144835;font-size:10.5px;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:8px;">
+                                <span style="display:inline-block;background:#FBF7F0;color:#402022;font-size:10.5px;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:8px;">
                                     Bog‘Bon Agromarket • Aqlli Taqvim
                                 </span>
                                 <h2 style="font-size:32px;font-weight:900;line-height:1.08;margin:0 0 10px;color:#402022;">
-                                    Bog‘Bon <br><span style="color:#00774A;">Agro-kalendar</span>
+                                    Bog‘Bon <br><span style="color:#C24E00;">Agro-kalendar</span>
                                 </h2>
                                 <p style="font-size:13px;font-weight:600;color:#5A3E3F;margin:0;line-height:1.45;">
                                     Bog‘Bon bilan dehqonchilik yanada samarali. Ekinlaringiz uchun eng yaxshi vaqt va ob-havoga mos tavsiyalar.
@@ -1599,19 +1599,19 @@
 
                             <div style="position:relative;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:6px;flex-wrap:wrap;">
                                 <div style="display:flex;align-items:center;gap:6px;">
-                                    <i class="fa-solid fa-location-dot" style="color:${disp.isNight ? '#88D49E' : '#00774A'};font-size:15px;"></i>
+                                    <i class="fa-solid fa-location-dot" style="color:${disp.isNight ? '#EADFCD' : '#C24E00'};font-size:15px;"></i>
                                     <div>
                                         <select onchange="window.BogbonWeatherService.setRegionAndDistrict(this.value)" style="font-size:12.5px;font-weight:900;color:${primaryTextColor};border:none;background:transparent;cursor:pointer;padding:0;display:block;">
                                             ${regOpts}
                                         </select>
-                                        <select onchange="window.BogbonWeatherService.setRegionAndDistrict('${w.region}', this.value)" style="font-size:11px;font-weight:800;color:${disp.isNight ? '#88D49E' : '#00774A'};border:none;background:transparent;cursor:pointer;padding:0;display:block;">
+                                        <select onchange="window.BogbonWeatherService.setRegionAndDistrict('${w.region}', this.value)" style="font-size:11px;font-weight:800;color:${disp.isNight ? '#EADFCD' : '#C24E00'};border:none;background:transparent;cursor:pointer;padding:0;display:block;">
                                             ${distOpts}
                                         </select>
                                     </div>
                                 </div>
                                 <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
                                     ${disp.isForecastPreview ? `
-                                        <button type="button" onclick="window.resetForecastToLiveNow()" class="bac-btn-soft" style="background:#E6F4EA;border-color:#00774A;">
+                                        <button type="button" onclick="window.resetForecastToLiveNow()" class="bac-btn-soft" style="background:#FBF7F0;border-color:#FF6800;">
                                             <span>Live (Bugun)</span>
                                         </button>
                                     ` : ''}
@@ -1633,7 +1633,7 @@
                                             <span style="font-size:32px;font-weight:900;line-height:1;color:${primaryTextColor};">
                                                 ${disp.temp !== null ? `${disp.temp > 0 ? '+' : ''}${disp.temp}°C` : '...'}
                                             </span>
-                                            <span style="font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:${disp.isNight ? '#5A3E3F' : (disp.isForecastPreview ? '#DBEAFE' : '#E6F4EA')};color:${disp.isNight ? '#FDE047' : (disp.isForecastPreview ? '#144835' : '#144835')};">
+                                            <span style="font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:${disp.isNight ? '#5A3E3F' : (disp.isForecastPreview ? '#DBEAFE' : '#FBF7F0')};color:${disp.isNight ? '#FDE047' : (disp.isForecastPreview ? '#402022' : '#402022')};">
                                                 ${disp.dateBadge}
                                             </span>
                                         </div>
@@ -1681,14 +1681,14 @@
                             <div>
                                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
                                     <div style="display:flex;align-items:center;gap:6px;">
-                                        <i class="fa-solid fa-calendar-check" style="color:#00774A;font-size:15px;"></i>
+                                        <i class="fa-solid fa-calendar-check" style="color:#FF6800;font-size:15px;"></i>
                                         <strong style="font-size:14px;color:#402022;">Agro-kalendar</strong>
                                     </div>
                                     <div style="display:flex;align-items:center;gap:4px;">
-                                        <button type="button" onclick="window.shiftAgroCalendarMonth(-1)" style="width:26px;height:26px;border-radius:8px;border:1px solid #E6F4EA;background:#fff;cursor:pointer;font-weight:900;">‹</button>
-                                        <select onchange="window.setAgroCalendarMonth(this.value)" style="padding:4px 8px;border-radius:8px;border:1px solid #00774A;background:#00774A;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">${monthOpts}</select>
-                                        <select onchange="window.setAgroCalendarYear(this.value)" style="padding:4px 8px;border-radius:8px;border:1px solid #E6F4EA;background:#fff;color:#402022;font-size:11px;font-weight:800;cursor:pointer;">${yearOpts}</select>
-                                        <button type="button" onclick="window.shiftAgroCalendarMonth(1)" style="width:26px;height:26px;border-radius:8px;border:1px solid #E6F4EA;background:#fff;cursor:pointer;font-weight:900;">›</button>
+                                        <button type="button" onclick="window.shiftAgroCalendarMonth(-1)" style="width:26px;height:26px;border-radius:8px;border:1px solid #FBF7F0;background:#fff;cursor:pointer;font-weight:900;">‹</button>
+                                        <select onchange="window.setAgroCalendarMonth(this.value)" style="padding:4px 8px;border-radius:8px;border:1px solid #FF6800;background:#FF6800;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">${monthOpts}</select>
+                                        <select onchange="window.setAgroCalendarYear(this.value)" style="padding:4px 8px;border-radius:8px;border:1px solid #FBF7F0;background:#fff;color:#402022;font-size:11px;font-weight:800;cursor:pointer;">${yearOpts}</select>
+                                        <button type="button" onclick="window.shiftAgroCalendarMonth(1)" style="width:26px;height:26px;border-radius:8px;border:1px solid #FBF7F0;background:#fff;cursor:pointer;font-weight:900;">›</button>
                                     </div>
                                 </div>
                                 <div class="bac-cal-grid">${calCellsHtml}</div>
@@ -1719,7 +1719,7 @@
                         <div style="display:flex;flex-direction:column;gap:12px;">
                             <div class="bac-card">
                                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-                                    <strong style="font-size:13.5px;color:#402022;">10 kunlik ob-havo <span style="font-size:10.5px;font-weight:700;color:#00774A;">(kunni bosing — tepada jonli ko‘rinadi)</span></strong>
+                                    <strong style="font-size:13.5px;color:#402022;">10 kunlik ob-havo <span style="font-size:10.5px;font-weight:700;color:#C24E00;">(kunni bosing — tepada jonli ko‘rinadi)</span></strong>
                                 </div>
                                 <div class="bac-10day-strip">${forecastStripHtml}</div>
                             </div>
@@ -1781,7 +1781,7 @@
             return `
                 <div style="background:#fff;border:1px solid #EADFCD;border-radius:20px;padding:26px;">
                     <div style="max-width:620px;margin:0 auto;text-align:center;">
-                        <span style="display:inline-flex;width:48px;height:48px;border-radius:16px;background:#E6F4EA;color:#00774A;align-items:center;justify-content:center;font-size:22px;margin-bottom:10px;">🌱</span>
+                        <span style="display:inline-flex;width:48px;height:48px;border-radius:16px;background:#FBF7F0;color:#C24E00;align-items:center;justify-content:center;font-size:22px;margin-bottom:10px;">🌱</span>
                         <h4 style="font-size:19px;font-weight:900;margin:0 0 6px;">Dalangizni qo‘shing va to‘liq agrotexnik rejani oling</h4>
                         <p style="font-size:13px;color:#746767;margin:0 0 18px;">O‘simlik turini, yetishtirish muhitini (Issiqxona yoki Ochiq dala) va ekilgan sanani tanlang — ekishdan hosil yig‘imigacha barcha ishlar avtomatik tuziladi.</p>
                         <button type="button" onclick="window.openAddFieldModal()" class="bac-btn-green" style="padding:12px 24px;font-size:14px;">+ Yangi dala qo‘shish</button>
@@ -1794,7 +1794,7 @@
             const c = CROP_MAP[f.cropId] || CROP_MAP.kuzgi_bugdoy;
             const isAct = f.id === activeField.id;
             return `
-                <button type="button" onclick="window.selectActiveFarmerField('${f.id}')" style="padding:7px 13px;border-radius:999px;font-size:11.5px;font-weight:800;cursor:pointer;border:1px solid ${isAct ? '#00774A' : '#EADFCD'};background:${isAct ? '#E6F4EA' : '#FFFFFF'};color:${isAct ? '#144835' : '#5A3E3F'};">
+                <button type="button" onclick="window.selectActiveFarmerField('${f.id}')" style="padding:7px 13px;border-radius:999px;font-size:11.5px;font-weight:800;cursor:pointer;border:1px solid ${isAct ? '#C24E00' : '#EADFCD'};background:${isAct ? '#FBF7F0' : '#FFFFFF'};color:${isAct ? '#402022' : '#5A3E3F'};">
                     ${f.env === 'Issiqxona' ? '🏠' : '🌾'} ${c.name} (${f.area} ga)
                 </button>
             `;
@@ -1812,24 +1812,24 @@
                 </div>
 
                 <!-- TEZKOR PARAMETRLAR PANELI: O'SIMLIK + MUHIT (ISSIQXONA / OCHIQ DALA) + EKILGAN SANA -->
-                <div style="background:#F4F9F4;border:1px solid #E6F4EA;border-radius:16px;padding:14px;margin-bottom:14px;">
+                <div style="background:#FBF7F0;border:1px solid #FBF7F0;border-radius:16px;padding:14px;margin-bottom:14px;">
                     <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(175px, 1fr));gap:10px;align-items:end;">
                         <div>
                             <label style="display:block;font-size:10.5px;font-weight:800;color:#746767;margin-bottom:4px;">O‘simlik turi</label>
-                            <select onchange="window.updateActiveFieldParam('cropId', this.value)" style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid #88D49E;background:#fff;font-size:12px;font-weight:800;color:#402022;">
+                            <select onchange="window.updateActiveFieldParam('cropId', this.value)" style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid #EADFCD;background:#fff;font-size:12px;font-weight:800;color:#402022;">
                                 ${cropOpts}
                             </select>
                         </div>
                         <div>
                             <label style="display:block;font-size:10.5px;font-weight:800;color:#746767;margin-bottom:4px;">Yetishtirish muhiti</label>
-                            <select onchange="window.updateActiveFieldParam('env', this.value)" style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid #88D49E;background:#fff;font-size:12px;font-weight:800;color:#00774A;">
+                            <select onchange="window.updateActiveFieldParam('env', this.value)" style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid #EADFCD;background:#fff;font-size:12px;font-weight:800;color:#C24E00;">
                                 <option value="Ochiq dala" ${currentEnv === 'Ochiq dala' ? 'selected' : ''}>🌾 Ochiq dala</option>
                                 <option value="Issiqxona" ${currentEnv === 'Issiqxona' ? 'selected' : ''}>🏠 Issiqxona</option>
                             </select>
                         </div>
                         <div>
                             <label style="display:block;font-size:10.5px;font-weight:800;color:#746767;margin-bottom:4px;">Ekilgan sana</label>
-                            <input type="date" value="${activeField.plantedDate}" onchange="window.updateActiveFieldParam('plantedDate', this.value)" style="width:100%;padding:7px 10px;border-radius:10px;border:1px solid #88D49E;background:#fff;font-size:12px;font-weight:800;color:#402022;">
+                            <input type="date" value="${activeField.plantedDate}" onchange="window.updateActiveFieldParam('plantedDate', this.value)" style="width:100%;padding:7px 10px;border-radius:10px;border:1px solid #EADFCD;background:#fff;font-size:12px;font-weight:800;color:#402022;">
                         </div>
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
                             <div style="font-size:11px;color:#5A3E3F;">
@@ -1843,7 +1843,7 @@
 
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
                     <strong style="font-size:14px;color:#402022;">To‘liq agrotexnik tadbirlar rejasi (${fieldEvents.length} bosqich)</strong>
-                    <span style="font-size:11px;font-weight:700;color:#00774A;">Batafsil ko‘rish uchun tadbir ustiga bosing ↗</span>
+                    <span style="font-size:11px;font-weight:700;color:#C24E00;">Batafsil ko‘rish uchun tadbir ustiga bosing ↗</span>
                 </div>
 
                 <div style="display:flex;flex-direction:column;gap:9px;">
@@ -1854,7 +1854,7 @@
                                 <img src="${ev.rowPhoto}" alt="${ev.stageName}" class="bac-task-thumb" onerror="this.src='${PHOTOS.planting}'">
                                 <div style="min-width:0;flex:1;">
                                     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px;">
-                                        <span style="font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:#E6F4EA;color:#144835;">${idx + 1}-bosqich • ${ev.dateStr}</span>
+                                        <span style="font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:#FBF7F0;color:#402022;">${idx + 1}-bosqich • ${ev.dateStr}</span>
                                         <span style="font-size:10.5px;font-weight:700;color:#746767;">${ev.dayBadge}</span>
                                     </div>
                                     <div style="font-size:13.5px;font-weight:900;color:#402022;${ev.isDone ? 'text-decoration:line-through;opacity:0.65;' : ''}">${ev.title}</div>
@@ -1890,7 +1890,7 @@
 
         const stepsHtml = (ev.detailSteps || []).map((st, idx) => `
             <div style="display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border-radius:12px;background:#FBF7F0;border:1px solid #EADFCD;">
-                <span style="width:22px;height:22px;border-radius:50%;background:#00774A;color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${idx + 1}</span>
+                <span style="width:22px;height:22px;border-radius:50%;background:#FF6800;color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${idx + 1}</span>
                 <span style="font-size:12.5px;color:#402022;line-height:1.45;">${st}</span>
             </div>
         `).join('');
@@ -1903,7 +1903,7 @@
                     <button type="button" onclick="document.getElementById('agroTaskDetailModal').style.display='none'" style="position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:12px;border:none;background:rgba(255,255,255,0.92);font-weight:900;cursor:pointer;">✕</button>
                     <div style="position:absolute;bottom:14px;left:18px;right:18px;color:#FFFFFF;">
                         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
-                            <span style="background:#00774A;color:#fff;font-size:10.5px;font-weight:800;padding:2px 9px;border-radius:999px;">${ev.cropName} • ${ev.envMode}</span>
+                            <span style="background:#FF6800;color:#fff;font-size:10.5px;font-weight:800;padding:2px 9px;border-radius:999px;">${ev.cropName} • ${ev.envMode}</span>
                             <span style="background:rgba(255,255,255,0.22);color:#fff;font-size:10.5px;font-weight:800;padding:2px 9px;border-radius:999px;">📅 ${ev.dateStr} (${ev.dayBadge})</span>
                         </div>
                         <h3 style="font-size:17px;font-weight:900;margin:0;line-height:1.25;">${ev.title}</h3>
@@ -1912,12 +1912,12 @@
 
                 <div style="padding:18px;display:flex;flex-direction:column;gap:12px;max-height:68vh;overflow-y:auto;">
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                        <div style="padding:10px 12px;border-radius:14px;background:#E6F4EA;border:1px solid #88D49E;">
-                            <div style="font-size:10.5px;font-weight:800;color:#144835;margin-bottom:3px;">🧪 O‘g‘it / Preparat me’yori</div>
+                        <div style="padding:10px 12px;border-radius:14px;background:#FBF7F0;border:1px solid #EADFCD;">
+                            <div style="font-size:10.5px;font-weight:800;color:#402022;margin-bottom:3px;">🧪 O‘g‘it / Preparat me’yori</div>
                             <div style="font-size:12px;font-weight:800;color:#402022;">${ev.fertNorm}</div>
                         </div>
                         <div style="padding:10px 12px;border-radius:14px;background:#E3F4F6;border:1px solid #B6E4E5;">
-                            <div style="font-size:10.5px;font-weight:800;color:#144835;margin-bottom:3px;">💧 Sug‘orish va iqlim talabi</div>
+                            <div style="font-size:10.5px;font-weight:800;color:#402022;margin-bottom:3px;">💧 Sug‘orish va iqlim talabi</div>
                             <div style="font-size:12px;font-weight:700;color:#402022;">${ev.irrigationAdvice}</div>
                         </div>
                     </div>
@@ -1970,7 +1970,7 @@
                 <form onsubmit="window.submitFarmerFieldForm(event)" style="display:flex;flex-direction:column;gap:12px;font-size:12.5px;">
                     <div>
                         <label style="display:block;font-weight:800;color:#5A3E3F;margin-bottom:4px;">1. Yetishtirish muhitini tanlang</label>
-                        <select id="fieldEnvInput" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid #88D49E;background:#E6F4EA;font-weight:800;color:#144835;">
+                        <select id="fieldEnvInput" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid #EADFCD;background:#FBF7F0;font-weight:800;color:#402022;">
                             <option value="Ochiq dala">🌾 Ochiq dala</option>
                             <option value="Issiqxona">🏠 Issiqxona</option>
                         </select>

@@ -22,20 +22,15 @@ let smetaCartRows = []; // { id, matchedId, name, group, note, calculatedAmount,
 // 1. YANGI YASHIL DIZAYN USLUBLARI (Tiniq fon + Shaffof oq kartalar)
 // =========================================================================
 function injectAiScannerGreenThemeStyles() {
-  const existing = document.getElementById('bogbonAiScannerGreenTheme');
+  const existing = document.getElementById('bogbonAiScannerTheme');
   if (existing) existing.remove();
 
   const style = document.createElement('style');
-  style.id = 'bogbonAiScannerGreenTheme';
+  style.id = 'bogbonAiScannerTheme';
   style.textContent = `
     #scannerModal .bogbon-ai-themed-shell {
-      background-image:
-        linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.34) 55%, rgba(244,251,244,0.45) 100%),
-        url('/images/ai%20skaner%20backend.png') !important;
-      background-size: cover !important;
-      background-position: center bottom !important;
-      background-repeat: no-repeat !important;
-      border: 1.5px solid #88D49E !important;
+      background: #FBF7F0 !important;
+      border: 1.5px solid #EADFCD !important;
       box-shadow: 0 24px 60px rgba(64, 32, 34, 0.30) !important;
     }
 
@@ -43,8 +38,8 @@ function injectAiScannerGreenThemeStyles() {
       background: rgba(255, 255, 255, 0.93) !important;
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
-      border: 1px solid #88D49E !important;
-      box-shadow: 0 4px 16px rgba(0, 119, 74, 0.08);
+      border: 1px solid #EADFCD !important;
+      box-shadow: 0 4px 16px rgba(255, 104, 0, 0.08);
     }
 
     #scannerModal .bogbon-ai-step-badge {
@@ -55,33 +50,33 @@ function injectAiScannerGreenThemeStyles() {
       height: 24px;
       padding: 0 6px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #00774A 0%, #00774A 100%);
+      background: #FF6800;
       color: #FFFFFF;
       font-size: 11px;
       font-weight: 900;
-      box-shadow: 0 2px 6px rgba(0, 119, 74, 0.25);
+      box-shadow: 0 2px 6px rgba(255, 104, 0, 0.25);
       flex-shrink: 0;
     }
 
     #scannerModal .bogbon-ai-primary-btn {
-      background: linear-gradient(90deg, #88D49E 0%, #00774A 45%, #00774A 100%) !important;
+      background: #FF6800 !important;
       color: #FFFFFF !important;
-      border: 1px solid #88D49E !important;
-      box-shadow: 0 8px 22px rgba(0, 119, 74, 0.34) !important;
+      border: 1px solid #EADFCD !important;
+      box-shadow: 0 8px 22px rgba(255, 104, 0, 0.34) !important;
       transition: all 0.2s ease !important;
     }
     #scannerModal .bogbon-ai-primary-btn:hover {
       transform: translateY(-1px);
-      box-shadow: 0 10px 26px rgba(0, 119, 74, 0.44) !important;
+      box-shadow: 0 10px 26px rgba(255, 104, 0, 0.44) !important;
       filter: brightness(1.03);
     }
 
     #scannerModal .bogbon-ai-cam-btn {
-      background: linear-gradient(180deg, #144835 0%, #052E16 100%) !important;
+      background: #FF6800 !important;
       color: #FFFFFF !important;
-      border: 1px solid #00774A !important;
+      border: 1px solid #FF6800 !important;
       border-radius: 999px !important;
-      box-shadow: 0 4px 12px rgba(5, 46, 22, 0.24) !important;
+      box-shadow: 0 4px 12px rgba(64, 32, 34, 0.24) !important;
     }
     #scannerModal .bogbon-ai-cam-btn:hover {
       filter: brightness(1.08);
@@ -90,33 +85,33 @@ function injectAiScannerGreenThemeStyles() {
 
     #scannerModal .bogbon-ai-file-btn {
       background: #FFFFFF !important;
-      color: #144835 !important;
-      border: 1.5px solid #88D49E !important;
+      color: #402022 !important;
+      border: 1.5px solid #EADFCD !important;
       border-radius: 999px !important;
-      box-shadow: 0 3px 10px rgba(0, 119, 74, 0.10) !important;
+      box-shadow: 0 3px 10px rgba(255, 104, 0, 0.10) !important;
     }
     #scannerModal .bogbon-ai-file-btn:hover {
-      background: #E6F4EA !important;
+      background: #FBF7F0 !important;
       transform: translateY(-1px);
     }
 
     #scannerModal .bogbon-ai-tab-active {
-      background: linear-gradient(90deg, #00774A 0%, #00774A 100%) !important;
+      background: #FF6800 !important;
       color: #FFFFFF !important;
-      border-color: #00774A !important;
-      box-shadow: 0 4px 12px rgba(0, 119, 74, 0.25) !important;
+      border-color: #FF6800 !important;
+      box-shadow: 0 4px 12px rgba(255, 104, 0, 0.25) !important;
     }
     #scannerModal .bogbon-ai-tab-inactive {
-      background: rgba(240, 253, 244, 0.94) !important;
-      color: #144835 !important;
-      border-color: #88D49E !important;
+      background: rgba(251, 247, 240, 0.94) !important;
+      color: #402022 !important;
+      border-color: #EADFCD !important;
     }
 
     #scannerModal input:focus,
     #scannerModal select:focus,
     #scannerModal textarea:focus {
-      border-color: #00774A !important;
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.16) !important;
+      border-color: #FF6800 !important;
+      box-shadow: 0 0 0 3px rgba(255, 104, 0, 0.16) !important;
     }
 
     #aiDiagnosisOutput > div,
@@ -124,14 +119,14 @@ function injectAiScannerGreenThemeStyles() {
     #aiDiagnosisOutput [class*="border-orange"],
     #aiDiagnosisOutput [class*="border-[#"] {
       background-color: rgba(255, 255, 255, 0.94) !important;
-      border-color: #88D49E !important;
+      border-color: #EADFCD !important;
     }
     #aiDiagnosisOutput [class*="bg-orange-50"],
     #aiDiagnosisOutput [class*="bg-[#FFF"],
     #aiDiagnosisOutput [class*="bg-[#FBF"] {
-      background-color: #E6F4EA !important;
-      color: #144835 !important;
-      border-color: #88D49E !important;
+      background-color: #FBF7F0 !important;
+      color: #402022 !important;
+      border-color: #EADFCD !important;
     }
   `;
   document.head.appendChild(style);
@@ -143,18 +138,18 @@ function getHeaderBogbonLogoClone() {
     const logoImg = headerEl.querySelector('img[alt*="Bog" i], img[src*="logo" i], a[href="/"] img, a[href="#"] img');
     if (logoImg && logoImg.src) {
       return `
-        <div class="inline-flex items-center gap-2.5 bg-white/95 px-3.5 py-1.5 rounded-full border border-[#88D49E] shadow-xs">
+        <div class="inline-flex items-center gap-2.5 bg-white/95 px-3.5 py-1.5 rounded-full border border-[#EADFCD] shadow-xs">
           <img src="${logoImg.src}" alt="Bog'Bon Agromarket" style="height:28px;width:auto;object-fit:contain;">
         </div>
       `;
     }
   }
   return `
-    <div class="inline-flex items-center gap-2 bg-white/95 px-3.5 py-1.5 rounded-full border border-[#88D49E] shadow-xs">
-      <span style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#FF6800 0%,#00774A 100%);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;">B</span>
+    <div class="inline-flex items-center gap-2 bg-white/95 px-3.5 py-1.5 rounded-full border border-[#EADFCD] shadow-xs">
+      <span style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#FF6800 0%,#C24E00 100%);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;">B</span>
       <span style="line-height:1.05;">
-        <span style="display:block;font-size:12px;font-weight:900;color:#144835;letter-spacing:0.3px;">BOG‘BON</span>
-        <span style="display:block;font-size:8.5px;font-weight:800;color:#00774A;letter-spacing:0.8px;">AGROMARKET</span>
+        <span style="display:block;font-size:12px;font-weight:900;color:#402022;letter-spacing:0.3px;">BOG‘BON</span>
+        <span style="display:block;font-size:8.5px;font-weight:800;color:#C24E00;letter-spacing:0.8px;">AGROMARKET</span>
       </span>
     </div>
   `;
@@ -183,7 +178,7 @@ function applyAiScannerVisualOverhaul() {
       if (oldRobotIcon) {
         const iconWrap = oldRobotIcon.closest('span, div') || oldRobotIcon;
         iconWrap.innerHTML = `
-          <span style="width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#E6F4EA 0%,#88D49E 100%);border:1px solid #88D49E;display:inline-flex;align-items:center;justify-content:center;color:#00774A;font-size:20px;box-shadow:0 2px 8px rgba(0, 119, 74,0.14);">
+          <span style="width:42px;height:42px;border-radius:14px;background:#FFF1DE;border:1px solid #EADFCD;display:inline-flex;align-items:center;justify-content:center;color:#C24E00;font-size:20px;box-shadow:0 2px 8px rgba(255, 104, 0,0.14);">
             <i class="fa-solid fa-wheat-awn"></i>
           </span>
         `;
@@ -198,16 +193,16 @@ function applyAiScannerVisualOverhaul() {
       (nameInput || phoneInput).closest('.rounded-2xl, .rounded-xl');
     if (clientCard && clientCard !== shell) {
       clientCard.classList.add('bogbon-ai-glass-card');
-      clientCard.style.backgroundColor = 'rgba(240, 253, 244, 0.92)';
-      clientCard.style.borderColor = '#88D49E';
+      clientCard.style.backgroundColor = 'rgba(251, 247, 240, 0.92)';
+      clientCard.style.borderColor = '#EADFCD';
     }
     modal.querySelectorAll('label').forEach((lbl) => {
       const txt = lbl.textContent || '';
       if (txt.includes('Ismingiz') && !lbl.querySelector('.fa-user')) {
-        lbl.innerHTML = `<i class="fa-solid fa-user text-[#00774A] mr-1"></i> ${lbl.innerHTML}`;
+        lbl.innerHTML = `<i class="fa-solid fa-user text-[#FF6800] mr-1"></i> ${lbl.innerHTML}`;
       }
       if (txt.includes('Telefon raqamingiz') && !lbl.querySelector('.fa-phone')) {
-        lbl.innerHTML = `<i class="fa-solid fa-phone text-[#00774A] mr-1"></i> ${lbl.innerHTML}`;
+        lbl.innerHTML = `<i class="fa-solid fa-phone text-[#FF6800] mr-1"></i> ${lbl.innerHTML}`;
       }
     });
   }
@@ -226,8 +221,8 @@ function applyAiScannerVisualOverhaul() {
     document.getElementById('leafDropZone') ||
     modal.querySelector('[class*="border-dashed"]');
   if (dropZone) {
-    dropZone.style.borderColor = '#88D49E';
-    dropZone.style.backgroundColor = 'rgba(240, 253, 244, 0.72)';
+    dropZone.style.borderColor = '#EADFCD';
+    dropZone.style.backgroundColor = 'rgba(251, 247, 240, 0.72)';
     const outerUploadCard = dropZone.parentElement;
     if (outerUploadCard && outerUploadCard !== shell) {
       outerUploadCard.classList.add('bogbon-ai-glass-card', 'rounded-2xl', 'p-3.5', 'sm:p-4');
@@ -241,9 +236,9 @@ function applyAiScannerVisualOverhaul() {
 
     const countBadge = document.getElementById('leafImageCount') || document.getElementById('leafCountBadge');
     if (countBadge) {
-      countBadge.style.background = '#E6F4EA';
-      countBadge.style.color = '#00774A';
-      countBadge.style.border = '1px solid #88D49E';
+      countBadge.style.background = '#FBF7F0';
+      countBadge.style.color = '#C24E00';
+      countBadge.style.border = '1px solid #EADFCD';
     }
   }
 
@@ -280,10 +275,10 @@ function applyAiScannerVisualOverhaul() {
   if (footerNote) {
     const box = footerNote.closest('.rounded-xl, .rounded-2xl, div');
     if (box && box !== shell) {
-      box.style.background = 'rgba(240, 253, 244, 0.92)';
-      box.style.borderColor = '#88D49E';
-      box.style.color = '#144835';
-      box.querySelectorAll('i, svg').forEach((ic) => (ic.style.color = '#00774A'));
+      box.style.background = 'rgba(251, 247, 240, 0.92)';
+      box.style.borderColor = '#EADFCD';
+      box.style.color = '#402022';
+      box.querySelectorAll('i, svg').forEach((ic) => (ic.style.color = '#C24E00'));
     }
   }
 }
@@ -336,30 +331,30 @@ function ensureScannerAgronomyInputs() {
 
   panel.innerHTML = `
     <div class="flex items-center justify-between gap-2">
-      <span class="text-xs font-black uppercase tracking-wider text-[#144835] flex items-center gap-1.5">
-        <i class="fa-solid fa-seedling text-[#00774A] text-sm"></i>
+      <span class="text-xs font-black uppercase tracking-wider text-[#402022] flex items-center gap-1.5">
+        <i class="fa-solid fa-seedling text-[#FF6800] text-sm"></i>
         <span>Maydon va sharoit ma’lumotlari</span>
       </span>
-      <span id="aiAreaSqmPreview" class="px-2.5 py-0.5 rounded-full bg-[#E6F4EA] border border-[#88D49E] text-[11px] font-black text-[#00774A]">
+      <span id="aiAreaSqmPreview" class="px-2.5 py-0.5 rounded-full bg-[#FBF7F0] border border-[#EADFCD] text-[11px] font-black text-[#C24E00]">
         100 m²
       </span>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
       <div>
-        <label for="aiPlantNameInput" class="block text-[11px] font-extrabold text-[#144835] mb-1">
+        <label for="aiPlantNameInput" class="block text-[11px] font-extrabold text-[#402022] mb-1">
 1. O‘simlik nomi
         </label>
         <input type="text" id="aiPlantNameInput" placeholder="Masalan: Pomidor, Bodring, Olma..."
-               class="w-full px-3 py-2 rounded-xl bg-white border border-[#88D49E] text-xs font-semibold text-[#402022] outline-none">
+               class="w-full px-3 py-2 rounded-xl bg-white border border-[#EADFCD] text-xs font-semibold text-[#402022] outline-none">
       </div>
 
       <div>
-        <label for="aiConditionSelect" class="block text-[11px] font-extrabold text-[#144835] mb-1">
+        <label for="aiConditionSelect" class="block text-[11px] font-extrabold text-[#402022] mb-1">
 2. Sharoit
         </label>
         <select id="aiConditionSelect"
-                class="w-full px-3 py-2 rounded-xl bg-white border border-[#88D49E] text-xs font-bold text-[#402022] outline-none">
+                class="w-full px-3 py-2 rounded-xl bg-white border border-[#EADFCD] text-xs font-bold text-[#402022] outline-none">
           <option value="issiqxona" selected>Issiqxona</option>
           <option value="dala">Dala (ochiq maydon)</option>
           <option value="uy">Uy / Tomorqa / Dibek</option>
@@ -367,14 +362,14 @@ function ensureScannerAgronomyInputs() {
       </div>
 
       <div>
-        <label for="aiAreaValueInput" class="block text-[11px] font-extrabold text-[#144835] mb-1">
+        <label for="aiAreaValueInput" class="block text-[11px] font-extrabold text-[#402022] mb-1">
 3. Maydon (qo‘lda yozing)
         </label>
         <div class="flex items-center gap-1.5">
           <input type="number" id="aiAreaValueInput" min="0.1" step="any" value="100" placeholder="Maydon"
-                 class="w-full px-2.5 py-2 rounded-xl bg-white border border-[#88D49E] text-xs font-extrabold text-[#402022] outline-none">
+                 class="w-full px-2.5 py-2 rounded-xl bg-white border border-[#EADFCD] text-xs font-extrabold text-[#402022] outline-none">
           <select id="aiAreaUnitSelect"
-                  class="px-2 py-2 rounded-xl bg-white border border-[#88D49E] text-xs font-extrabold text-[#402022] outline-none">
+                  class="px-2 py-2 rounded-xl bg-white border border-[#EADFCD] text-xs font-extrabold text-[#402022] outline-none">
             <option value="m2" selected>m²</option>
             <option value="sotix">sotix</option>
             <option value="gektar">ga</option>
@@ -642,9 +637,9 @@ function renderUploadedLeafPreviews() {
   grid.innerHTML = uploadedLeafImages
     .map(
       (item, idx) => `
-      <div class="relative rounded-xl overflow-hidden border-2 border-[#00774A] bg-slate-100 aspect-square shadow-sm">
+      <div class="relative rounded-xl overflow-hidden border-2 border-[#FF6800] bg-slate-100 aspect-square shadow-sm">
         <img src="${item.base64}" alt="Rasm ${idx + 1}" class="w-full h-full object-cover">
-        <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-md bg-[#144835]/85 text-white text-[10px] font-extrabold">${idx + 1}</span>
+        <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-md bg-[#402022]/85 text-white text-[10px] font-extrabold">${idx + 1}</span>
         <button type="button" onclick="event.stopPropagation(); removeLeafImage(${idx})"
                 class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-black flex items-center justify-center shadow">
           ×
@@ -786,18 +781,18 @@ function buildProductThumbHtml(imageUrl, productName) {
   const safeName = escapeScannerHtml(productName || 'Preparat');
   if (imageUrl) {
     return `
-      <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#E6F4EA] border border-[#88D49E] p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-2xs">
+      <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#FBF7F0] border border-[#EADFCD] p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-2xs">
         <img src="${escapeScannerHtml(imageUrl)}" alt="${safeName}"
              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
              class="w-full h-full object-contain rounded-xl">
-        <div style="display:none;" class="w-full h-full items-center justify-center text-[#00774A] text-xl">
+        <div style="display:none;" class="w-full h-full items-center justify-center text-[#C24E00] text-xl">
           <i class="fa-solid fa-flask-vial"></i>
         </div>
       </div>
     `;
   }
   return `
-    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#E6F4EA] border border-[#88D49E] flex items-center justify-center shrink-0 text-[#00774A] text-2xl shadow-2xs">
+    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#FBF7F0] border border-[#EADFCD] flex items-center justify-center shrink-0 text-[#C24E00] text-2xl shadow-2xs">
       <i class="fa-solid fa-flask-vial"></i>
     </div>
   `;
@@ -1279,7 +1274,7 @@ function cleanDiagnosisHeaderAndInjectImages(data, containerEl) {
       if (cardBox && !cardBox.dataset.bogbonImgInjected) {
         cardBox.dataset.bogbonImgInjected = '1';
         cardBox.style.background = 'rgba(255, 255, 255, 0.96)';
-        cardBox.style.borderColor = '#88D49E';
+        cardBox.style.borderColor = '#EADFCD';
 
         const oldInner = cardBox.innerHTML;
         cardBox.innerHTML = `
@@ -1308,19 +1303,19 @@ function enhanceDiagnosisWithQuantities(data, containerEl) {
     const banner = document.createElement('div');
     banner.id = 'aiPlotSummaryBanner';
     banner.className =
-      'mb-3 p-3 rounded-2xl bg-[#E6F4EA] border border-[#88D49E] flex flex-wrap items-center justify-between gap-2 text-xs';
+      'mb-3 p-3 rounded-2xl bg-[#FBF7F0] border border-[#EADFCD] flex flex-wrap items-center justify-between gap-2 text-xs';
 
     const sqmTxt = Number.isInteger(info.areaSqm)
       ? info.areaSqm.toLocaleString('uz-UZ')
       : info.areaSqm.toLocaleString('uz-UZ', { maximumFractionDigits: 1 });
 
     banner.innerHTML = `
-      <div class="flex flex-wrap items-center gap-2 font-bold text-[#144835]">
-        <span><i class="fa-solid fa-leaf text-[#00774A]"></i> O‘simlik: <strong>${escapeScannerHtml(info.plantName || data?.crop || 'Rasmdan aniqlandi')}</strong></span>
+      <div class="flex flex-wrap items-center gap-2 font-bold text-[#402022]">
+        <span><i class="fa-solid fa-leaf text-[#FF6800]"></i> O‘simlik: <strong>${escapeScannerHtml(info.plantName || data?.crop || 'Rasmdan aniqlandi')}</strong></span>
         <span>•</span>
-        <span><i class="fa-solid fa-house-chimney-window text-[#00774A]"></i> Sharoit: <strong>${escapeScannerHtml(info.conditionLabel)}</strong></span>
+        <span><i class="fa-solid fa-house-chimney-window text-[#FF6800]"></i> Sharoit: <strong>${escapeScannerHtml(info.conditionLabel)}</strong></span>
         <span>•</span>
-        <span><i class="fa-solid fa-ruler-combined text-[#00774A]"></i> Maydon: <strong>${escapeScannerHtml(String(info.areaValue))} ${escapeScannerHtml(info.areaUnit)} (${sqmTxt} m²)</strong></span>
+        <span><i class="fa-solid fa-ruler-combined text-[#FF6800]"></i> Maydon: <strong>${escapeScannerHtml(String(info.areaValue))} ${escapeScannerHtml(info.areaUnit)} (${sqmTxt} m²)</strong></span>
       </div>
     `;
     containerEl.prepend(banner);
@@ -1363,8 +1358,8 @@ function enhanceDiagnosisWithQuantities(data, containerEl) {
   listBox.className = 'mt-3 space-y-2.5';
 
   listBox.innerHTML = `
-    <div class="text-xs font-black uppercase tracking-wider text-[#144835] flex items-center gap-1.5">
-      <i class="fa-solid fa-calculator text-[#00774A]"></i>
+    <div class="text-xs font-black uppercase tracking-wider text-[#402022] flex items-center gap-1.5">
+      <i class="fa-solid fa-calculator text-[#FF6800]"></i>
       <span>Maydon uchun hisoblangan miqdor va savat</span>
     </div>
   `;
@@ -1372,7 +1367,7 @@ function enhanceDiagnosisWithQuantities(data, containerEl) {
   smetaCartRows.forEach((row) => {
     const card = document.createElement('div');
     card.className =
-      'p-3 rounded-2xl bg-white/95 border border-[#88D49E] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs';
+      'p-3 rounded-2xl bg-white/95 border border-[#EADFCD] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs';
 
     const updatePriceText = () => {
       const priceEl = card.querySelector('.ai-row-price');
@@ -1380,7 +1375,7 @@ function enhanceDiagnosisWithQuantities(data, containerEl) {
       const lineSum = (row.priceNum || 0) * row.qty;
       priceEl.innerHTML =
         lineSum > 0
-          ? `Narx: <strong class="text-[#00774A]">${lineSum.toLocaleString('uz-UZ')} so‘m</strong> (${row.priceNum.toLocaleString('uz-UZ')} so‘m / ${escapeScannerHtml(row.unit)})`
+          ? `Narx: <strong class="text-[#C24E00]">${lineSum.toLocaleString('uz-UZ')} so‘m</strong> (${row.priceNum.toLocaleString('uz-UZ')} so‘m / ${escapeScannerHtml(row.unit)})`
           : 'Narx: menejer bilan kelishiladi';
     };
 
@@ -1390,7 +1385,7 @@ function enhanceDiagnosisWithQuantities(data, containerEl) {
         <div class="space-y-1 min-w-0 flex-1">
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs sm:text-sm font-black text-[#402022]">${escapeScannerHtml(row.name)}</span>
-            <span class="px-2 py-0.5 rounded-full bg-[#E6F4EA] text-[#00774A] text-[11px] font-black">
+            <span class="px-2 py-0.5 rounded-full bg-[#FBF7F0] text-[#C24E00] text-[11px] font-black">
               Kerak: ${escapeScannerHtml(row.calculatedAmount)}
             </span>
             ${row.waterVolume ? `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-extrabold">${escapeScannerHtml(row.waterVolume)}</span>` : ''}
@@ -1401,14 +1396,14 @@ function enhanceDiagnosisWithQuantities(data, containerEl) {
       </div>
 
       <div class="flex items-center justify-end gap-2 shrink-0">
-        <div class="flex items-center bg-[#E6F4EA] rounded-full border border-[#88D49E] px-1 py-0.5">
-          <button type="button" class="ai-qty-minus w-7 h-7 rounded-full hover:bg-[#E6F4EA] text-[#144835] font-black text-sm">−</button>
-          <span class="ai-qty-val px-2.5 text-xs font-black text-[#144835] min-w-[24px] text-center">${row.qty}</span>
-          <button type="button" class="ai-qty-plus w-7 h-7 rounded-full hover:bg-[#E6F4EA] text-[#144835] font-black text-sm">+</button>
+        <div class="flex items-center bg-[#FBF7F0] rounded-full border border-[#EADFCD] px-1 py-0.5">
+          <button type="button" class="ai-qty-minus w-7 h-7 rounded-full hover:bg-[#FBF7F0] text-[#402022] font-black text-sm">−</button>
+          <span class="ai-qty-val px-2.5 text-xs font-black text-[#402022] min-w-[24px] text-center">${row.qty}</span>
+          <button type="button" class="ai-qty-plus w-7 h-7 rounded-full hover:bg-[#FBF7F0] text-[#402022] font-black text-sm">+</button>
         </div>
 
         <button type="button" class="ai-add-cart-btn bogbon-ai-cam-btn px-3.5 py-2 text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer">
-          <i class="fa-solid fa-cart-plus text-[#88D49E]"></i>
+          <i class="fa-solid fa-cart-plus text-[#FF6800]"></i>
           <span>Savatga</span>
         </button>
       </div>
@@ -1441,7 +1436,7 @@ function enhanceDiagnosisWithQuantities(data, containerEl) {
       e.preventDefault();
       e.stopPropagation();
       addSingleRowToMainCart(row, row.qty);
-      addBtn.innerHTML = '<i class="fa-solid fa-check text-[#88D49E]"></i> <span>Qo‘shildi</span>';
+      addBtn.innerHTML = '<i class="fa-solid fa-check text-[#FF6800]"></i> <span>Qo‘shildi</span>';
       if (typeof window.showToast === 'function') {
         window.showToast(`"${row.name}" (${row.qty} dona) katalog savatiga qo‘shildi`);
       }
@@ -1457,8 +1452,8 @@ function enhanceDiagnosisWithQuantities(data, containerEl) {
     ? 'Mahsulotlar katalog savatiga o‘tadi va zayafka oynasi ochiladi'
     : 'Mahsulotlar savatga saqlanadi va zayafka Telegramga yuboriladi';
   orderWrap.innerHTML = `
-    <span class="text-[11px] font-bold text-[#144835] bg-white/90 px-3 py-1.5 rounded-full border border-[#88D49E]">
-      <i class="fa-solid fa-cart-arrow-down text-[#00774A] mr-1"></i>
+    <span class="text-[11px] font-bold text-[#402022] bg-white/90 px-3 py-1.5 rounded-full border border-[#EADFCD]">
+      <i class="fa-solid fa-cart-arrow-down text-[#FF6800] mr-1"></i>
       ${orderHintText}
     </span>
     <button type="button" id="aiSendOrderTelegramBtn"
@@ -1548,8 +1543,8 @@ async function analyzePlantAI() {
   if (output) {
     output.classList.remove('hidden');
     output.innerHTML = `
-      <div class="flex items-center justify-center gap-2 py-6 text-[#144835] font-bold bg-white/95 rounded-2xl border border-[#88D49E]">
-        <i class="fa-solid fa-microscope fa-bounce text-[#00774A] text-lg"></i>
+      <div class="flex items-center justify-center gap-2 py-6 text-[#402022] font-bold bg-white/95 rounded-2xl border border-[#EADFCD]">
+        <i class="fa-solid fa-microscope fa-bounce text-[#FF6800] text-lg"></i>
         <span>${uploadedLeafImages.length} ta rasm va ${plotInfo.areaSqm} m² maydon asosida AI Agronom hisoblamoqda...</span>
       </div>
     `;
