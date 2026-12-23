@@ -114,8 +114,8 @@
       document.head.appendChild(style);
     }
 
-    const primary = sanitizeHex(theme.primaryColor, "#15803D");
-    const secondary = sanitizeHex(theme.secondaryColor, "#0284C7");
+    const primary = sanitizeHex(theme.primaryColor, "#00774A");
+    const secondary = sanitizeHex(theme.secondaryColor, "#004762");
     const radius = Math.min(Math.max(Number(theme.borderRadius ?? 16), 0), 32);
     const font = String(theme.fontFamily || "Inter, system-ui, sans-serif").replace(/[<>"`;]/g, "");
 
@@ -125,7 +125,7 @@
         --cms-secondary: ${secondary};
         --cms-radius: ${radius}px;
         font-family: ${font};
-        color: #0f172a;
+        color: #402022;
         background: #ffffff;
       }
       #${ROOT_CONTAINER_ID} * { box-sizing: border-box; }
@@ -145,22 +145,22 @@
       }
       #${ROOT_CONTAINER_ID} .card-clean-white {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        border: 1px solid #EADFCD;
+        box-shadow: 0 4px 16px rgba(64, 32, 34, 0.04);
       }
       #${ROOT_CONTAINER_ID} .card-glass-blue {
         background: rgba(255, 255, 255, 0.88);
-        border: 1px solid #bae6fd;
-        box-shadow: 0 8px 24px rgba(2, 132, 199, 0.07);
+        border: 1px solid #B6E4E5;
+        box-shadow: 0 8px 24px rgba(0, 71, 98, 0.07);
       }
       #${ROOT_CONTAINER_ID} .card-soft-emerald {
         background: #ffffff;
-        border: 1px solid #bbf7d0;
+        border: 1px solid #88D49E;
         box-shadow: 0 6px 20px rgba(21, 128, 61, 0.06);
       }
       #${ROOT_CONTAINER_ID} .card-bordered {
         background: #ffffff;
-        border: 1.5px solid #cbd5e1;
+        border: 1.5px solid #EADFCD;
       }
       #${ROOT_CONTAINER_ID} .cms-pill {
         display: inline-flex;
@@ -216,7 +216,7 @@
         gap: 8px;
         padding: 11px 20px;
         border-radius: calc(var(--cms-radius) * 0.7);
-        border: 1.5px solid #cbd5e1;
+        border: 1.5px solid #EADFCD;
         background: #ffffff;
         font-size: 14px;
         font-weight: 700;
@@ -263,8 +263,8 @@
         height: 330px;
         object-fit: cover;
         border-radius: var(--cms-radius);
-        border: 1px solid #e2e8f0;
-        box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+        border: 1px solid #EADFCD;
+        box-shadow: 0 16px 36px rgba(64, 32, 34, 0.08);
         display: block;
       }
       #${ROOT_CONTAINER_ID} .cms-grid-3 {
@@ -287,7 +287,7 @@
         margin: 0;
         font-size: 13.5px;
         line-height: 1.55;
-        color: #475569;
+        color: #746767;
       }
       #${ROOT_CONTAINER_ID} .cms-cat-grid { display: grid; gap: 16px; }
       #${ROOT_CONTAINER_ID} .cms-cat-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
@@ -302,7 +302,7 @@
         gap: 12px;
       }
       #${ROOT_CONTAINER_ID} .cms-cat-card h3 { margin: 0; font-size: 15.5px; font-weight: 700; }
-      #${ROOT_CONTAINER_ID} .cms-cat-card p { margin: 4px 0 8px; font-size: 12.5px; color: #64748b; }
+      #${ROOT_CONTAINER_ID} .cms-cat-card p { margin: 4px 0 8px; font-size: 12.5px; color: #746767; }
       #${ROOT_CONTAINER_ID} .cms-prod-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -316,7 +316,7 @@
       #${ROOT_CONTAINER_ID} .cms-prod-thumb {
         position: relative;
         height: 165px;
-        background: #f8fafc;
+        background: #FBF7F0;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -367,7 +367,7 @@
       #${ROOT_CONTAINER_ID} .cms-c-card { padding: 24px; }
       #${ROOT_CONTAINER_ID} .cms-c-input {
         width: 100%;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #EADFCD;
         border-radius: 9px;
         padding: 10px 12px;
         font-size: 13.5px;
@@ -404,8 +404,8 @@
     const c = sec.content || {};
     const d = sec.design || {};
     const bg = sanitizeHex(d.backgroundColor, "#FFFFFF");
-    const fg = sanitizeHex(d.textColor, "#0F172A");
-    const accent = sanitizeHex(d.accentColor, sanitizeHex(theme.primaryColor, "#15803D"));
+    const fg = sanitizeHex(d.textColor, "#402022");
+    const accent = sanitizeHex(d.accentColor, sanitizeHex(theme.primaryColor, "#00774A"));
     const pt = Math.min(Math.max(Number(d.paddingTop ?? 48), 0), 140);
     const pb = Math.min(Math.max(Number(d.paddingBottom ?? 48), 0), 140);
     const maxW = d.containerWidth === "lg" ? "1024px" : d.containerWidth === "full" ? "100%" : "1200px";
@@ -599,7 +599,7 @@
                       <div style="font-size:14.5px;font-weight:800;color:${accent};">${escapeHtml(
                 formatSum(p.price)
               )}</div>
-                      <div style="font-size:11.5px;color:#64748b;">1 ${escapeHtml(p.unit || "dona")}</div>
+                      <div style="font-size:11.5px;color:#746767;">1 ${escapeHtml(p.unit || "dona")}</div>
                     </div>
                     <button
                       type="button"
@@ -674,7 +674,7 @@
           <div class="${cls} cms-c-card">
             <div style="display:flex;gap:12px;margin-bottom:14px;">
               <div class="cms-icon-box" style="background:${accent}18;color:${accent};">${getSvgIcon("pin")}</div>
-              <div><strong>Manzilimiz</strong><p style="margin:3px 0 0;color:#475569;font-size:14px;">${escapeHtml(
+              <div><strong>Manzilimiz</strong><p style="margin:3px 0 0;color:#746767;font-size:14px;">${escapeHtml(
                 t(c.address)
               )}</p></div>
             </div>
@@ -686,7 +686,7 @@
             </div>
             <div style="display:flex;gap:12px;">
               <div class="cms-icon-box" style="background:${accent}18;color:${accent};">${getSvgIcon("clock")}</div>
-              <div><strong>Ish vaqti</strong><p style="margin:3px 0 0;color:#475569;font-size:14px;">${escapeHtml(
+              <div><strong>Ish vaqti</strong><p style="margin:3px 0 0;color:#746767;font-size:14px;">${escapeHtml(
                 t(c.workingHours)
               )}</p></div>
             </div>
@@ -788,7 +788,7 @@
         const phone = String(fd.get("phone") || "").trim();
         const message = String(fd.get("message") || "").trim();
         const text = encodeURIComponent(
-          `Assalomu alaykum! Bog‘bon Agromarket saytidan so‘rov:\nIsm: ${name}\nTel: ${phone}\nXabar: ${message}`
+          `Assalomu alaykum! Bog‘Bon Agromarket saytidan so‘rov:\nIsm: ${name}\nTel: ${phone}\nXabar: ${message}`
         );
         global.open(`https://t.me/+998938898808?text=${text}`, "_blank", "noopener");
         form.reset();

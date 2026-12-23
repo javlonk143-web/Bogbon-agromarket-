@@ -5,14 +5,14 @@
 #catalogStageView:not(.hidden) {
     display: block !important;
 }
-/* Bog'bon Agromarket — 3D Spatial Glassmorphism Katalog (css/spatial-catalog.css) */
+/* Bog'Bon Agromarket — 3D Spatial Glassmorphism Katalog (css/spatial-catalog.css) */
 #catalogStageView {
     position: relative;
     min-height: 100vh;
     background:
-        radial-gradient(circle at 12% 18%, rgba(255, 100, 0, 0.14), transparent 36%),
+        radial-gradient(circle at 12% 18%, rgba(255, 104, 0, 0.14), transparent 36%),
         radial-gradient(circle at 88% 82%, rgba(251, 146, 60, 0.16), transparent 40%),
-        linear-gradient(135deg, #FBF8F1 0%, #EFE5D3 55%, #F6EFE2 100%);
+        linear-gradient(135deg, #FBF7F0 0%, #EADFCD 55%, #F2E9DB 100%);
 }
 
 .spatial-glass {
@@ -20,7 +20,7 @@
     backdrop-filter: blur(22px) saturate(160%);
     -webkit-backdrop-filter: blur(22px) saturate(160%);
     border: 1px solid rgba(255, 255, 255, 0.92);
-    box-shadow: 0 22px 48px -14px rgba(67, 20, 7, 0.12);
+    box-shadow: 0 22px 48px -14px rgba(64, 32, 34, 0.12);
 }
 
 .spatial-glass-warm {
@@ -28,7 +28,7 @@
     backdrop-filter: blur(22px) saturate(160%);
     -webkit-backdrop-filter: blur(22px) saturate(160%);
     border: 1px solid rgba(253, 186, 116, 0.65);
-    box-shadow: 0 22px 48px -14px rgba(67, 20, 7, 0.12);
+    box-shadow: 0 22px 48px -14px rgba(64, 32, 34, 0.12);
 }
 
 /* Chap ustun ro'yxati */
@@ -52,8 +52,8 @@
 
 .spatial-list-item.is-selected {
     background: #FFFFFF;
-    border-color: #FF6400;
-    box-shadow: 0 12px 26px -8px rgba(255, 100, 0, 0.28);
+    border-color: #FF6800;
+    box-shadow: 0 12px 26px -8px rgba(255, 104, 0, 0.28);
     transform: translateX(6px) scale(1.015);
 }
 
@@ -67,10 +67,10 @@
     position: relative;
     transform-style: preserve-3d;
     transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
-    background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, #FFF7ED 68%, #FDE68A 140%);
+    background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, #FFF1E3 68%, #FDE68A 140%);
     border: 1.5px solid rgba(255, 255, 255, 0.95);
     box-shadow:
-        0 26px 46px -14px rgba(67, 20, 7, 0.22),
+        0 26px 46px -14px rgba(64, 32, 34, 0.22),
         inset 0 2px 14px rgba(255, 255, 255, 0.9);
     cursor: grab;
     user-select: none;
@@ -84,7 +84,7 @@
 .spatial-3d-img {
     transform: translateZ(48px) scale(1.04);
     transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    filter: drop-shadow(0 24px 24px rgba(67, 20, 7, 0.26));
+    filter: drop-shadow(0 24px 24px rgba(64, 32, 34, 0.26));
     pointer-events: none;
 }
 
@@ -97,7 +97,7 @@
     width: 68%;
     height: 18px;
     border-radius: 999px;
-    background: radial-gradient(ellipse at center, rgba(67, 20, 7, 0.28) 0%, transparent 72%);
+    background: radial-gradient(ellipse at center, rgba(64, 32, 34, 0.28) 0%, transparent 72%);
     transform: translateZ(10px);
     transition: transform 0.3s ease, opacity 0.3s ease;
 }
@@ -128,7 +128,7 @@
 #mainHeader > div,
 #mainHeader nav,
 #mainHeader .bg-white,
-#mainHeader .bg-\[\#FFFDF9\] {
+#mainHeader .bg-\[\#FBF7F0\] {
     background: rgba(255, 255, 255, 0.22) !important;
     backdrop-filter: blur(20px) saturate(160%) !important;
     -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
@@ -139,19 +139,19 @@
 /* Tepa panelning shakliga tegmasdan, faqat ichidagi yozuv va ikona ranglarini ko'rinadigan qilish */
 #mainHeader a,
 #mainHeader span:not(#cartCountBadge),
-#mainHeader button:not(.bg-\[\#FF6400\]):not(.bg-sky-500):not(.bg-blue-500):not(.bg-\[\#431407\]):not(.text-white) {
-    color: #431407 !important;
+#mainHeader button:not(.bg-\[\#FF6800\]):not(.bg-sky-500):not(.bg-blue-500):not(.bg-\[\#402022\]):not(.text-white) {
+    color: #402022 !important;
     text-shadow: none !important;
 }
 
 #mainHeader a i,
-#mainHeader button:not(.bg-\[\#FF6400\]):not(.bg-sky-500):not(.bg-blue-500):not(.bg-\[\#431407\]):not(.text-white) i {
-    color: #FF6400 !important;
+#mainHeader button:not(.bg-\[\#FF6800\]):not(.bg-sky-500):not(.bg-blue-500):not(.bg-\[\#402022\]):not(.text-white) i {
+    color: #FF6800 !important;
 }
 
 #mainHeader a:hover,
-#mainHeader button:not(.bg-\[\#FF6400\]):not(.bg-sky-500):not(.bg-blue-500):not(.bg-\[\#431407\]):not(.text-white):hover {
-    color: #FF6400 !important;
+#mainHeader button:not(.bg-\[\#FF6800\]):not(.bg-sky-500):not(.bg-blue-500):not(.bg-\[\#402022\]):not(.text-white):hover {
+    color: #FF6800 !important;
 }
 }
 
@@ -205,8 +205,8 @@
 }
 
 .hero-glass-catalog-btn:hover {
-    background: rgba(255, 100, 0, 0.88) !important;
-    border-color: #FF6400 !important;
+    background: rgba(255, 104, 0, 0.88) !important;
+    border-color: #FF6800 !important;
     transform: translateY(-2px);
 }
 /* ==========================================================================
@@ -239,13 +239,13 @@
 }
 
 .hero-glass-catalog-btn i {
-    color: #FB923C !important;
+    color: #FF8F29 !important;
 }
 
 .hero-glass-catalog-btn:hover,
 .hero-glass-catalog-btn.is-open {
-    background: rgba(255, 100, 0, 0.9) !important;
-    border-color: #FF6400 !important;
+    background: rgba(255, 104, 0, 0.9) !important;
+    border-color: #FF6800 !important;
     color: #ffffff !important;
     transform: translateY(-2px);
 }
@@ -267,7 +267,7 @@
     border: 1.5px solid rgba(255, 255, 255, 0.75);
     border-radius: 26px;
     padding: 14px;
-    box-shadow: 0 24px 54px rgba(67, 20, 7, 0.36);
+    box-shadow: 0 24px 54px rgba(64, 32, 34, 0.36);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
@@ -284,25 +284,25 @@
     gap: 11px;
     padding: 11px 13px;
     border-radius: 18px;
-    background: #FFFDF9;
-    border: 1px solid #EADCC5;
+    background: #FBF7F0;
+    border: 1px solid #EADFCD;
     text-align: left;
     transition: all 0.2s ease;
     cursor: pointer;
 }
 
 .hero-cat-menu-item:hover {
-    background: #FF6400;
-    border-color: #FF6400;
+    background: #FF6800;
+    border-color: #FF6800;
     transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(255, 100, 0, 0.28);
+    box-shadow: 0 8px 18px rgba(255, 104, 0, 0.28);
 }
 
 .hero-cat-menu-item .cat-icon-box {
     width: 38px;
     height: 38px;
     border-radius: 12px;
-    background: #FF6400;
+    background: #FF6800;
     color: #ffffff;
     display: flex;
     align-items: center;
@@ -313,20 +313,20 @@
 
 .hero-cat-menu-item:hover .cat-icon-box {
     background: #ffffff;
-    color: #FF6400;
+    color: #FF6800;
 }
 
 .hero-cat-menu-item .cat-title {
     font-size: 13px;
     font-weight: 900;
-    color: #431407;
+    color: #402022;
     line-height: 1.2;
 }
 
 .hero-cat-menu-item .cat-sub {
     font-size: 11px;
     font-weight: 700;
-    color: #7C2D12;
+    color: #402022;
     margin-top: 2px;
 }
 
@@ -336,7 +336,7 @@
 }
 
 .spatial-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
-.spatial-scroll::-webkit-scrollbar-thumb { background: rgba(255, 100, 0, 0.35); border-radius: 999px; }
+.spatial-scroll::-webkit-scrollbar-thumb { background: rgba(255, 104, 0, 0.35); border-radius: 999px; }
 .spatial-scroll::-webkit-scrollbar-track { background: transparent; }
 // =========================================================================
     // SAVATGA QO'SHISH TUGMASI YONIGA YURAKCHA (SEVIMLILAR) TUGMASINI QO'SHISH
@@ -371,7 +371,7 @@
             heartBtn.type = 'button';
             heartBtn.setAttribute('aria-label', 'Istaklarga');
             heartBtn.dataset.productId = prodId;
-            heartBtn.className = 'bogbon-auto-heart-btn wishlist-btn w-11 h-11 rounded-full bg-[#FBF8F1] hover:bg-rose-50 border border-[#EADCC5] text-slate-600 hover:text-rose-500 flex items-center justify-center transition cursor-pointer shrink-0';
+            heartBtn.className = 'bogbon-auto-heart-btn wishlist-btn w-11 h-11 rounded-full bg-[#FBF7F0] hover:bg-rose-50 border border-[#EADFCD] text-slate-600 hover:text-rose-500 flex items-center justify-center transition cursor-pointer shrink-0';
             heartBtn.innerHTML = `<i class="${isFav ? 'fa-solid text-rose-500' : 'fa-regular'} fa-heart text-sm"></i>`;
 
             heartBtn.addEventListener('click', (e) => {

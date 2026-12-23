@@ -6,11 +6,12 @@
     <title>Bogbon Smart Farmer — Bosh sahifa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="/css/account/orders.css" />
-  <link rel="stylesheet" href="/css/account-settings.css?v=20261220" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css?v=20261223">
+    <link rel="stylesheet" href="/css/account/orders.css?v=20261223" />
+  <link rel="stylesheet" href="/css/account-settings.css?v=20261223" />
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/js/brand-tailwind.js?v=20261223"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <!-- 1. ASOSIY CSS -->
@@ -19,23 +20,23 @@
 - BOGBON SMART FARMER — Premium Agro Technology Design System
 - =============================================================== */
         :root {
-            --sf-primary: #174C35;
-            --sf-primary-hover: #113A28;
-            --sf-secondary: #2E7650;
-            --sf-light: #E6F0E8;
-            --sf-light-soft: #EFF5F0;
-            --sf-bg: #F5F8F5;
+            --sf-primary: #FF6800;
+            --sf-primary-hover: #FF8F29;
+            --sf-secondary: #FF8F29;
+            --sf-light: #F2E9DB;
+            --sf-light-soft: #F6EFE3;
+            --sf-bg: #FBF7F0;
             --sf-white: #FFFFFF;
-            --sf-dark: #26372F;
-            --sf-muted: #586C61;
-            --sf-muted-light: #788C81;
-            --sf-border: rgba(23, 76, 53, 0.11);
-            --sf-border-strong: rgba(23, 76, 53, 0.20);
+            --sf-dark: #402022;
+            --sf-muted: #746767;
+            --sf-muted-light: #746767;
+            --sf-border: rgba(64, 32, 34, 0.11);
+            --sf-border-strong: rgba(64, 32, 34, 0.20);
             --sf-glass: rgba(255, 255, 255, 0.84);
             --sf-glass-strong: rgba(255, 255, 255, 0.94);
-            --sf-shadow-sm: 0 4px 16px rgba(23, 76, 53, 0.05);
-            --sf-shadow-md: 0 12px 30px rgba(23, 76, 53, 0.09);
-            --sf-shadow-lg: 0 20px 44px rgba(23, 76, 53, 0.14);
+            --sf-shadow-sm: 0 4px 16px rgba(64, 32, 34, 0.05);
+            --sf-shadow-md: 0 12px 30px rgba(64, 32, 34, 0.09);
+            --sf-shadow-lg: 0 20px 44px rgba(64, 32, 34, 0.14);
             --sf-sidebar-w: 276px;
             --sf-sidebar-mini: 84px;
             --sf-header-h: 76px;
@@ -46,11 +47,11 @@
             margin: 0;
             padding: 0;
             overflow-x: hidden;
-            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
             font-size: 15px;
             background:
-                radial-gradient(circle at 8% 3%, rgba(46, 118, 80, 0.07), transparent 34%),
-                radial-gradient(circle at 92% 10%, rgba(23, 76, 53, 0.06), transparent 30%),
+                radial-gradient(circle at 8% 3%, rgba(255, 104, 0, 0.07), transparent 34%),
+                radial-gradient(circle at 92% 10%, rgba(64, 32, 34, 0.06), transparent 30%),
                 var(--sf-bg);
             color: var(--sf-dark);
             -webkit-font-smoothing: antialiased;
@@ -112,7 +113,7 @@
             place-items: center;
             background: linear-gradient(135deg, var(--sf-primary), var(--sf-secondary));
             color: #fff;
-            box-shadow: 0 8px 18px rgba(23, 76, 53, 0.24);
+            box-shadow: 0 8px 18px rgba(64, 32, 34, 0.24);
         }
         .sf-brand-mark svg { width: 22px; height: 22px; }
         .sf-brand-text { min-width: 0; white-space: nowrap; }
@@ -145,7 +146,7 @@
             overflow-x: hidden;
             padding-right: 2px;
             scrollbar-width: thin;
-            scrollbar-color: rgba(23, 76, 53, 0.16) transparent;
+            scrollbar-color: rgba(64, 32, 34, 0.16) transparent;
         }
         .sf-nav-group { margin-bottom: 16px; }
         .sf-nav-label { padding: 0 12px 7px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--sf-muted-light); text-transform: uppercase; white-space: nowrap; }
@@ -173,7 +174,7 @@
         .sf-nav-item.active, .sf-nav-item.is-active {
             background: linear-gradient(135deg, var(--sf-primary), var(--sf-secondary));
             color: #FFFFFF;
-            box-shadow: 0 8px 18px rgba(23, 76, 53, 0.22);
+            box-shadow: 0 8px 18px rgba(64, 32, 34, 0.22);
         }
         .sf-nav-pill { margin-left: auto; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; background: var(--sf-light); color: var(--sf-primary); }
         .sf-nav-pill.is-amber { background: #FEF3C7; color: #92400E; }
@@ -262,7 +263,7 @@
             transition: border-color 0.18s ease, box-shadow 0.18s ease;
         }
         .sf-search-input::placeholder { color: var(--sf-muted-light); }
-        .sf-search-input:focus { outline: none; border-color: var(--sf-secondary); box-shadow: 0 0 0 3px rgba(46, 118, 80, 0.14); }
+        .sf-search-input:focus { outline: none; border-color: var(--sf-secondary); box-shadow: 0 0 0 3px rgba(255, 104, 0, 0.14); }
         .sf-icon-btn {
             position: relative;
             flex-shrink: 0;
@@ -384,7 +385,7 @@
             gap: 24px;
             color: #FFFFFF;
             background:
-                linear-gradient(115deg, rgba(16, 54, 37, 0.94) 0%, rgba(23, 76, 53, 0.85) 56%, rgba(46, 118, 80, 0.72) 100%),
+                linear-gradient(115deg, rgba(16, 54, 37, 0.94) 0%, rgba(64, 32, 34, 0.85) 56%, rgba(255, 104, 0, 0.72) 100%),
                 url("/images/forest-bg.webp") center / cover no-repeat;
             box-shadow: var(--sf-shadow-lg);
         }
@@ -396,7 +397,7 @@
             width: 280px;
             height: 280px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(230, 240, 232, 0.18), transparent 68%);
+            background: radial-gradient(circle, rgba(242, 233, 219, 0.18), transparent 68%);
             pointer-events: none;
         }
         .sf-hero-body { position: relative; z-index: 1; display: flex; align-items: center; gap: 20px; min-width: 0; }
@@ -444,7 +445,7 @@
         }
         .sf-hero-kicker svg { width: 13px; height: 13px; }
         .sf-hero-title { margin: 0; font-size: clamp(23px, 2.4vw, 34px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
-        .sf-hero-sub { margin: 6px 0 13px; font-size: 14.5px; color: rgba(230, 240, 232, 0.94); }
+        .sf-hero-sub { margin: 6px 0 13px; font-size: 14.5px; color: rgba(242, 233, 219, 0.94); }
         .sf-hero-meta { display: flex; flex-wrap: wrap; gap: 8px; }
         .sf-hero-pill {
             display: inline-flex;
@@ -477,8 +478,8 @@
         .sf-hero-weather:hover { background: rgba(255, 255, 255, 0.20); }
         .sf-hero-w-icon { flex-shrink: 0; width: 54px; height: 54px; border-radius: 15px; background: rgba(255, 255, 255, 0.18); display: grid; place-items: center; font-size: 24px; }
         .sf-hero-w-temp { font-size: 30px; font-weight: 800; line-height: 1.05; }
-        .sf-hero-w-cond { font-size: 13.5px; color: rgba(230, 240, 232, 0.95); margin-top: 3px; font-weight: 600; }
-        .sf-hero-w-note { font-size: 12px; color: rgba(230, 240, 232, 0.80); margin-top: 2px; }
+        .sf-hero-w-cond { font-size: 13.5px; color: rgba(242, 233, 219, 0.95); margin-top: 3px; font-weight: 600; }
+        .sf-hero-w-note { font-size: 12px; color: rgba(242, 233, 219, 0.80); margin-top: 2px; }
 
         /* 4. Statistik kartalar bir xil balandlik va kenglikda */
         .sf-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
@@ -520,14 +521,14 @@
             gap: 12px;
             margin-bottom: 16px;
             padding-bottom: 13px;
-            border-bottom: 1px solid rgba(23, 76, 53, 0.08);
+            border-bottom: 1px solid rgba(64, 32, 34, 0.08);
             flex-wrap: wrap;
         }
         .sf-card-title { margin: 0; font-size: 17px; font-weight: 800; color: var(--sf-primary); }
         .sf-card-sub { margin: 3px 0 0; font-size: 12.5px; font-weight: 600; color: var(--sf-muted); }
 
-        .weather-compact-bg { background: linear-gradient(155deg, #FFFFFF 0%, #EFF5F0 58%, #E6F0E8 100%); border: 1px solid var(--sf-border-strong); }
-        .weather-compact-bg.is-night { background: linear-gradient(145deg, #0F231B 0%, #163327 55%, #0F1C17 100%); border-color: rgba(230, 240, 232, 0.16); color: #F4F9F4; }
+        .weather-compact-bg { background: linear-gradient(155deg, #FFFFFF 0%, #F6EFE3 58%, #E6F4EA 100%); border: 1px solid var(--sf-border-strong); }
+        .weather-compact-bg.is-night { background: linear-gradient(145deg, #0F231B 0%, #163327 55%, #0F1C17 100%); border-color: rgba(242, 233, 219, 0.16); color: #F4F9F4; }
 
         .sf-btn {
             display: inline-flex;
@@ -582,7 +583,7 @@
             border-bottom: 1px solid var(--sf-border);
             white-space: nowrap;
         }
-        .sf-orders-table td { padding: 12px 10px; border-bottom: 1px solid rgba(23, 76, 53, 0.07); vertical-align: middle; }
+        .sf-orders-table td { padding: 12px 10px; border-bottom: 1px solid rgba(64, 32, 34, 0.07); vertical-align: middle; }
         .sf-orders-table tr:last-child td { border-bottom: 0; }
 
         .sf-cal-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
@@ -615,7 +616,7 @@
             transition: transform 0.2s var(--sf-ease), box-shadow 0.2s var(--sf-ease), border-color 0.2s ease;
         }
         .sf-service-card:hover { transform: translateY(-3px); box-shadow: var(--sf-shadow-md); border-color: var(--sf-border-strong); }
-        .sf-service-icon { width: 48px; height: 48px; border-radius: 15px; background: linear-gradient(135deg, var(--sf-light), #DCEADD); color: var(--sf-primary); display: grid; place-items: center; flex-shrink: 0; }
+        .sf-service-icon { width: 48px; height: 48px; border-radius: 15px; background: linear-gradient(135deg, var(--sf-light), #EADFCD); color: var(--sf-primary); display: grid; place-items: center; flex-shrink: 0; }
         .sf-service-icon svg { width: 24px; height: 24px; }
         .sf-service-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--sf-primary); }
         .sf-service-desc { margin: 0; font-size: 13px; line-height: 1.5; font-weight: 500; color: var(--sf-muted); flex: 1; }
@@ -637,7 +638,7 @@
         .sf-prod-media {
             position: relative;
             aspect-ratio: 4 / 3;
-            background: linear-gradient(145deg, #EFF5F0, #E6F0E8);
+            background: linear-gradient(145deg, #F6EFE3, #E6F4EA);
             display: grid;
             place-items: center;
             overflow: hidden;
@@ -652,7 +653,7 @@
             border-radius: 50%;
             border: 1px solid var(--sf-border);
             background: rgba(255, 255, 255, 0.94);
-            color: #64748B;
+            color: #746767;
             display: grid;
             place-items: center;
             cursor: pointer;
@@ -672,7 +673,7 @@
             font-size: 10.5px;
             font-weight: 800;
         }
-        .sf-prod-badge.is-new { background: #FF6400; }
+        .sf-prod-badge.is-new { background: #FF6800; }
         .sf-prod-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
         .sf-prod-cat { font-size: 11px; font-weight: 700; color: var(--sf-secondary); text-transform: uppercase; letter-spacing: 0.03em; }
         .sf-prod-name { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--sf-dark); line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -720,16 +721,16 @@
             height: 17px;
             padding: 7px;
             border-radius: 11px;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(230, 240, 232, 0.55));
-            border: 1px solid rgba(23, 76, 53, 0.12);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(242, 233, 219, 0.55));
+            border: 1px solid rgba(64, 32, 34, 0.12);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            box-shadow: 0 3px 10px rgba(23, 76, 53, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            box-shadow: 0 3px 10px rgba(64, 32, 34, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
             transition: background 0.18s ease, border-color 0.18s ease;
         }
         .sf-nav-item:hover svg {
             background: rgba(255, 255, 255, 0.95);
-            border-color: rgba(46, 118, 80, 0.28);
+            border-color: rgba(255, 104, 0, 0.28);
         }
         .sf-nav-item.active svg,
         .sf-nav-item.is-active svg {
@@ -742,25 +743,25 @@
         }
     </style>
 
-    <!-- 2. YANGI #1639A2 VA #21C44A GLASS THEME (asosiy CSS dan KEYIN turishi shart) -->
+    <!-- 2. YANGI #144835 VA #00774A GLASS THEME (asosiy CSS dan KEYIN turishi shart) -->
     <style id="bogbonGlassTheme">
-        /* Rang o'zgaruvchilari: #1639A2 (ko'k) va #21C44A (yashil) */
+        /* Rang o'zgaruvchilari: brend to'q sarig'i va jigarrangi */
         :root {
-            --sf-primary: #1639A2;
-            --sf-primary-hover: #112D82;
-            --sf-secondary: #21C44A;
-            --sf-bg: #F5F8FC;
-            --sf-light: rgba(22, 57, 162, 0.08);
-            --sf-light-soft: rgba(33, 196, 74, 0.09);
-            --sf-border: rgba(22, 57, 162, 0.14);
-            --sf-border-strong: rgba(22, 57, 162, 0.24);
+            --sf-primary: #FF6800;
+            --sf-primary-hover: #FF8F29;
+            --sf-secondary: #746767;
+            --sf-bg: #FBF7F0;
+            --sf-light: rgba(64, 32, 34, 0.08);
+            --sf-light-soft: rgba(255, 104, 0, 0.09);
+            --sf-border: rgba(64, 32, 34, 0.14);
+            --sf-border-strong: rgba(64, 32, 34, 0.24);
         }
 
         html, body {
             background:
-                radial-gradient(circle at 6% 4%, rgba(22, 57, 162, 0.09), transparent 34%),
-                radial-gradient(circle at 92% 8%, rgba(33, 196, 74, 0.10), transparent 32%),
-                #F5F8FC !important;
+                radial-gradient(circle at 6% 4%, rgba(64, 32, 34, 0.09), transparent 34%),
+                radial-gradient(circle at 92% 8%, rgba(255, 104, 0, 0.10), transparent 32%),
+                #FBF7F0 !important;
         }
 
         /* Chap menyudagi ortiqcha ob-havo blokini yashirish */
@@ -778,36 +779,36 @@
         /* Brend logotipi va header sarlavhasi */
         .sf-brand-mark,
         .sf-header-avatar {
-            background: linear-gradient(135deg, rgba(22, 57, 162, 0.94), rgba(33, 196, 74, 0.88)) !important;
+            background: #FF6800 !important;
             border: 1px solid rgba(255, 255, 255, 0.35) !important;
-            box-shadow: 0 8px 20px rgba(22, 57, 162, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+            box-shadow: 0 8px 20px rgba(64, 32, 34, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
         }
         .sf-brand-title,
         .sf-page-title {
-            color: #1639A2 !important;
+            color: #402022 !important;
         }
         .sf-brand-sub {
-            color: #1AA13D !important;
+            color: #746767 !important;
         }
 
-        /* HERO BANNER: #1639A2 -> #21C44A Glass effekt */
+        /* HERO BANNER: #144835 -> #00774A Glass effekt */
         .sf-hero {
             background:
-                linear-gradient(120deg, rgba(22, 57, 162, 0.86) 0%, rgba(22, 57, 162, 0.62) 45%, rgba(33, 196, 74, 0.72) 100%),
+                linear-gradient(120deg, rgba(20, 72, 53, 0.86) 0%, rgba(20, 72, 53, 0.62) 45%, rgba(0, 119, 74, 0.72) 100%),
                 url("/images/forest-bg.webp") center / cover no-repeat !important;
             border: 1px solid rgba(255, 255, 255, 0.34) !important;
             backdrop-filter: blur(18px) saturate(150%) !important;
             -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
             box-shadow:
-                0 20px 46px rgba(22, 57, 162, 0.24),
-                0 8px 24px rgba(33, 196, 74, 0.16),
+                0 20px 46px rgba(20, 72, 53, 0.24),
+                0 8px 24px rgba(0, 119, 74, 0.16),
                 inset 0 1px 0 rgba(255, 255, 255, 0.38) !important;
         }
         .sf-hero::after {
-            background: radial-gradient(circle, rgba(33, 196, 74, 0.34), transparent 68%) !important;
+            background: radial-gradient(circle, rgba(0, 119, 74, 0.34), transparent 68%) !important;
         }
         .sf-hero-avatar {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(22, 57, 162, 0.28)) !important;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(20, 72, 53, 0.28)) !important;
             border: 2px solid rgba(255, 255, 255, 0.48) !important;
             backdrop-filter: blur(14px) !important;
             -webkit-backdrop-filter: blur(14px) !important;
@@ -820,7 +821,7 @@
             -webkit-backdrop-filter: blur(12px) !important;
         }
         .sf-hero-weather {
-            background: linear-gradient(145deg, rgba(22, 57, 162, 0.34), rgba(255, 255, 255, 0.16)) !important;
+            background: linear-gradient(145deg, rgba(20, 72, 53, 0.34), rgba(255, 255, 255, 0.16)) !important;
             border: 1px solid rgba(255, 255, 255, 0.36) !important;
             backdrop-filter: blur(18px) saturate(140%) !important;
             -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
@@ -828,7 +829,7 @@
             text-shadow: 0 1px 4px rgba(10, 20, 48, 0.24);
         }
         .sf-hero-weather:hover {
-            background: linear-gradient(145deg, rgba(22, 57, 162, 0.42), rgba(33, 196, 74, 0.24)) !important;
+            background: linear-gradient(145deg, rgba(20, 72, 53, 0.42), rgba(0, 119, 74, 0.24)) !important;
         }
         .sf-hero-w-icon {
             background: rgba(255, 255, 255, 0.22) !important;
@@ -837,15 +838,15 @@
             -webkit-backdrop-filter: blur(10px) !important;
         }
         .sf-hero-cam-btn {
-            border-color: #1639A2 !important;
-            color: #1639A2 !important;
+            border-color: #144835 !important;
+            color: #144835 !important;
         }
 
         /* Chap menyu: GLASS ikonkalar + BOLD harflar */
         .sf-nav-item {
             padding: 7px 10px !important;
             border-radius: 14px !important;
-            color: #1E2E4A !important;
+            color: #402022 !important;
         }
         .sf-nav-text {
             font-weight: 800 !important;
@@ -853,7 +854,7 @@
         }
         .sf-nav-label {
             font-weight: 800 !important;
-            color: #4D6285 !important;
+            color: #746767 !important;
         }
         .sf-nav-item svg {
             box-sizing: content-box !important;
@@ -862,31 +863,31 @@
             height: 17px !important;
             padding: 7px !important;
             border-radius: 12px !important;
-            color: #1639A2 !important;
+            color: #402022 !important;
             stroke-width: 2.2 !important;
-            background: linear-gradient(145deg, rgba(22, 57, 162, 0.13), rgba(33, 196, 74, 0.17)) !important;
-            border: 1px solid rgba(22, 57, 162, 0.20) !important;
+            background: linear-gradient(145deg, rgba(64, 32, 34, 0.13), rgba(255, 104, 0, 0.17)) !important;
+            border: 1px solid rgba(64, 32, 34, 0.20) !important;
             backdrop-filter: blur(12px) saturate(140%) !important;
             -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
-            box-shadow: 0 4px 12px rgba(22, 57, 162, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.88) !important;
+            box-shadow: 0 4px 12px rgba(64, 32, 34, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.88) !important;
             transition: all 0.2s ease !important;
         }
         .sf-nav-item:hover {
-            background: linear-gradient(135deg, rgba(22, 57, 162, 0.08), rgba(33, 196, 74, 0.10)) !important;
-            color: #1639A2 !important;
+            background: linear-gradient(135deg, rgba(64, 32, 34, 0.08), rgba(255, 104, 0, 0.10)) !important;
+            color: #402022 !important;
         }
         .sf-nav-item:hover svg {
-            background: linear-gradient(145deg, rgba(22, 57, 162, 0.20), rgba(33, 196, 74, 0.26)) !important;
-            border-color: rgba(33, 196, 74, 0.42) !important;
+            background: linear-gradient(145deg, rgba(64, 32, 34, 0.20), rgba(255, 104, 0, 0.26)) !important;
+            border-color: rgba(255, 104, 0, 0.42) !important;
         }
         .sf-nav-item.active,
         .sf-nav-item.is-active {
-            background: linear-gradient(125deg, rgba(22, 57, 162, 0.90), rgba(33, 196, 74, 0.86)) !important;
+            background: #FF6800 !important;
             color: #FFFFFF !important;
             border: 1px solid rgba(255, 255, 255, 0.30) !important;
             backdrop-filter: blur(14px) !important;
             -webkit-backdrop-filter: blur(14px) !important;
-            box-shadow: 0 10px 24px rgba(22, 57, 162, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.36) !important;
+            box-shadow: 0 10px 24px rgba(64, 32, 34, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.36) !important;
         }
         .sf-nav-item.active svg,
         .sf-nav-item.is-active svg {
@@ -896,8 +897,8 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
         }
         .sf-nav-pill {
-            background: linear-gradient(135deg, rgba(22, 57, 162, 0.12), rgba(33, 196, 74, 0.18)) !important;
-            color: #1639A2 !important;
+            background: linear-gradient(135deg, rgba(64, 32, 34, 0.12), rgba(255, 104, 0, 0.18)) !important;
+            color: #402022 !important;
             font-weight: 800 !important;
         }
         .sf-nav-item.active .sf-nav-pill,
@@ -916,39 +917,46 @@
         .sf-service-icon,
         .sf-icon-btn,
         .sf-sidebar-help-icon {
-            background: linear-gradient(145deg, rgba(22, 57, 162, 0.12), rgba(33, 196, 74, 0.16)) !important;
-            border: 1px solid rgba(22, 57, 162, 0.18) !important;
-            color: #1639A2 !important;
+            background: linear-gradient(145deg, rgba(64, 32, 34, 0.12), rgba(255, 104, 0, 0.16)) !important;
+            border: 1px solid rgba(64, 32, 34, 0.18) !important;
+            color: #402022 !important;
             backdrop-filter: blur(12px) saturate(140%) !important;
             -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
-            box-shadow: 0 6px 16px rgba(22, 57, 162, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+            box-shadow: 0 6px 16px rgba(64, 32, 34, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
         }
         .sf-kpi-value,
         .sf-card-title,
         .sf-section-title,
         .sf-service-title {
-            color: #1639A2 !important;
+            color: #402022 !important;
         }
         .sf-sidebar-help {
-            background: linear-gradient(145deg, rgba(22, 57, 162, 0.08), rgba(33, 196, 74, 0.12)) !important;
-            border: 1px solid rgba(22, 57, 162, 0.18) !important;
+            background: linear-gradient(145deg, rgba(64, 32, 34, 0.08), rgba(255, 104, 0, 0.12)) !important;
+            border: 1px solid rgba(64, 32, 34, 0.18) !important;
             backdrop-filter: blur(14px) !important;
             -webkit-backdrop-filter: blur(14px) !important;
         }
         .sf-sidebar-help div[style],
         .sf-sidebar-help a[style] {
-            color: #1639A2 !important;
+            color: #402022 !important;
         }
         .sf-btn-primary {
-            background: linear-gradient(125deg, #1639A2, #21C44A) !important;
+            background: #FF6800 !important;
             border: 1px solid rgba(255, 255, 255, 0.25) !important;
             color: #FFFFFF !important;
-            box-shadow: 0 8px 18px rgba(22, 57, 162, 0.22) !important;
+            box-shadow: 0 8px 18px rgba(64, 32, 34, 0.22) !important;
         }
         .sf-btn-primary:hover {
-            background: linear-gradient(125deg, #112D82, #1AA13D) !important;
+            background: #FF8F29 !important;
         }
+    
+        /* Gayd bo'yicha belgi va logotip yonma-yon turmaydi: belgi faqat yig'ilgan menyuda */
+        .sf-app:not(.is-collapsed) .sf-brand-mark { display: none; }
+        .sf-btn-primary, .sf-btn-secondary, .sf-nav-item { border-radius: 999px !important; }
     </style>
+    <link rel="icon" type="image/svg+xml" href="/images/brand/favicon.svg">
+    <meta name="theme-color" content="#FF6800">
+    <link rel="stylesheet" href="/css/brand.css?v=20261223">
 </head>
 <body>
 
@@ -959,9 +967,9 @@
     <aside class="sf-sidebar" aria-label="Bogbon Smart Farmer navigatsiyasi">
         <div class="sf-brand-row">
             <a href="/" class="sf-brand-link">
-                <span class="sf-brand-mark"><i data-lucide="sprout"></i></span>
+                <span class="sf-brand-mark"><img src="/images/brand/mark-cream.svg" alt="" width="22" height="24"></span>
                 <span class="sf-brand-text">
-                    <span class="sf-brand-title">BOGBON</span>
+                    <span class="sf-brand-title"><img src="/images/brand/logo-orange.svg" alt="Bog‘Bon" width="114" height="20"></span>
                     <span class="sf-brand-sub">Smart Farmer</span>
                 </span>
             </a>
@@ -1054,8 +1062,8 @@
         <div class="sf-sidebar-help">
             <span class="sf-sidebar-help-icon"><i data-lucide="headset"></i></span>
             <div class="min-w-0">
-                <div style="font-size:13px;font-weight:800;color:#174C35;">Savol bormi?</div>
-                <a href="https://t.me/Mr_kamolov_571" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;color:#2E7650;text-decoration:none;">
+                <div style="font-size:13px;font-weight:800;color:#144835;">Savol bormi?</div>
+                <a href="https://t.me/Mr_kamolov_571" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;color:#00774A;text-decoration:none;">
                     Biz bilan bog‘laning &rarr;
                 </a>
             </div>
@@ -1222,8 +1230,8 @@
 
                     <div class="sf-col">
                         <div id="compactAgroWeatherCard" class="sf-card weather-compact-bg">
-                            <div class="text-center py-8 text-xs font-bold" style="color:#586C61;">
-                                <i class="fa-solid fa-spinner fa-spin text-[#174C35] text-lg mb-2 block"></i>
+                            <div class="text-center py-8 text-xs font-bold" style="color:#746767;">
+                                <i class="fa-solid fa-spinner fa-spin text-[#402022] text-lg mb-2 block"></i>
                                 Agro-ob-havo ma’lumotlari yuklanmoqda...
                             </div>
                         </div>
@@ -1284,8 +1292,8 @@
                     </div>
                     <div id="dashRecommendedProducts">
                         <div class="sf-empty">
-                            <i class="fa-solid fa-spinner fa-spin text-[#174C35] text-lg"></i>
-                            <div style="font-size:13.5px;font-weight:700;color:#586C61;">Mahsulotlar yuklanmoqda...</div>
+                            <i class="fa-solid fa-spinner fa-spin text-[#402022] text-lg"></i>
+                            <div style="font-size:13.5px;font-weight:700;color:#746767;">Mahsulotlar yuklanmoqda...</div>
                         </div>
                     </div>
                 </section>
@@ -1296,15 +1304,15 @@
                 <div class="dash-card p-5 sm:p-6">
                     <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
                         <div class="flex items-center gap-2.5">
-                            <span class="w-9 h-9 rounded-xl bg-[#FFF3E6] text-[#FF6400] flex items-center justify-center text-sm">
+                            <span class="w-9 h-9 rounded-xl bg-[#FFF1E3] text-[#FF6800] flex items-center justify-center text-sm">
                                 <i class="fa-solid fa-box-archive"></i>
                             </span>
                             <div>
-                                <h2 class="text-base font-black text-[#0F172A]">Buyurtmalarim</h2>
+                                <h2 class="text-base font-black text-[#402022]">Buyurtmalarim</h2>
                                 <p class="text-[11px] font-semibold text-slate-500">Mineral o‘g‘itlar, urug‘lar va himoya vositalari tarixi</p>
                             </div>
                         </div>
-                        <a href="/" class="text-xs font-extrabold text-[#174C35] hover:underline">+ Yangi buyurtma</a>
+                        <a href="/" class="text-xs font-extrabold text-[#402022] hover:underline">+ Yangi buyurtma</a>
                     </div>
                     <div id="dashOrdersList"></div>
                 </div>
@@ -1319,11 +1327,11 @@
                                 <i class="fa-solid fa-heart"></i>
                             </span>
                             <div>
-                                <h2 class="text-base font-black text-[#0F172A]">Sevimli mahsulotlar</h2>
+                                <h2 class="text-base font-black text-[#402022]">Sevimli mahsulotlar</h2>
                                 <p class="text-[11px] font-semibold text-slate-500">Saqlab qo‘yilgan agro-tovarlar</p>
                             </div>
                         </div>
-                        <a href="/" class="text-xs font-extrabold text-[#174C35] hover:underline">Katalogga o‘tish &rarr;</a>
+                        <a href="/" class="text-xs font-extrabold text-[#402022] hover:underline">Katalogga o‘tish &rarr;</a>
                     </div>
                     <div id="dashFavoritesList"></div>
                 </div>
@@ -1334,7 +1342,7 @@
                 <div class="dash-card p-5 sm:p-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
                         <div class="flex items-center gap-2.5">
-                            <span class="w-9 h-9 rounded-xl bg-[#E6F0E8] text-[#174C35] flex items-center justify-center text-sm">
+                            <span class="w-9 h-9 rounded-xl bg-[#F2E9DB] text-[#402022] flex items-center justify-center text-sm">
                                 <i class="fa-solid fa-seedling"></i>
                             </span>
                             <div>
@@ -1343,35 +1351,35 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-2 flex-wrap">
-                            <button type="button" onclick="toggleInlineForm('dbFieldFormWrap')" class="px-3.5 py-2 rounded-xl bg-[#174C35] hover:bg-[#113A28] text-white text-xs font-extrabold transition">
+                            <button type="button" onclick="toggleInlineForm('dbFieldFormWrap')" class="px-3.5 py-2 rounded-xl bg-[#FF6800] hover:bg-[#FF8F29] text-white text-xs font-extrabold transition">
                                 + Dala qo‘shish
                             </button>
-                            <button type="button" onclick="openDashboardAgroCalendar('my_fields')" class="px-3.5 py-2 rounded-xl bg-[#F5F8F5] hover:bg-[#E6F0E8] text-[#174C35] border border-[#2E7650]/25 text-xs font-extrabold transition">
+                            <button type="button" onclick="openDashboardAgroCalendar('my_fields')" class="px-3.5 py-2 rounded-xl bg-[#FBF7F0] hover:bg-[#F2E9DB] text-[#402022] border border-[#00774A]/25 text-xs font-extrabold transition">
                                 Agro-reja ↗
                             </button>
                         </div>
                     </div>
 
-                    <form id="dbFieldFormWrap" onsubmit="saveNewDbField(event)" class="hidden mb-5 p-4 rounded-2xl bg-[#F5F8F5] border border-[#E6F0E8] space-y-3 text-xs">
-                        <div class="font-extrabold text-[#174C35] text-sm">Yangi dalani bazaga saqlash</div>
+                    <form id="dbFieldFormWrap" onsubmit="saveNewDbField(event)" class="hidden mb-5 p-4 rounded-2xl bg-[#FBF7F0] border border-[#F2E9DB] space-y-3 text-xs">
+                        <div class="font-extrabold text-[#402022] text-sm">Yangi dalani bazaga saqlash</div>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
                                 <label for="inpFieldName" class="block font-bold text-slate-700 mb-1">Dala nomi</label>
-                                <input id="inpFieldName" type="text" required placeholder="Masalan: Shimoliy bog‘" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#174C35] outline-none font-bold">
+                                <input id="inpFieldName" type="text" required placeholder="Masalan: Shimoliy bog‘" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#144835] outline-none font-bold">
                             </div>
                             <div>
                                 <label for="inpFieldCrop" class="block font-bold text-slate-700 mb-1">Ekin turi</label>
-                                <input id="inpFieldCrop" type="text" required placeholder="Masalan: Olxo‘ri, Kuzgi bug‘doy" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#174C35] outline-none font-bold">
+                                <input id="inpFieldCrop" type="text" required placeholder="Masalan: Olxo‘ri, Kuzgi bug‘doy" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#144835] outline-none font-bold">
                             </div>
                             <div>
                                 <label for="inpFieldArea" class="block font-bold text-slate-700 mb-1">Maydon (gektar)</label>
-                                <input id="inpFieldArea" type="number" step="0.01" min="0.01" required placeholder="1.5" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#174C35] outline-none font-bold">
+                                <input id="inpFieldArea" type="number" step="0.01" min="0.01" required placeholder="1.5" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#144835] outline-none font-bold">
                             </div>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
                                 <label for="inpFieldIrrigation" class="block font-bold text-slate-700 mb-1">Sug‘orish turi</label>
-                                <select id="inpFieldIrrigation" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#174C35] outline-none font-bold">
+                                <select id="inpFieldIrrigation" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#144835] outline-none font-bold">
                                     <option value="Tomchilatib sug‘orish">Tomchilatib sug‘orish</option>
                                     <option value="Yomg‘irlatib sug‘orish">Yomg‘irlatib sug‘orish</option>
                                     <option value="Ariqdan sug‘orish">Ariqdan sug‘orish</option>
@@ -1379,16 +1387,16 @@
                             </div>
                             <div>
                                 <label for="inpFieldSoil" class="block font-bold text-slate-700 mb-1">Tuproq turi</label>
-                                <input id="inpFieldSoil" type="text" placeholder="Masalan: Bo‘z tuproq" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#174C35] outline-none font-bold">
+                                <input id="inpFieldSoil" type="text" placeholder="Masalan: Bo‘z tuproq" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#144835] outline-none font-bold">
                             </div>
                             <div>
                                 <label for="inpFieldDate" class="block font-bold text-slate-700 mb-1">Ekilgan sana</label>
-                                <input id="inpFieldDate" type="date" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#174C35] outline-none font-bold">
+                                <input id="inpFieldDate" type="date" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#144835] outline-none font-bold">
                             </div>
                         </div>
                         <div>
                             <label for="inpFieldNotes" class="block font-bold text-slate-700 mb-1">Izoh</label>
-                            <input id="inpFieldNotes" type="text" placeholder="Nav, sxema yoki qo‘shimcha eslatma" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#174C35] outline-none font-bold">
+                            <input id="inpFieldNotes" type="text" placeholder="Nav, sxema yoki qo‘shimcha eslatma" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#144835] outline-none font-bold">
                         </div>
                         <div class="flex items-center justify-end gap-2 pt-1">
                             <button type="button" onclick="toggleInlineForm('dbFieldFormWrap')" class="sf-btn">Bekor qilish</button>
@@ -1402,40 +1410,40 @@
                 <div id="dashAddressesSection" class="dash-card p-5 sm:p-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
                         <div class="flex items-center gap-2.5">
-                            <span class="w-9 h-9 rounded-xl bg-[#E6F0E8] text-[#174C35] flex items-center justify-center text-sm">
+                            <span class="w-9 h-9 rounded-xl bg-[#F2E9DB] text-[#402022] flex items-center justify-center text-sm">
                                 <i class="fa-solid fa-location-dot"></i>
                             </span>
                             <div>
-                                <h2 class="text-base font-black text-[#0F172A]">Saqlangan manzillar</h2>
+                                <h2 class="text-base font-black text-[#402022]">Saqlangan manzillar</h2>
                                 <p class="text-[11px] font-semibold text-slate-500">Buyurtma va xo‘jalik manzillaringiz</p>
                             </div>
                         </div>
-                        <button type="button" onclick="toggleInlineForm('dbAddressFormWrap')" class="px-3.5 py-2 rounded-xl bg-[#174C35] hover:bg-[#113A28] text-white text-xs font-extrabold transition">
+                        <button type="button" onclick="toggleInlineForm('dbAddressFormWrap')" class="px-3.5 py-2 rounded-xl bg-[#FF6800] hover:bg-[#FF8F29] text-white text-xs font-extrabold transition">
                             + Manzil qo‘shish
                         </button>
                     </div>
 
-                    <form id="dbAddressFormWrap" onsubmit="saveNewDbAddress(event)" class="hidden mb-5 p-4 rounded-2xl bg-[#F5F8F5] border border-[#E6F0E8] space-y-3 text-xs">
+                    <form id="dbAddressFormWrap" onsubmit="saveNewDbAddress(event)" class="hidden mb-5 p-4 rounded-2xl bg-[#FBF7F0] border border-[#F2E9DB] space-y-3 text-xs">
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
                                 <label for="inpAddrLabel" class="block font-bold text-slate-700 mb-1">Nomi (yorliq)</label>
-                                <input id="inpAddrLabel" type="text" required placeholder="Masalan: Xo‘jalik, Uy" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#174C35] outline-none font-bold">
+                                <input id="inpAddrLabel" type="text" required placeholder="Masalan: Xo‘jalik, Uy" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#144835] outline-none font-bold">
                             </div>
                             <div>
                                 <label for="inpAddrRegion" class="block font-bold text-slate-700 mb-1">Viloyat</label>
-                                <input id="inpAddrRegion" type="text" required placeholder="Samarqand" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#174C35] outline-none font-bold">
+                                <input id="inpAddrRegion" type="text" required placeholder="Samarqand" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#144835] outline-none font-bold">
                             </div>
                             <div>
                                 <label for="inpAddrDistrict" class="block font-bold text-slate-700 mb-1">Tuman</label>
-                                <input id="inpAddrDistrict" type="text" required placeholder="Jomboy" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#174C35] outline-none font-bold">
+                                <input id="inpAddrDistrict" type="text" required placeholder="Jomboy" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#144835] outline-none font-bold">
                             </div>
                         </div>
                         <div>
                             <label for="inpAddrLine" class="block font-bold text-slate-700 mb-1">Aniq manzil / mo‘ljal</label>
-                            <input id="inpAddrLine" type="text" required placeholder="Qishloq, mahalla, ko‘cha, uy..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#174C35] outline-none font-bold">
+                            <input id="inpAddrLine" type="text" required placeholder="Qishloq, mahalla, ko‘cha, uy..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#144835] outline-none font-bold">
                         </div>
                         <label class="inline-flex items-center gap-2 font-bold text-slate-700 cursor-pointer">
-                            <input id="inpAddrDefault" type="checkbox" class="rounded accent-[#174C35]"> Asosiy manzil sifatida belgilash
+                            <input id="inpAddrDefault" type="checkbox" class="rounded accent-[#144835]"> Asosiy manzil sifatida belgilash
                         </label>
                         <div class="flex items-center justify-end gap-2 pt-1">
                             <button type="button" onclick="toggleInlineForm('dbAddressFormWrap')" class="sf-btn">Bekor qilish</button>
@@ -1456,7 +1464,7 @@
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-black mb-2">
                         <i class="fa-solid fa-clock"></i> Tez kunda ishga tushadi
                     </span>
-                    <h2 class="text-lg sm:text-xl font-black text-[#0F172A]">Onlayn to‘lov usullari</h2>
+                    <h2 class="text-lg sm:text-xl font-black text-[#402022]">Onlayn to‘lov usullari</h2>
                     <p class="text-xs sm:text-sm font-semibold text-slate-600 max-w-md mx-auto mt-1.5">
                         Tez orada <strong>Uzcard, Humo, Click va Payme</strong> kartalaringizni shaxsiy kabinetga ulash hamda bir bosishda to‘lov qilish imkoniyati qo‘shiladi.
                     </p>
@@ -1473,7 +1481,7 @@
 
                 <div id="dashPaymentsHistoryCard" class="dash-card p-5 sm:p-6 hidden">
                     <div class="pb-3 mb-4 border-b border-slate-100">
-                        <h3 class="text-base font-black text-[#0F172A]">To‘lovlar tarixi</h3>
+                        <h3 class="text-base font-black text-[#402022]">To‘lovlar tarixi</h3>
                         <p class="text-[11px] font-semibold text-slate-500">Tasdiqlangan va qayd etilgan to‘lovlar</p>
                     </div>
                     <div id="dashPaymentsHistory"></div>
@@ -1507,30 +1515,30 @@
             <div id="tabPanel_help" class="hidden space-y-5">
                 <div class="dash-card p-5 sm:p-6 space-y-4">
                     <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-                        <span class="w-9 h-9 rounded-xl bg-[#E6F0E8] text-[#174C35] flex items-center justify-center text-sm">
+                        <span class="w-9 h-9 rounded-xl bg-[#F2E9DB] text-[#402022] flex items-center justify-center text-sm">
                             <i class="fa-solid fa-headset"></i>
                         </span>
                         <div>
-                            <h2 class="text-base font-black text-[#0F172A]">Yordam va agronom maslahati</h2>
-                            <p class="text-[11px] font-semibold text-slate-500">Bog‘bon Agromarket qo‘llab-quvvatlash xizmati</p>
+                            <h2 class="text-base font-black text-[#402022]">Yordam va agronom maslahati</h2>
+                            <p class="text-[11px] font-semibold text-slate-500">Bog‘Bon Agromarket qo‘llab-quvvatlash xizmati</p>
                         </div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <a href="https://t.me/Mr_kamolov_571" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-[#F5F8F5] hover:bg-[#E6F0E8] border border-[#2E7650]/20 flex items-center gap-3.5 transition">
-                            <span class="w-11 h-11 rounded-xl bg-[#174C35] text-white flex items-center justify-center text-lg shrink-0">
+                        <a href="https://t.me/Mr_kamolov_571" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-[#FBF7F0] hover:bg-[#F2E9DB] border border-[#00774A]/20 flex items-center gap-3.5 transition">
+                            <span class="w-11 h-11 rounded-xl bg-[#FF6800] text-white flex items-center justify-center text-lg shrink-0">
                                 <i class="fa-brands fa-telegram"></i>
                             </span>
                             <div>
-                                <div class="text-sm font-black text-[#0F172A]">Telegram orqali yozish</div>
+                                <div class="text-sm font-black text-[#402022]">Telegram orqali yozish</div>
                                 <div class="text-xs font-semibold text-slate-600">@Mr_kamolov_571 &bull; Tezkor javob</div>
                             </div>
                         </a>
-                        <a href="tel:+998938898808" class="p-4 rounded-2xl bg-[#FFF3E6] hover:bg-[#FFEDD5] border border-[#FDBA74] flex items-center gap-3.5 transition">
-                            <span class="w-11 h-11 rounded-xl bg-[#FF6400] text-white flex items-center justify-center text-lg shrink-0">
+                        <a href="tel:+998938898808" class="p-4 rounded-2xl bg-[#FFF1E3] hover:bg-[#FFF1E3] border border-[#FF8F29] flex items-center gap-3.5 transition">
+                            <span class="w-11 h-11 rounded-xl bg-[#FF6800] text-white flex items-center justify-center text-lg shrink-0">
                                 <i class="fa-solid fa-phone"></i>
                             </span>
                             <div>
-                                <div class="text-sm font-black text-[#0F172A]">Qo‘ng‘iroq qilish</div>
+                                <div class="text-sm font-black text-[#402022]">Qo‘ng‘iroq qilish</div>
                                 <div class="text-xs font-semibold text-slate-600">+998 93 889 88 08</div>
                             </div>
                         </a>
@@ -1544,8 +1552,8 @@
 <!-- SAVAT DRAWER (AKKAUNT ICHIDA) -->
 <div id="dashCartModal" class="fixed inset-0 z-[10030] hidden" role="dialog" aria-modal="true" aria-labelledby="dashCartTitle">
     <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" onclick="closeAccountCartDrawer()"></div>
-    <aside class="relative ml-auto h-full w-full max-w-md bg-white shadow-2xl flex flex-col border-l border-[#1639A2]/15">
-        <div class="px-5 py-4 flex items-center justify-between gap-3 text-white shrink-0" style="background:linear-gradient(125deg,#1639A2,#21C44A);">
+    <aside class="relative ml-auto h-full w-full max-w-md bg-white shadow-2xl flex flex-col border-l border-[#144835]/15">
+        <div class="px-5 py-4 flex items-center justify-between gap-3 text-white shrink-0" style="background:linear-gradient(125deg,#144835,#00774A);">
             <div class="flex items-center gap-3 min-w-0">
                 <span class="w-10 h-10 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center shrink-0">
                     <i data-lucide="shopping-cart" class="w-5 h-5"></i>
@@ -1569,31 +1577,31 @@
             <div id="dashCartItemsList" class="space-y-2.5"></div>
 
             <form id="dashCartCheckoutForm" onsubmit="handleDashCartCheckout(event)" class="hidden pt-4 border-t border-slate-200 space-y-3 text-xs">
-                <div class="text-sm font-black text-[#1639A2]">Buyurtma ma’lumotlari</div>
+                <div class="text-sm font-black text-[#402022]">Buyurtma ma’lumotlari</div>
 
                 <div>
                     <label for="dashCartName" class="block font-bold text-slate-700 mb-1">Ism-familiya</label>
-                    <input id="dashCartName" type="text" required placeholder="To‘liq ismingiz" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#1639A2] font-bold outline-none transition">
+                    <input id="dashCartName" type="text" required placeholder="To‘liq ismingiz" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#144835] font-bold outline-none transition">
                 </div>
 
                 <div>
                     <label for="dashCartPhone" class="block font-bold text-slate-700 mb-1">Telefon raqam</label>
-                    <input id="dashCartPhone" type="tel" required placeholder="+998 90 123 45 67" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#1639A2] font-bold outline-none transition">
+                    <input id="dashCartPhone" type="tel" required placeholder="+998 90 123 45 67" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#144835] font-bold outline-none transition">
                 </div>
 
                 <div id="dashCartAddrSelectWrap" class="hidden">
                     <label for="dashCartAddrSelect" class="block font-bold text-slate-700 mb-1">Saqlangan manzildan tanlash</label>
-                    <select id="dashCartAddrSelect" onchange="applySelectedCartAddress(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#1639A2] font-bold outline-none transition"></select>
+                    <select id="dashCartAddrSelect" onchange="applySelectedCartAddress(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#144835] font-bold outline-none transition"></select>
                 </div>
 
                 <div>
                     <label for="dashCartAddress" class="block font-bold text-slate-700 mb-1">Yetkazib berish manzili</label>
-                    <input id="dashCartAddress" type="text" placeholder="Viloyat, tuman, qishloq / mo‘ljal" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#1639A2] font-bold outline-none transition">
+                    <input id="dashCartAddress" type="text" placeholder="Viloyat, tuman, qishloq / mo‘ljal" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#144835] font-bold outline-none transition">
                 </div>
 
                 <div>
                     <label for="dashCartPayment" class="block font-bold text-slate-700 mb-1">To‘lov usuli</label>
-                    <select id="dashCartPayment" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#1639A2] font-bold outline-none transition">
+                    <select id="dashCartPayment" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#144835] font-bold outline-none transition">
                         <option value="cash">Naqd pul (yetkazib berilganda)</option>
                         <option value="transfer">Pul o‘tkazish</option>
                         <option value="card">Karta / kelishuv asosida</option>
@@ -1602,23 +1610,23 @@
 
                 <div>
                     <label for="dashCartNote" class="block font-bold text-slate-700 mb-1">Izoh (ixtiyoriy)</label>
-                    <textarea id="dashCartNote" rows="2" placeholder="Qo‘shimcha istak yoki yetkazish vaqti..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#1639A2] font-semibold outline-none transition resize-none"></textarea>
+                    <textarea id="dashCartNote" rows="2" placeholder="Qo‘shimcha istak yoki yetkazish vaqti..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#144835] font-semibold outline-none transition resize-none"></textarea>
                 </div>
             </form>
         </div>
 
-        <div id="dashCartFooter" class="hidden p-4 sm:p-5 border-t border-slate-200 bg-[#F5F8FC] space-y-3 shrink-0">
+        <div id="dashCartFooter" class="hidden p-4 sm:p-5 border-t border-slate-200 bg-[#FBF7F0] space-y-3 shrink-0">
             <div class="space-y-1 text-xs">
                 <div class="flex items-center justify-between font-bold text-slate-600">
                     <span>Narxi ko‘rsatilganlar jami:</span>
-                    <span id="dashCartTotalSum" class="text-base font-black text-[#1639A2]">0 so‘m</span>
+                    <span id="dashCartTotalSum" class="text-base font-black text-[#402022]">0 so‘m</span>
                 </div>
-                <div id="dashCartNegRow" class="hidden items-center justify-between font-bold text-[#D95500]">
+                <div id="dashCartNegRow" class="hidden items-center justify-between font-bold text-[#FF8F29]">
                     <span>Narxi kelishiladigan mahsulotlar:</span>
                     <span id="dashCartNegCount">0 ta</span>
                 </div>
             </div>
-            <button id="btnDashCheckout" type="submit" form="dashCartCheckoutForm" class="w-full py-3.5 px-4 rounded-xl text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed" style="background:linear-gradient(125deg,#1639A2,#21C44A);">
+            <button id="btnDashCheckout" type="submit" form="dashCartCheckoutForm" class="w-full py-3.5 px-4 rounded-xl text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed" style="background:linear-gradient(125deg,#144835,#00774A);">
                 <i class="fa-solid fa-check-circle"></i>
                 <span>Buyurtmani rasmiylashtirish</span>
             </button>
@@ -1627,7 +1635,7 @@
 </div>
 
 <!-- TOAST -->
-<div id="dashToast" class="fixed bottom-5 right-5 z-[10050] hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#174C35] text-white text-xs font-extrabold shadow-xl border border-[#2E7650]">
+<div id="dashToast" class="fixed bottom-5 right-5 z-[10050] hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#FF6800] text-white text-xs font-extrabold shadow-xl border border-[#00774A]">
     <i class="fa-solid fa-circle-check text-emerald-300"></i>
     <span id="dashToastText">Bajarildi</span>
 </div>
@@ -1723,24 +1731,24 @@
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/js/config.js"></script>
-<script src="/js/account/auth.js"></script>
-<script src="/js/ai-scanner.js"></script>
-<script src="/js/agro-chat.js"></script>
-<script src="/js/fertilizer-calc.js"></script>
-<script src="/js/agro-calendar.js?v=20261218"></script>
-<script src="/js/app.js?v=20261215"></script>
-<script src="/js/scanner-multi-camera.js"></script>
-<script type="module" src="/js/account/orders.js"></script>
-<script src="/js/favorites.js?v=20261219"></script>
+<script src="/js/config.js?v=20261223"></script>
+<script src="/js/account/auth.js?v=20261223"></script>
+<script src="/js/ai-scanner.js?v=20261223"></script>
+<script src="/js/agro-chat.js?v=20261223"></script>
+<script src="/js/fertilizer-calc.js?v=20261223"></script>
+<script src="/js/agro-calendar.js?v=20261223"></script>
+<script src="/js/app.js?v=20261223"></script>
+<script src="/js/scanner-multi-camera.js?v=20261223"></script>
+<script type="module" src="/js/account/orders.js?v=20261223"></script>
+<script src="/js/favorites.js?v=20261223"></script>
 
 <!-- Bog'bon Sozlamalar modullari (tartib muhim) -->
-<link rel="stylesheet" href="/css/account-settings.css?v=20261220" />
-<script src="/js/account/settings-profile.js?v=20261220"></script>
-<script src="/js/account/settings-appearance.js?v=20261220"></script>
-<script src="/js/account/settings-security.js?v=20261220"></script>
-<script src="/js/account/settings-account.js"></script>
-<script src="/js/account/settings-controller.js?v=20261220"></script>
+<link rel="stylesheet" href="/css/account-settings.css?v=20261223" />
+<script src="/js/account/settings-profile.js?v=20261223"></script>
+<script src="/js/account/settings-appearance.js?v=20261223"></script>
+<script src="/js/account/settings-security.js?v=20261223"></script>
+<script src="/js/account/settings-account.js?v=20261223"></script>
+<script src="/js/account/settings-controller.js?v=20261223"></script>
 
 <script>
     const DASH_PROFILE_KEY = 'bogbon_user_profile_v1';
@@ -1848,7 +1856,7 @@
 
     function safeCssColor(color) {
         const s = String(color || '').trim();
-        return /^#[0-9a-f]{3,8}$|^rgba?\([0-9.,\s]+\)$|^[a-z]+$/i.test(s) ? s : '#2E7650';
+        return /^#[0-9a-f]{3,8}$|^rgba?\([0-9.,\s]+\)$|^[a-z]+$/i.test(s) ? s : '#00774A';
     }
 
     function getSb() {
@@ -1901,8 +1909,8 @@
         if (/deliver|yakun|complet|done|yetkazil/.test(low)) return { label: st === 'delivered' ? 'Yetkazilgan' : (st === 'completed' ? 'Yakunlangan' : st), cls: 'bg-emerald-100 text-emerald-800', active: false };
         if (/ship|yol|yo'l|transit/.test(low)) return { label: st === 'shipped' ? 'Yo‘lda' : st, cls: 'bg-sky-100 text-sky-800', active: true };
         if (/process|confirm|tasdiq|tayyor/.test(low)) return { label: st === 'processing' ? 'Tayyorlanmoqda' : (st === 'confirmed' ? 'Tasdiqlangan' : st), cls: 'bg-amber-100 text-amber-800', active: true };
-        if (/new|pending|yangi|kut/.test(low)) return { label: (st === 'pending' || st === 'new') ? 'Qabul qilingan' : st, cls: 'bg-[#E6F0E8] text-[#174C35]', active: true };
-        return { label: st, cls: 'bg-[#E6F0E8] text-[#174C35]', active: true };
+        if (/new|pending|yangi|kut/.test(low)) return { label: (st === 'pending' || st === 'new') ? 'Qabul qilingan' : st, cls: 'bg-[#F2E9DB] text-[#402022]', active: true };
+        return { label: st, cls: 'bg-[#F2E9DB] text-[#402022]', active: true };
     }
 
     function getDisplayLocation() {
@@ -2067,8 +2075,8 @@
             listEl.innerHTML = `
                 <div class="sf-empty" style="margin:24px 0;">
                     <span class="sf-empty-icon"><i data-lucide="shopping-cart"></i></span>
-                    <div style="font-size:15px;font-weight:800;color:#1639A2;">Savatingiz hozircha bo‘sh</div>
-                    <div style="font-size:12.5px;color:#586C61;">Katalogdan kerakli o‘g‘it, urug‘ yoki vositalarni qo‘shing.</div>
+                    <div style="font-size:15px;font-weight:800;color:#144835;">Savatingiz hozircha bo‘sh</div>
+                    <div style="font-size:12.5px;color:#746767;">Katalogdan kerakli o‘g‘it, urug‘ yoki vositalarni qo‘shing.</div>
                     <a href="/" class="sf-btn sf-btn-primary" style="margin-top:6px;">Katalogga o‘tish</a>
                 </div>
             `;
@@ -2094,17 +2102,17 @@
             const lineTotalText = price > 0 ? formatMoney(price * qty) : 'Kelishiladi';
 
             return `
-                <div class="p-3 rounded-2xl bg-[#F5F8FC] border border-[#1639A2]/12 flex items-start gap-3">
+                <div class="p-3 rounded-2xl bg-[#FBF7F0] border border-[#144835]/12 flex items-start gap-3">
                     <div class="w-14 h-14 rounded-xl bg-white border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center">
                         ${imgUrl
-                            ? `<img src="${esc(imgUrl)}" alt="${esc(title)}" class="w-full h-full object-contain p-1" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><span style="display:none;" class="w-full h-full items-center justify-center text-[#21C44A]"><i class="fa-solid fa-seedling"></i></span>`
-                            : `<span class="text-[#21C44A]"><i class="fa-solid fa-seedling"></i></span>`
+                            ? `<img src="${esc(imgUrl)}" alt="${esc(title)}" class="w-full h-full object-contain p-1" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><span style="display:none;" class="w-full h-full items-center justify-center text-[#00774A]"><i class="fa-solid fa-seedling"></i></span>`
+                            : `<span class="text-[#00774A]"><i class="fa-solid fa-seedling"></i></span>`
                         }
                     </div>
                     <div class="min-w-0 flex-1">
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
-                                <p class="text-xs font-black text-[#0F172A] leading-snug line-clamp-2">${esc(title)}</p>
+                                <p class="text-xs font-black text-[#402022] leading-snug line-clamp-2">${esc(title)}</p>
                                 <p class="text-[11px] font-semibold text-slate-500 mt-0.5">${cat ? esc(cat) + ' • ' : ''}${esc(priceText)} / ${esc(unitLabel)}</p>
                             </div>
                             <button type="button" data-cart-del="${idx}" class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 text-[11px]" title="O‘chirish">
@@ -2113,11 +2121,11 @@
                         </div>
                         <div class="mt-2 flex items-center justify-between gap-2">
                             <div class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg p-0.5">
-                                <button type="button" data-cart-dec="${idx}" class="w-6 h-6 rounded-md hover:bg-slate-100 font-black text-xs text-[#1639A2]">-</button>
-                                <span class="w-6 text-center text-xs font-extrabold text-[#0F172A]">${qty}</span>
-                                <button type="button" data-cart-inc="${idx}" class="w-6 h-6 rounded-md hover:bg-slate-100 font-black text-xs text-[#1639A2]">+</button>
+                                <button type="button" data-cart-dec="${idx}" class="w-6 h-6 rounded-md hover:bg-slate-100 font-black text-xs text-[#402022]">-</button>
+                                <span class="w-6 text-center text-xs font-extrabold text-[#402022]">${qty}</span>
+                                <button type="button" data-cart-inc="${idx}" class="w-6 h-6 rounded-md hover:bg-slate-100 font-black text-xs text-[#402022]">+</button>
                             </div>
-                            <span class="text-xs font-black ${price > 0 ? 'text-[#1639A2]' : 'text-[#D95500]'}">${esc(lineTotalText)}</span>
+                            <span class="text-xs font-black ${price > 0 ? 'text-[#402022]' : 'text-[#FF8F29]'}">${esc(lineTotalText)}</span>
                         </div>
                     </div>
                 </div>
@@ -2344,8 +2352,8 @@
                 card.innerHTML = `
                     <div class="sf-empty" style="border-style:solid;background:transparent;">
                         <span class="sf-empty-icon"><i data-lucide="cloud-off"></i></span>
-                        <div style="font-size:14px;font-weight:800;color:#174C35;">Ob-havo ma’lumotlari topilmadi</div>
-                        <div style="font-size:12.5px;color:#586C61;">Hudud ob-havosini yangilash uchun qayta urinib ko‘ring.</div>
+                        <div style="font-size:14px;font-weight:800;color:#144835;">Ob-havo ma’lumotlari topilmadi</div>
+                        <div style="font-size:12.5px;color:#746767;">Hudud ob-havosini yangilash uchun qayta urinib ko‘ring.</div>
                         <button type="button" onclick="_weatherRetryCount=0;renderCompactDashboardWeather();" class="sf-btn" style="margin-top:4px;">Qayta urinish</button>
                     </div>
                 `;
@@ -2360,9 +2368,9 @@
         const isNight = !!disp.isNight;
         card.classList.toggle('is-night', isNight);
 
-        const textMain = isNight ? 'text-white' : 'text-[#174C35]';
-        const textSub = isNight ? 'text-emerald-100/80' : 'text-[#586C61]';
-        const chipBg = isNight ? 'bg-white/10 border-white/15 text-white' : 'bg-white/90 border-[#174C35]/15 text-[#26372F]';
+        const textMain = isNight ? 'text-white' : 'text-[#402022]';
+        const textSub = isNight ? 'text-emerald-100/80' : 'text-[#746767]';
+        const chipBg = isNight ? 'bg-white/10 border-white/15 text-white' : 'bg-white/90 border-[#144835]/15 text-[#402022]';
 
         const tempStr = disp.temp !== null && disp.temp !== undefined ? `${disp.temp > 0 ? '+' : ''}${disp.temp}°C` : '--°C';
         const tMaxStr = disp.tMax !== null && disp.tMax !== undefined ? `${disp.tMax > 0 ? '+' : ''}${disp.tMax}°` : '--';
@@ -2377,11 +2385,11 @@
         if (heroTemp) heroTemp.textContent = tempStr;
         if (heroCond) heroCond.textContent = disp.condText || 'Ob-havo holati';
         if (heroLoc) heroLoc.textContent = [w.district, w.region].filter(Boolean).join(', ') || getDisplayLocation();
-        if (heroIcon) heroIcon.innerHTML = `<i class="fa-solid ${esc(dispIcon)}" style="color:#E6F0E8;"></i>`;
+        if (heroIcon) heroIcon.innerHTML = `<i class="fa-solid ${esc(dispIcon)}" style="color:#E6F4EA;"></i>`;
 
         const previewDays = (Array.isArray(w.days10) ? w.days10 : []).slice(0, 6);
         const miniDaysHtml = previewDays.map(d => `
-            <button type="button" onclick="openDashboardAgroCalendar('dashboard')" class="flex-1 min-w-[68px] p-2 rounded-xl border ${isNight ? 'bg-white/10 border-white/15 hover:border-emerald-300' : 'bg-white/95 border-[#174C35]/10 hover:border-[#2E7650]'} text-center transition">
+            <button type="button" onclick="openDashboardAgroCalendar('dashboard')" class="flex-1 min-w-[68px] p-2 rounded-xl border ${isNight ? 'bg-white/10 border-white/15 hover:border-emerald-300' : 'bg-white/95 border-[#144835]/10 hover:border-[#00774A]'} text-center transition">
                 <div class="text-[10.5px] font-extrabold ${textMain}">${esc(d.label)}</div>
                 <div class="text-[9.5px] ${textSub}">${esc(d.dateLabel)}</div>
                 <i class="fa-solid ${esc(safeFaIcon(d.icon))} my-1 text-sm" style="color:${esc(safeCssColor(d.color))};"></i>
@@ -2391,7 +2399,7 @@
         `).join('');
 
         let agroTip = 'Dala va bog‘ ishlari uchun qulay ob-havo sharoiti.';
-        let tipTone = isNight ? 'bg-emerald-950/70 border-emerald-700 text-emerald-100' : 'bg-[#E6F0E8] border-[#2E7650]/25 text-[#174C35]';
+        let tipTone = isNight ? 'bg-emerald-950/70 border-emerald-700 text-emerald-100' : 'bg-[#F2E9DB] border-[#00774A]/25 text-[#402022]';
         if ((disp.tMin ?? 5) < 0) {
             agroTip = `Diqqat! Harorat ${disp.tMin}°C gacha pasayadi — ko‘chat va issiqxonani himoyalang.`;
             tipTone = 'bg-rose-50 border-rose-200 text-rose-800';
@@ -2405,18 +2413,18 @@
 
         card.innerHTML = `
             <div>
-                <div class="flex items-center justify-between gap-2 flex-wrap pb-3 mb-3 border-b ${isNight ? 'border-white/15' : 'border-[#174C35]/10'}">
+                <div class="flex items-center justify-between gap-2 flex-wrap pb-3 mb-3 border-b ${isNight ? 'border-white/15' : 'border-[#144835]/10'}">
                     <div class="flex items-center gap-2.5">
-                        <span class="w-9 h-9 rounded-xl bg-[#174C35] text-white flex items-center justify-center text-xs shadow-sm"><i class="fa-solid fa-cloud-sun-rain"></i></span>
+                        <span class="w-9 h-9 rounded-xl bg-[#FF6800] text-white flex items-center justify-center text-xs shadow-sm"><i class="fa-solid fa-cloud-sun-rain"></i></span>
                         <div>
                             <div class="text-sm font-black ${textMain}">Ob-havo</div>
-                            <div class="text-[11.5px] font-bold ${textSub}"><i class="fa-solid fa-location-dot text-[#2E7650]"></i> ${esc([w.district, w.region].filter(Boolean).join(', ') || 'Hudud')}</div>
+                            <div class="text-[11.5px] font-bold ${textSub}"><i class="fa-solid fa-location-dot text-[#00774A]"></i> ${esc([w.district, w.region].filter(Boolean).join(', ') || 'Hudud')}</div>
                         </div>
                     </div>
                     <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="window.BogbonWeatherService.refreshWeatherAndLocation(false)" class="px-2.5 py-1.5 rounded-xl border ${chipBg} text-[11px] font-extrabold hover:border-[#2E7650] transition" title="Yangilash"><i class="fa-solid fa-arrows-rotate text-[#2E7650]"></i></button>
-                        <button type="button" onclick="window.BogbonWeatherService.refreshWeatherAndLocation(true)" class="px-2.5 py-1.5 rounded-xl border ${chipBg} text-[11px] font-extrabold hover:border-[#2E7650] transition" title="GPS joylashuv"><i class="fa-solid fa-crosshairs text-[#2E7650]"></i></button>
-                        <button type="button" onclick="openDashboardAgroCalendar('dashboard')" class="px-3 py-1.5 rounded-xl bg-[#174C35] hover:bg-[#113A28] text-white text-[11px] font-extrabold transition">10 kunlik &rarr;</button>
+                        <button type="button" onclick="window.BogbonWeatherService.refreshWeatherAndLocation(false)" class="px-2.5 py-1.5 rounded-xl border ${chipBg} text-[11px] font-extrabold hover:border-[#00774A] transition" title="Yangilash"><i class="fa-solid fa-arrows-rotate text-[#00774A]"></i></button>
+                        <button type="button" onclick="window.BogbonWeatherService.refreshWeatherAndLocation(true)" class="px-2.5 py-1.5 rounded-xl border ${chipBg} text-[11px] font-extrabold hover:border-[#00774A] transition" title="GPS joylashuv"><i class="fa-solid fa-crosshairs text-[#00774A]"></i></button>
+                        <button type="button" onclick="openDashboardAgroCalendar('dashboard')" class="px-3 py-1.5 rounded-xl bg-[#FF6800] hover:bg-[#FF8F29] text-white text-[11px] font-extrabold transition">10 kunlik &rarr;</button>
                     </div>
                 </div>
                 <div class="flex items-center justify-between gap-3 flex-wrap mb-3">
@@ -2425,15 +2433,15 @@
                         <div>
                             <div class="flex items-center gap-2">
                                 <span class="text-2xl sm:text-3xl font-black ${textMain}">${esc(tempStr)}</span>
-                                <span class="px-2 py-0.5 rounded-full text-[10.5px] font-extrabold ${isNight ? 'bg-white/15 text-emerald-200' : 'bg-[#E6F0E8] text-[#174C35]'}">${esc(disp.dateBadge || '')}</span>
+                                <span class="px-2 py-0.5 rounded-full text-[10.5px] font-extrabold ${isNight ? 'bg-white/15 text-emerald-200' : 'bg-[#F2E9DB] text-[#402022]'}">${esc(disp.dateBadge || '')}</span>
                             </div>
                             <div class="text-xs font-bold ${textSub} mt-0.5">${esc(disp.condText || '')} &bull; Yuqori: <strong>${esc(tMaxStr)}</strong> / Past: <strong>${esc(tMinStr)}</strong></div>
                         </div>
                     </div>
                     <div class="grid grid-cols-3 gap-2 text-center">
-                        <div class="px-2.5 py-1.5 rounded-xl border ${chipBg}"><div class="text-[10px] font-bold ${textSub}">Namlik</div><div class="text-xs font-black text-sky-600">${esc(disp.humidity ?? 0)}%</div></div>
-                        <div class="px-2.5 py-1.5 rounded-xl border ${chipBg}"><div class="text-[10px] font-bold ${textSub}">Shamol</div><div class="text-xs font-black text-[#2E7650]">${esc(disp.windSpeed ?? 0)} km/s</div></div>
-                        <div class="px-2.5 py-1.5 rounded-xl border ${chipBg}"><div class="text-[10px] font-bold ${textSub}">Yog‘in</div><div class="text-xs font-black text-blue-600">${esc(disp.precipProb ?? 0)}%</div></div>
+                        <div class="px-2.5 py-1.5 rounded-xl border ${chipBg}"><div class="text-[10px] font-bold ${textSub}">Namlik</div><div class="text-xs font-black">${esc(disp.humidity ?? 0)}%</div></div>
+                        <div class="px-2.5 py-1.5 rounded-xl border ${chipBg}"><div class="text-[10px] font-bold ${textSub}">Shamol</div><div class="text-xs font-black">${esc(disp.windSpeed ?? 0)} km/s</div></div>
+                        <div class="px-2.5 py-1.5 rounded-xl border ${chipBg}"><div class="text-[10px] font-bold ${textSub}">Yog‘in</div><div class="text-xs font-black">${esc(disp.precipProb ?? 0)}%</div></div>
                     </div>
                 </div>
                 <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">${miniDaysHtml || `<div class="text-xs ${textSub}">Prognoz ma’lumotlari mavjud emas.</div>`}</div>
@@ -2534,23 +2542,23 @@
         if (calDoneEl) calDoneEl.textContent = doneTotal;
         if (calListEl) {
             if (totalLocalFields.length === 0 && dbFields.length === 0) {
-                calListEl.innerHTML = `<div class="sf-empty" style="padding:18px 14px;"><span class="sf-empty-icon"><i data-lucide="calendar-plus"></i></span><div style="font-size:13px;font-weight:800;color:#174C35;">Rejalashtirilgan bosqichlar yo‘q</div><div style="font-size:12px;color:#586C61;">Dala qo‘shilganda agro-taqvim vazifalari shu yerda ko‘rinadi.</div></div>`;
+                calListEl.innerHTML = `<div class="sf-empty" style="padding:18px 14px;"><span class="sf-empty-icon"><i data-lucide="calendar-plus"></i></span><div style="font-size:13px;font-weight:800;color:#144835;">Rejalashtirilgan bosqichlar yo‘q</div><div style="font-size:12px;color:#746767;">Dala qo‘shilganda agro-taqvim vazifalari shu yerda ko‘rinadi.</div></div>`;
             } else if (totalLocalFields.length > 0) {
                 calListEl.innerHTML = totalLocalFields.slice(0, 4).map(f => {
                     const cropTitle = CROP_LABELS[f.cropId] || f.cropId;
                     const doneCount = Math.min(7, doneIds.filter(id => String(id).startsWith(String(f.id) + '_p_')).length);
                     return `
-                        <button type="button" onclick="openDashboardAgroCalendar('my_fields')" class="w-full text-left p-2.5 rounded-xl border border-[#174C35]/10 bg-[#F5F8F5] hover:bg-[#E6F0E8] flex items-center justify-between gap-2 transition">
-                            <span class="text-xs font-bold text-[#26372F] truncate">${esc(cropTitle)}</span>
-                            <span class="px-2 py-0.5 rounded-full bg-white text-[#174C35] text-[11px] font-extrabold shrink-0">${doneCount}/7 bosqich</span>
+                        <button type="button" onclick="openDashboardAgroCalendar('my_fields')" class="w-full text-left p-2.5 rounded-xl border border-[#144835]/10 bg-[#FBF7F0] hover:bg-[#F2E9DB] flex items-center justify-between gap-2 transition">
+                            <span class="text-xs font-bold text-[#402022] truncate">${esc(cropTitle)}</span>
+                            <span class="px-2 py-0.5 rounded-full bg-white text-[#402022] text-[11px] font-extrabold shrink-0">${doneCount}/7 bosqich</span>
                         </button>
                     `;
                 }).join('');
             } else {
                 calListEl.innerHTML = dbFields.slice(0, 4).map(f => `
-                    <div class="p-2.5 rounded-xl border border-[#174C35]/10 bg-[#F5F8F5] flex items-center justify-between gap-2">
-                        <span class="text-xs font-bold text-[#26372F] truncate">${esc(f.field_name || f.crop_type)}</span>
-                        <span class="px-2 py-0.5 rounded-full bg-white text-[#174C35] text-[11px] font-extrabold shrink-0">${esc(f.area_ha || 0)} ga</span>
+                    <div class="p-2.5 rounded-xl border border-[#144835]/10 bg-[#FBF7F0] flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-[#402022] truncate">${esc(f.field_name || f.crop_type)}</span>
+                        <span class="px-2 py-0.5 rounded-full bg-white text-[#402022] text-[11px] font-extrabold shrink-0">${esc(f.area_ha || 0)} ga</span>
                     </div>
                 `).join('');
             }
@@ -2572,28 +2580,28 @@
                 return `
                     <div class="sf-empty">
                         <span class="sf-empty-icon"><i data-lucide="sprout"></i></span>
-                        <div style="font-size:15px;font-weight:800;color:#174C35;">Hali ekin maydoni qo‘shilmagan</div>
-                        <div style="font-size:13px;color:#586C61;max-width:400px;">Ekin turini, maydonni va sug‘orish usulini kiriting — barcha dalalaringiz akkauntingizda saqlanadi.</div>
+                        <div style="font-size:15px;font-weight:800;color:#144835;">Hali ekin maydoni qo‘shilmagan</div>
+                        <div style="font-size:13px;color:#746767;max-width:400px;">Ekin turini, maydonni va sug‘orish usulini kiriting — barcha dalalaringiz akkauntingizda saqlanadi.</div>
                         <button type="button" onclick="openAddFieldFromDash()" class="sf-btn sf-btn-primary" style="margin-top:4px;"><i data-lucide="plus"></i> Birinchi dalani qo‘shish</button>
                     </div>
                 `;
             }
             if (list.length === 0) {
-                return `<div class="sf-empty"><div style="font-size:13.5px;font-weight:700;color:#586C61;">Qidiruv bo‘yicha dala topilmadi.</div></div>`;
+                return `<div class="sf-empty"><div style="font-size:13.5px;font-weight:700;color:#746767;">Qidiruv bo‘yicha dala topilmadi.</div></div>`;
             }
             return `${isFull ? syncBanner : ''}<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 ${list.map(f => {
                     const isDb = f.source === 'db';
-                    const badgeCls = isDb ? 'bg-[#E6F0E8] text-[#174C35]' : 'bg-amber-100 text-amber-800';
+                    const badgeCls = isDb ? 'bg-[#F2E9DB] text-[#402022]' : 'bg-amber-100 text-amber-800';
                     const badgeTxt = isDb ? 'Bazaga saqlangan' : 'Mahalliy • Agro Calendar';
                     const progressHtml = (!isDb && typeof f.doneCount === 'number')
                         ? `<div class="mt-3 pt-3 border-t border-slate-100">
                                <div class="flex items-center justify-between text-[11.5px] font-extrabold mb-1">
                                    <span class="text-slate-500">Agro-reja bajarilishi:</span>
-                                   <span class="text-[#174C35]">${f.doneCount} / 7 bosqich</span>
+                                   <span class="text-[#402022]">${f.doneCount} / 7 bosqich</span>
                                </div>
-                               <div class="w-full h-2 rounded-full bg-[#E6F0E8] overflow-hidden">
-                                   <div class="h-full bg-[#174C35] rounded-full" style="width:${Math.round((f.doneCount / 7) * 100)}%"></div>
+                               <div class="w-full h-2 rounded-full bg-[#F2E9DB] overflow-hidden">
+                                   <div class="h-full bg-[#FF6800] rounded-full" style="width:${Math.round((f.doneCount / 7) * 100)}%"></div>
                                </div>
                            </div>`
                         : (f.notes ? `<div class="mt-2 pt-2 border-t border-slate-100 text-[11.5px] font-semibold text-slate-500">${esc(f.notes)}</div>` : '');
@@ -2604,14 +2612,14 @@
                                 <div class="flex items-center justify-between gap-2 mb-2">
                                     <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold ${badgeCls}">${badgeTxt}</span>
                                     <div class="flex items-center gap-2">
-                                        <span class="text-xs font-black text-[#174C35]">${esc(f.area)} ga</span>
+                                        <span class="text-xs font-black text-[#402022]">${esc(f.area)} ga</span>
                                         ${(isFull && isDb) ? `<button type="button" data-del-field="${esc(f.id)}" title="O‘chirish" class="w-6 h-6 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center text-[10px]"><i class="fa-solid fa-trash"></i></button>` : ''}
                                     </div>
                                 </div>
-                                <h3 class="text-sm sm:text-base font-black text-[#26372F]">${esc(f.name)}</h3>
+                                <h3 class="text-sm sm:text-base font-black text-[#402022]">${esc(f.name)}</h3>
                                 <div class="text-xs font-semibold text-slate-600 mt-0.5">${esc(f.crop)}${f.soil ? ` &bull; ${esc(f.soil)}` : ''}</div>
                                 <div class="text-[11.5px] font-semibold text-slate-500 mt-1">
-                                    ${f.plantedDate ? `<i class="fa-regular fa-calendar text-[#2E7650]"></i> ${esc(f.plantedDate)}` : ''}
+                                    ${f.plantedDate ? `<i class="fa-regular fa-calendar text-[#00774A]"></i> ${esc(f.plantedDate)}` : ''}
                                     ${f.irrigation ? `${f.plantedDate ? ' &bull; ' : ''}${esc(f.irrigation)}` : ''}
                                 </div>
                             </div>
@@ -2721,22 +2729,22 @@
         const box = document.getElementById('dashAddressesContainer');
         if (!box) return;
         if (!dbAddresses.length) {
-            box.innerHTML = `<div class="sf-empty"><span class="sf-empty-icon"><i data-lucide="map-pin"></i></span><div style="font-size:14px;font-weight:800;color:#174C35;">Hali manzil saqlanmagan</div><div style="font-size:12.5px;color:#586C61;">Buyurtmalarni tez rasmiylashtirish uchun manzil qo‘shing.</div></div>`;
+            box.innerHTML = `<div class="sf-empty"><span class="sf-empty-icon"><i data-lucide="map-pin"></i></span><div style="font-size:14px;font-weight:800;color:#144835;">Hali manzil saqlanmagan</div><div style="font-size:12.5px;color:#746767;">Buyurtmalarni tez rasmiylashtirish uchun manzil qo‘shing.</div></div>`;
             refreshLucide();
             return;
         }
         box.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">` + dbAddresses.map(a => `
-            <div class="p-4 rounded-2xl border ${a.is_default ? 'border-[#174C35] bg-[#EFF5F0]' : 'border-slate-200 bg-slate-50'} flex flex-col justify-between gap-2">
+            <div class="p-4 rounded-2xl border ${a.is_default ? 'border-[#144835] bg-[#F6EFE3]' : 'border-slate-200 bg-slate-50'} flex flex-col justify-between gap-2">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-1">
-                        <span class="text-xs font-black text-[#174C35]">${esc(a.label || 'Manzil')}</span>
-                        ${a.is_default ? `<span class="px-2 py-0.5 rounded-full bg-[#174C35] text-white text-[10px] font-extrabold">Asosiy</span>` : ''}
+                        <span class="text-xs font-black text-[#402022]">${esc(a.label || 'Manzil')}</span>
+                        ${a.is_default ? `<span class="px-2 py-0.5 rounded-full bg-[#FF6800] text-white text-[10px] font-extrabold">Asosiy</span>` : ''}
                     </div>
-                    <div class="text-xs font-bold text-[#26372F]">${esc([a.region, a.district].filter(Boolean).join(', '))}</div>
+                    <div class="text-xs font-bold text-[#402022]">${esc([a.region, a.district].filter(Boolean).join(', '))}</div>
                     <div class="text-[11.5px] font-semibold text-slate-600 mt-0.5">${esc(a.address_line || '')}</div>
                 </div>
                 <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200/70">
-                    ${!a.is_default ? `<button type="button" data-default-addr="${esc(a.id)}" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-[#174C35] text-[11px] font-extrabold text-[#174C35]">Asosiy qilish</button>` : ''}
+                    ${!a.is_default ? `<button type="button" data-default-addr="${esc(a.id)}" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-[#144835] text-[11px] font-extrabold text-[#402022]">Asosiy qilish</button>` : ''}
                     <button type="button" data-del-addr="${esc(a.id)}" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-[11px] font-extrabold text-rose-700">O‘chirish</button>
                 </div>
             </div>
@@ -3088,9 +3096,9 @@
 
         if (homeOrdersBox) {
             if (!sourceOrders.length) {
-                homeOrdersBox.innerHTML = `<div class="sf-empty"><span class="sf-empty-icon"><i data-lucide="package"></i></span><div style="font-size:14.5px;font-weight:800;color:#174C35;">Hozircha buyurtmalar mavjud emas</div><div style="font-size:13px;color:#586C61;">Katalogdan kerakli o‘g‘it yoki urug‘larni tanlab buyurtma berishingiz mumkin.</div></div>`;
+                homeOrdersBox.innerHTML = `<div class="sf-empty"><span class="sf-empty-icon"><i data-lucide="package"></i></span><div style="font-size:14.5px;font-weight:800;color:#144835;">Hozircha buyurtmalar mavjud emas</div><div style="font-size:13px;color:#746767;">Katalogdan kerakli o‘g‘it yoki urug‘larni tanlab buyurtma berishingiz mumkin.</div></div>`;
             } else if (!visible.length) {
-                homeOrdersBox.innerHTML = `<div class="sf-empty"><div style="font-size:13.5px;font-weight:700;color:#586C61;">Qidiruv bo‘yicha buyurtma topilmadi.</div></div>`;
+                homeOrdersBox.innerHTML = `<div class="sf-empty"><div style="font-size:13.5px;font-weight:700;color:#746767;">Qidiruv bo‘yicha buyurtma topilmadi.</div></div>`;
             } else {
                 homeOrdersBox.innerHTML = `<div class="sf-orders-wrap"><table class="sf-orders-table"><thead><tr><th>Raqam</th><th>Mahsulot</th><th>Summa</th><th>Sana</th><th>Holat</th></tr></thead><tbody>` +
                     visible.slice(0, 5).map(ord => {
@@ -3101,8 +3109,8 @@
                         return `<tr>
                             <td><strong>${esc(num)}</strong></td>
                             <td>${esc(summarizeOrderItems(ord))}</td>
-                            <td style="font-weight:800;color:#174C35;white-space:nowrap;">${esc(total)}</td>
-                            <td style="color:#586C61;white-space:nowrap;">${esc(dt)}</td>
+                            <td style="font-weight:800;color:#144835;white-space:nowrap;">${esc(total)}</td>
+                            <td style="color:#746767;white-space:nowrap;">${esc(dt)}</td>
                             <td><span class="inline-block px-2.5 py-0.5 rounded-full text-[11.5px] font-extrabold ${meta.cls}">${esc(meta.label)}</span></td>
                         </tr>`;
                     }).join('') + `</tbody></table></div>`;
@@ -3111,9 +3119,9 @@
 
         if (ordersBox) {
             if (!sourceOrders.length) {
-                ordersBox.innerHTML = `<div class="sf-empty"><span class="sf-empty-icon"><i data-lucide="package"></i></span><div style="font-size:14.5px;font-weight:800;color:#174C35;">Hozircha rasmiylashtirilgan buyurtmalar mavjud emas</div><div style="font-size:13px;color:#586C61;">Katalogdan kerakli o‘g‘it yoki urug‘larni tanlab buyurtma berishingiz mumkin.</div></div>`;
+                ordersBox.innerHTML = `<div class="sf-empty"><span class="sf-empty-icon"><i data-lucide="package"></i></span><div style="font-size:14.5px;font-weight:800;color:#144835;">Hozircha rasmiylashtirilgan buyurtmalar mavjud emas</div><div style="font-size:13px;color:#746767;">Katalogdan kerakli o‘g‘it yoki urug‘larni tanlab buyurtma berishingiz mumkin.</div></div>`;
             } else if (!visible.length) {
-                ordersBox.innerHTML = `<div class="sf-empty"><div style="font-size:13.5px;font-weight:700;color:#586C61;">Qidiruv bo‘yicha buyurtma topilmadi.</div></div>`;
+                ordersBox.innerHTML = `<div class="sf-empty"><div style="font-size:13.5px;font-weight:700;color:#746767;">Qidiruv bo‘yicha buyurtma topilmadi.</div></div>`;
             } else {
                 ordersBox.innerHTML = `<div class="space-y-3">` + visible.map(ord => {
                     const num = ord.order_number || `#${ord.id}`;
@@ -3124,19 +3132,19 @@
                     const itemRows = dbOrderItemsByOrder[String(ord.id)] || [];
                     const detailItems = itemRows.length
                         ? `<div class="mt-2 pt-2 border-t border-slate-200/70 space-y-1">` + itemRows.map(it =>
-                            `<div class="flex justify-between gap-2 text-[11.5px] font-semibold text-slate-600"><span>${esc(it.product_name)} &times; ${esc(it.quantity)} ${esc(it.unit || '')}</span><span class="font-bold text-[#174C35]">${esc(formatMoney(it.total_price))}</span></div>`
+                            `<div class="flex justify-between gap-2 text-[11.5px] font-semibold text-slate-600"><span>${esc(it.product_name)} &times; ${esc(it.quantity)} ${esc(it.unit || '')}</span><span class="font-bold text-[#402022]">${esc(formatMoney(it.total_price))}</span></div>`
                           ).join('') + `</div>`
                         : '';
                     return `
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
                             <div class="flex items-start justify-between gap-3 flex-wrap">
                                 <div class="min-w-0">
-                                    <div class="text-xs sm:text-sm font-black text-[#0F172A]">Buyurtma ${esc(num)}</div>
+                                    <div class="text-xs sm:text-sm font-black text-[#402022]">Buyurtma ${esc(num)}</div>
                                     <div class="text-[11.5px] font-semibold text-slate-500 mt-0.5">${esc(dt)} &bull; ${esc(summarizeOrderItems(ord))}</div>
-                                    ${addr ? `<div class="text-[11.5px] font-semibold text-slate-500 mt-0.5"><i class="fa-solid fa-location-dot text-[#2E7650]"></i> ${esc(addr)}</div>` : ''}
+                                    ${addr ? `<div class="text-[11.5px] font-semibold text-slate-500 mt-0.5"><i class="fa-solid fa-location-dot text-[#00774A]"></i> ${esc(addr)}</div>` : ''}
                                 </div>
                                 <div class="text-right shrink-0">
-                                    <div class="text-xs sm:text-sm font-black text-[#174C35]">${esc(total)}</div>
+                                    <div class="text-xs sm:text-sm font-black text-[#402022]">${esc(total)}</div>
                                     <span class="inline-block mt-0.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold ${meta.cls}">${esc(meta.label)}</span>
                                 </div>
                             </div>
@@ -3160,8 +3168,8 @@
                 <td style="white-space:nowrap;">${esc(formatDateShort(p.created_at))}</td>
                 <td><strong>#${esc(p.order_id || '—')}</strong></td>
                 <td>${esc(p.method || '—')}</td>
-                <td style="font-weight:800;color:#174C35;white-space:nowrap;">${esc(formatMoney(p.amount))}</td>
-                <td><span class="inline-block px-2.5 py-0.5 rounded-full text-[11.5px] font-extrabold bg-[#E6F0E8] text-[#174C35]">${esc(p.status || 'Qayd etilgan')}</span></td>
+                <td style="font-weight:800;color:#144835;white-space:nowrap;">${esc(formatMoney(p.amount))}</td>
+                <td><span class="inline-block px-2.5 py-0.5 rounded-full text-[11.5px] font-extrabold bg-[#F2E9DB] text-[#402022]">${esc(p.status || 'Qayd etilgan')}</span></td>
             </tr>`).join('') + `</tbody></table></div>`;
     }
 
@@ -3218,8 +3226,8 @@
                 <div class="sf-prod-media">
                     ${badgeHtml}
                     ${imgUrl
-                        ? `<img src="${esc(imgUrl)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"><div style="display:none;width:100%;height:100%;place-items:center;color:#2E7650;font-size:28px;"><i class="fa-solid fa-seedling"></i></div>`
-                        : `<div style="width:100%;height:100%;display:grid;place-items:center;color:#2E7650;font-size:28px;"><i class="fa-solid fa-seedling"></i></div>`
+                        ? `<img src="${esc(imgUrl)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"><div style="display:none;width:100%;height:100%;place-items:center;color:#00774A;font-size:28px;"><i class="fa-solid fa-seedling"></i></div>`
+                        : `<div style="width:100%;height:100%;display:grid;place-items:center;color:#00774A;font-size:28px;"><i class="fa-solid fa-seedling"></i></div>`
                     }
                     <button type="button" data-fav-toggle="${esc(p.id)}" class="sf-prod-fav-btn ${isFav ? 'is-fav' : ''}" title="${isFav ? 'Sevimlilardan o‘chirish' : 'Sevimlilarga qo‘shish'}" aria-label="Sevimli">
                         <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
@@ -3229,7 +3237,7 @@
                     <div class="sf-prod-cat">${esc(p.category || p.brand || 'Agro mahsulot')}</div>
                     <h4 class="sf-prod-name">${esc(p.name)}</h4>
                     <div class="sf-prod-price-row">
-                        <span class="sf-prod-price">${esc(formatMoney(mainPrice))}${p.unit ? ` <span style="font-size:11.5px;font-weight:700;color:#586C61;">/ ${esc(p.unit)}</span>` : ''}</span>
+                        <span class="sf-prod-price">${esc(formatMoney(mainPrice))}${p.unit ? ` <span style="font-size:11.5px;font-weight:700;color:#746767;">/ ${esc(p.unit)}</span>` : ''}</span>
                         ${hasDiscount ? `<span class="sf-prod-old-price">${esc(formatMoney(p.price))}</span>` : ''}
                     </div>
                     <a href="/" class="sf-btn" style="margin-top:8px;width:100%;">Katalogda ko‘rish</a>
@@ -3242,7 +3250,7 @@
         const box = document.getElementById('dashRecommendedProducts');
         if (!box) return;
         if (!dbRecommendedProducts.length) {
-            box.innerHTML = `<div class="sf-empty"><span class="sf-empty-icon"><i data-lucide="package"></i></span><div style="font-size:15px;font-weight:800;color:#174C35;">Hozircha tavsiya etilgan mahsulot yo‘q</div><div style="font-size:13px;color:#586C61;">Barcha mahsulotlarni asosiy katalogdan ko‘rishingiz mumkin.</div><a href="/" class="sf-btn sf-btn-primary" style="margin-top:4px;">Katalogni ochish</a></div>`;
+            box.innerHTML = `<div class="sf-empty"><span class="sf-empty-icon"><i data-lucide="package"></i></span><div style="font-size:15px;font-weight:800;color:#144835;">Hozircha tavsiya etilgan mahsulot yo‘q</div><div style="font-size:13px;color:#746767;">Barcha mahsulotlarni asosiy katalogdan ko‘rishingiz mumkin.</div><a href="/" class="sf-btn sf-btn-primary" style="margin-top:4px;">Katalogni ochish</a></div>`;
             refreshLucide();
             return;
         }
@@ -3260,7 +3268,7 @@
 
         if (!favBox) return;
         if (!favorites.length) {
-            favBox.innerHTML = `<div class="sf-empty"><span class="sf-empty-icon"><i data-lucide="heart"></i></span><div style="font-size:14.5px;font-weight:800;color:#174C35;">Sevimlilar ro‘yxati hozircha bo‘sh</div><div style="font-size:13px;color:#586C61;">Tavsiya etilgan mahsulotlar yoki katalogdagi yurakchani bosib saqlang.</div></div>`;
+            favBox.innerHTML = `<div class="sf-empty"><span class="sf-empty-icon"><i data-lucide="heart"></i></span><div style="font-size:14.5px;font-weight:800;color:#144835;">Sevimlilar ro‘yxati hozircha bo‘sh</div><div style="font-size:13px;color:#746767;">Tavsiya etilgan mahsulotlar yoki katalogdagi yurakchani bosib saqlang.</div></div>`;
             refreshLucide();
             return;
         }
@@ -3274,12 +3282,12 @@
             return `
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
                     <div class="min-w-0">
-                        <div class="text-xs font-black text-[#0F172A] truncate">${esc(title)}</div>
-                        ${price ? `<div class="text-[11.5px] font-bold text-[#174C35]">${esc(price)}</div>` : ''}
+                        <div class="text-xs font-black text-[#402022] truncate">${esc(title)}</div>
+                        ${price ? `<div class="text-[11.5px] font-bold text-[#402022]">${esc(price)}</div>` : ''}
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
                         <button type="button" data-fav-toggle="${esc(key)}" class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center" title="O‘chirish"><i class="fa-solid fa-heart"></i></button>
-                        <a href="/" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-[11px] font-extrabold text-slate-700 hover:border-[#174C35]">Ko‘rish</a>
+                        <a href="/" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-[11px] font-extrabold text-slate-700 hover:border-[#144835]">Ko‘rish</a>
                     </div>
                 </div>
             `;
@@ -3510,7 +3518,7 @@
             <img src="${it.image || it.img || ''}" alt="${it.name || ''}" class="w-14 h-14 rounded-xl object-contain bg-slate-50 border border-slate-100 p-1 shrink-0">
             <div class="min-w-0">
               <h3 class="text-sm font-extrabold text-slate-900 truncate">${it.name || 'Mahsulot'}</h3>
-              <p class="text-xs font-bold text-[#FF6400] mt-0.5">${Number(it.price || 0) ? Number(it.price).toLocaleString('uz-UZ') + ' so‘m' : 'Narxi kelishiladi'}</p>
+              <p class="text-xs font-bold text-[#FF6800] mt-0.5">${Number(it.price || 0) ? Number(it.price).toLocaleString('uz-UZ') + ' so‘m' : 'Narxi kelishiladi'}</p>
             </div>
           </div>
           <button type="button" data-rm="${i}" class="px-3 py-1.5 rounded-xl border border-rose-200 text-rose-600 text-xs font-bold">O‘chirish</button>
@@ -3528,7 +3536,7 @@
     window.renderDashFavorites = renderFavs;
   })();
 </script>
-<script src="/js/account/notifications.js?v=20261219-1"></script>
-<script src="/js/account/notifications-sync.js?v=20261219-1"></script>
+<script src="/js/account/notifications.js?v=20261223"></script>
+<script src="/js/account/notifications-sync.js?v=20261223"></script>
 </body>
 </html>

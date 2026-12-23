@@ -385,8 +385,8 @@
       btn.classList.toggle('bg-rose-50', active);
       btn.classList.toggle('border-rose-300', active);
       btn.classList.toggle('text-slate-600', !active);
-      btn.classList.toggle('bg-[#FBF8F1]', !active);
-      btn.classList.toggle('border-[#EADCC5]', !active);
+      btn.classList.toggle('bg-[#FBF7F0]', !active);
+      btn.classList.toggle('border-[#EADFCD]', !active);
       const icon = btn.querySelector('i');
       if (icon) {
         icon.classList.toggle('fa-solid', active);
@@ -427,20 +427,20 @@
           const imgSrc = escapeHtml(safeImgUrl(item.image));
           const safeId = escapeHtml(item.id);
           return `
-            <div class="flex items-center justify-between gap-3 rounded-2xl border border-[#EADCC5] bg-white p-3.5 shadow-2xs">
+            <div class="flex items-center justify-between gap-3 rounded-2xl border border-[#EADFCD] bg-white p-3.5 shadow-2xs">
               <div class="flex items-center gap-3 min-w-0">
                 <img src="${imgSrc}"
                      alt="${escapeHtml(item.name)}"
                      onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
-                     class="w-14 h-14 rounded-xl object-contain bg-[#FBF8F1] border border-[#EADCC5]/70 p-1 shrink-0">
+                     class="w-14 h-14 rounded-xl object-contain bg-[#FBF7F0] border border-[#EADFCD]/70 p-1 shrink-0">
                 <div class="min-w-0">
                   <h3 class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(item.name)}</h3>
-                  <p class="text-xs font-bold text-[#FF6400] mt-0.5">${priceText}</p>
+                  <p class="text-xs font-bold text-[#FF6800] mt-0.5">${priceText}</p>
                 </div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button type="button" data-fav-cart="${safeId}"
-                        class="px-3 py-2 rounded-xl bg-[#174C35] hover:bg-[#123c2a] text-white text-xs font-bold transition cursor-pointer">
+                        class="px-3 py-2 rounded-xl bg-[#144835] hover:bg-[#402022] text-white text-xs font-bold transition cursor-pointer">
                   Savatga
                 </button>
                 <button type="button" data-fav-remove="${safeId}" title="O‘chirish"
@@ -475,25 +475,25 @@
     modal.id = 'bogbonFavoritesModal';
     modal.className = 'fixed inset-0 z-[120] hidden items-center justify-center bg-slate-900/45 backdrop-blur-xs p-3 sm:p-6';
     modal.innerHTML = `
-      <div class="w-full max-w-3xl max-h-[85vh] rounded-[28px] bg-[#FBF8F1] border border-[#EADCC5] shadow-2xl flex flex-col overflow-hidden">
-        <div class="flex items-center justify-between gap-3 px-5 py-4 bg-white border-b border-[#EADCC5]">
+      <div class="w-full max-w-3xl max-h-[85vh] rounded-[28px] bg-[#FBF7F0] border border-[#EADFCD] shadow-2xl flex flex-col overflow-hidden">
+        <div class="flex items-center justify-between gap-3 px-5 py-4 bg-white border-b border-[#EADFCD]">
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="w-9 h-9 rounded-xl bg-rose-50 border border-rose-200 text-rose-500 flex items-center justify-center shrink-0">
               <i class="fa-solid fa-heart"></i>
             </span>
             <div>
-              <h2 class="text-base font-black text-[#431407] leading-tight">Sevimlilar (Istaklar)</h2>
+              <h2 class="text-base font-black text-[#402022] leading-tight">Sevimlilar (Istaklar)</h2>
               <p class="text-[11px] font-semibold text-slate-500">Saqlangan mahsulotlar ro‘yxati</p>
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <a href="/account/dashboard.html#favorites"
-               class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFF3E6] hover:bg-[#ffe4c4] border border-[#FDBA74]/70 text-[#431407] text-xs font-extrabold transition">
+               class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFF1E3] hover:bg-[#FFF1E3] border border-[#FF8F29]/70 text-[#402022] text-xs font-extrabold transition">
               <span>Kabinetda ochish</span>
               <i class="fa-solid fa-arrow-right text-[10px]"></i>
             </a>
             <button type="button" data-fav-modal-close aria-label="Yopish"
-                    class="w-9 h-9 rounded-full bg-[#FBF8F1] hover:bg-slate-100 border border-[#EADCC5] text-slate-600 flex items-center justify-center cursor-pointer">
+                    class="w-9 h-9 rounded-full bg-[#FBF7F0] hover:bg-slate-100 border border-[#EADFCD] text-slate-600 flex items-center justify-center cursor-pointer">
               <i class="fa-solid fa-xmark"></i>
             </button>
           </div>

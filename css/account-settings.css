@@ -3,23 +3,23 @@
  */
 
 .settings-wrap {
-  --set-primary: #174c35;
-  --set-primary-hover: #123c2a;
-  --set-secondary: #2e7650;
-  --set-accent-start: #174c35;
-  --set-accent-end: #2e7650;
-  --set-light: #e6f0e8;
-  --set-light-soft: #eef5ef;
+  --set-primary: #144835;
+  --set-primary-hover: #402022;
+  --set-secondary: #00774A;
+  --set-accent-start: #144835;
+  --set-accent-end: #00774A;
+  --set-light: #E6F4EA;
+  --set-light-soft: #F6EFE3;
   --set-surface: #ffffff;
-  --set-bg: #f5f8f5;
-  --set-dark: #26372f;
+  --set-bg: #FBF7F0;
+  --set-dark: #402022;
   --set-muted: #5a6e63;
   --set-muted-light: #7c9085;
-  --set-border: rgba(23, 76, 53, 0.1);
-  --set-border-strong: rgba(23, 76, 53, 0.18);
-  --set-shadow-sm: 0 4px 16px rgba(23, 76, 53, 0.05);
-  --set-shadow-md: 0 12px 32px rgba(23, 76, 53, 0.08);
-  --set-shadow-lg: 0 20px 44px rgba(23, 76, 53, 0.14);
+  --set-border: rgba(64, 32, 34, 0.1);
+  --set-border-strong: rgba(64, 32, 34, 0.18);
+  --set-shadow-sm: 0 4px 16px rgba(64, 32, 34, 0.05);
+  --set-shadow-md: 0 12px 32px rgba(64, 32, 34, 0.08);
+  --set-shadow-lg: 0 20px 44px rgba(64, 32, 34, 0.14);
   --set-radius-sm: 12px;
   --set-radius-md: 18px;
   --set-radius-lg: 24px;
@@ -263,7 +263,7 @@
   border-color: transparent;
   background: linear-gradient(135deg, var(--set-accent-start), var(--set-accent-end));
   color: #ffffff;
-  box-shadow: 0 6px 16px rgba(23, 76, 53, 0.18);
+  box-shadow: 0 6px 16px rgba(64, 32, 34, 0.18);
 }
 
 .seg-buttons button.is-active:hover,
@@ -437,7 +437,7 @@
   outline: none;
   background: var(--set-surface);
   border-color: var(--set-secondary);
-  box-shadow: 0 0 0 4px rgba(46, 118, 80, 0.14);
+  box-shadow: 0 0 0 4px rgba(255, 104, 0, 0.14);
 }
 
 .modal-actions {
@@ -450,42 +450,42 @@
 
 /* === BUTUN ACCOUNT (SMART FARMER) QORONG'I REJIMI === */
 :root[data-theme="dark"] .sf-app {
-  --sf-primary: #2e7650;
+  --sf-primary: #00774A;
   --sf-primary-hover: #3c8f63;
   --sf-secondary: #4ea573;
-  --sf-bg: #0b1511;
-  --sf-white: #13221c;
-  --sf-dark: #eef5ef;
-  --sf-muted: #9cb3a5;
-  --sf-muted-light: #7f9a8a;
-  --sf-light: #1b3127;
+  --sf-bg: #402022;
+  --sf-white: #402022;
+  --sf-dark: #F6EFE3;
+  --sf-muted: #A39A97;
+  --sf-muted-light: #A39A97;
+  --sf-light: #402022;
   --sf-light-soft: #162820;
-  --sf-border: rgba(230, 240, 232, 0.1);
-  --sf-border-strong: rgba(230, 240, 232, 0.2);
+  --sf-border: rgba(242, 233, 219, 0.1);
+  --sf-border-strong: rgba(242, 233, 219, 0.2);
   --sf-glass: rgba(19, 34, 28, 0.88);
   --sf-glass-strong: rgba(19, 34, 28, 0.96);
   --sf-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.26);
   --sf-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.34);
   --sf-shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.45);
-  background: #0b1511;
-  color: #eef5ef;
+  background: #402022;
+  color: #F6EFE3;
 }
 
 :root[data-theme="dark"] .settings-wrap {
-  --set-primary: #e6f0e8;
+  --set-primary: #E6F4EA;
   --set-primary-hover: #256445;
   --set-secondary: #4ea573;
   --set-accent-start: #1f6244;
-  --set-accent-end: #2e7650;
-  --set-light: #1b3127;
+  --set-accent-end: #00774A;
+  --set-light: #402022;
   --set-light-soft: #0e1a15;
-  --set-surface: #13221c;
-  --set-bg: #0b1511;
-  --set-dark: #eef5ef;
-  --set-muted: #9cb3a5;
-  --set-muted-light: #7f9a8a;
-  --set-border: rgba(230, 240, 232, 0.12);
-  --set-border-strong: rgba(230, 240, 232, 0.22);
+  --set-surface: #402022;
+  --set-bg: #402022;
+  --set-dark: #F6EFE3;
+  --set-muted: #A39A97;
+  --set-muted-light: #A39A97;
+  --set-border: rgba(242, 233, 219, 0.12);
+  --set-border-strong: rgba(242, 233, 219, 0.22);
   --set-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.26);
   --set-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.34);
   --set-shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.45);
@@ -493,7 +493,7 @@
 
 :root[data-theme="dark"] .sf-header {
   background: rgba(11, 21, 17, 0.88);
-  border-bottom-color: rgba(230, 240, 232, 0.1);
+  border-bottom-color: rgba(242, 233, 219, 0.1);
 }
 
 :root[data-theme="dark"] .sf-page-title,
@@ -506,12 +506,12 @@
 :root[data-theme="dark"] .sf-product-price,
 :root[data-theme="dark"] .sf-w-temp,
 :root[data-theme="dark"] .sf-cal-stat-num {
-  color: #e6f0e8;
+  color: #E6F4EA;
 }
 
 :root[data-theme="dark"] .sf-btn,
 :root[data-theme="dark"] .sf-link-btn {
-  color: #b7e4c7;
+  color: #88D49E;
 }
 
 :root[data-theme="dark"] .sf-btn-primary {
@@ -523,20 +523,20 @@
 :root[data-theme="dark"] .sf-stock-badge,
 :root[data-theme="dark"] .sf-status {
   background: rgba(78, 165, 115, 0.18);
-  color: #b7e4c7;
+  color: #88D49E;
 }
 
 :root[data-theme="dark"] .sf-weather-main,
 :root[data-theme="dark"] .sf-service-icon {
   background: #162820;
-  color: #b7e4c7;
+  color: #88D49E;
 }
 
 :root[data-theme="dark"] .sf-nav-item:hover,
 :root[data-theme="dark"] .sf-menu-item:hover,
 :root[data-theme="dark"] .sf-btn:hover {
-  background: #1b3127;
-  color: #e6f0e8;
+  background: #402022;
+  color: #E6F4EA;
 }
 
 :root[data-theme="dark"] .sf-collapse-btn,
@@ -546,9 +546,9 @@
 :root[data-theme="dark"] .sf-icon-btn,
 :root[data-theme="dark"] .sf-profile-btn,
 :root[data-theme="dark"] .sf-profile-menu {
-  background: #13221c;
-  color: #eef5ef;
-  border-color: rgba(230, 240, 232, 0.14);
+  background: #402022;
+  color: #F6EFE3;
+  border-color: rgba(242, 233, 219, 0.14);
 }
 
 :root[data-theme="dark"] .settings-toast.is-error {

@@ -54,7 +54,7 @@
       show_title: src.show_title !== false,
       text_size: Number.isFinite(Number(src.text_size)) ? Number(src.text_size) : 14,
       section_bg: /^#[0-9a-fA-F]{3,8}$/.test(String(src.section_bg || "")) ? src.section_bg : "#ffffff",
-      card_bg: /^#[0-9a-fA-F]{3,8}$/.test(String(src.card_bg || "")) ? src.card_bg : "#f8fafc",
+      card_bg: /^#[0-9a-fA-F]{3,8}$/.test(String(src.card_bg || "")) ? src.card_bg : "#FBF7F0",
       gap: Number.isFinite(Number(src.gap)) ? Number(src.gap) : 12,
       cols_desktop: Math.min(6, Math.max(1, Number(src.cols_desktop) || 4)),
       cols_tablet: Math.min(4, Math.max(1, Number(src.cols_tablet) || 3)),
@@ -98,13 +98,13 @@
     const titleHtml =
       d.show_title && d.title_position !== "hidden"
         ? `<div style="font-weight:700;font-size:${d.text_size}px;color:${
-            displayType === "banner" || d.image_position === "background" ? "#ffffff" : "#0f172a"
+            displayType === "banner" || d.image_position === "background" ? "#ffffff" : "#402022"
           };line-height:1.25;">${renderIcon(cat.icon)}${title}</div>`
         : "";
 
     if (displayType === "compact_card") {
       return `
-        <button type="button" data-cat-slug="${escapeHtml(cat.slug || "")}" style="display:inline-flex;align-items:center;gap:6px;padding:${pad};border-radius:${radius};background:${d.card_bg};border:1px solid #e2e8f0;color:#0f172a;font-size:${d.text_size}px;font-weight:700;cursor:pointer;white-space:nowrap;">
+        <button type="button" data-cat-slug="${escapeHtml(cat.slug || "")}" style="display:inline-flex;align-items:center;gap:6px;padding:${pad};border-radius:${radius};background:${d.card_bg};border:1px solid #EADFCD;color:#402022;font-size:${d.text_size}px;font-weight:700;cursor:pointer;white-space:nowrap;">
           ${imgUrl && d.image_position !== "none" ? `<img src="${escapeHtml(imgUrl)}" alt="${title}" style="width:22px;height:22px;border-radius:6px;object-fit:cover;" />` : renderIcon(cat.icon)}
           ${d.show_title && d.title_position !== "hidden" ? `<span>${title}</span>` : ""}
         </button>
@@ -113,45 +113,45 @@
 
     if (displayType === "banner") {
       const bgStyle = imgUrl
-        ? `background:linear-gradient(90deg, rgba(15,23,42,0.78) 0%, rgba(15,23,42,0.35) 100%), url('${escapeHtml(imgUrl)}') center/cover no-repeat;`
-        : `background:linear-gradient(135deg, #14532d 0%, #15803d 100%);`;
+        ? `background:linear-gradient(90deg, rgba(64, 32, 34,0.78) 0%, rgba(64, 32, 34,0.35) 100%), url('${escapeHtml(imgUrl)}') center/cover no-repeat;`
+        : `background:linear-gradient(135deg, #144835 0%, #00774A 100%);`;
       return `
         <div style="${bgStyle}min-height:${Math.max(120, d.image_height)}px;border-radius:${radius};padding:22px 24px;display:flex;flex-direction:column;justify-content:center;gap:6px;color:#fff;width:100%;box-sizing:border-box;">
           ${titleHtml}
           ${desc ? `<div style="font-size:${Math.max(12, d.text_size - 1)}px;color:rgba(255,255,255,0.88);max-width:520px;">${desc}</div>` : ""}
-          ${countText ? `<div style="font-size:12px;font-weight:600;color:#bbf7d0;margin-top:4px;">${countText}</div>` : ""}
+          ${countText ? `<div style="font-size:12px;font-weight:600;color:#88D49E;margin-top:4px;">${countText}</div>` : ""}
         </div>
       `;
     }
 
     if (displayType === "list") {
       return `
-        <div style="display:flex;align-items:center;gap:12px;padding:${pad};border-radius:${radius};background:${d.card_bg};border:1px solid #e2e8f0;">
+        <div style="display:flex;align-items:center;gap:12px;padding:${pad};border-radius:${radius};background:${d.card_bg};border:1px solid #EADFCD;">
           ${
             d.image_position !== "none"
               ? imgUrl
                 ? `<img src="${escapeHtml(imgUrl)}" alt="${title}" style="width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0;" />`
-                : `<div style="width:52px;height:52px;border-radius:10px;background:#e2e8f0;display:flex;align-items:center;justify-content:center;color:#64748b;flex-shrink:0;font-size:18px;">${renderIcon(cat.icon) || "📦"}</div>`
+                : `<div style="width:52px;height:52px;border-radius:10px;background:#EADFCD;display:flex;align-items:center;justify-content:center;color:#746767;flex-shrink:0;font-size:18px;">${renderIcon(cat.icon) || "📦"}</div>`
               : ""
           }
           <div style="min-width:0;flex:1;">
             ${titleHtml}
-            ${desc ? `<div style="font-size:12px;color:#64748b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${desc}</div>` : ""}
+            ${desc ? `<div style="font-size:12px;color:#746767;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${desc}</div>` : ""}
           </div>
-          ${countText ? `<span style="font-size:12px;font-weight:700;color:#15803d;white-space:nowrap;">${countText}</span>` : ""}
+          ${countText ? `<span style="font-size:12px;font-weight:700;color:#00774A;white-space:nowrap;">${countText}</span>` : ""}
         </div>
       `;
     }
 
     if (displayType === "image_card" || d.image_position === "background") {
       const bgStyle = imgUrl
-        ? `background:linear-gradient(180deg, rgba(15,23,42,0.12) 0%, rgba(15,23,42,0.78) 100%), url('${escapeHtml(imgUrl)}') center/cover no-repeat;`
-        : `background:linear-gradient(135deg, #166534 0%, #0f172a 100%);`;
+        ? `background:linear-gradient(180deg, rgba(64, 32, 34,0.12) 0%, rgba(64, 32, 34,0.78) 100%), url('${escapeHtml(imgUrl)}') center/cover no-repeat;`
+        : `background:linear-gradient(135deg, #144835 0%, #402022 100%);`;
       return `
         <div style="${bgStyle}height:${d.image_height}px;border-radius:${radius};padding:${pad};display:flex;flex-direction:column;justify-content:flex-end;box-sizing:border-box;overflow:hidden;">
           <div style="color:#fff;">
             ${d.show_title && d.title_position !== "hidden" ? `<div style="font-weight:800;font-size:${d.text_size}px;color:#fff;">${renderIcon(cat.icon)}${title}</div>` : ""}
-            ${countText ? `<div style="font-size:11px;color:#dcfce7;margin-top:2px;">${countText}</div>` : ""}
+            ${countText ? `<div style="font-size:11px;color:#E6F4EA;margin-top:2px;">${countText}</div>` : ""}
           </div>
         </div>
       `;
@@ -167,19 +167,19 @@
             }object-fit:cover;border-radius:${Math.max(4, d.border_radius - 6)}px;" />`
           : `<div style="${
               isLeft ? "width:64px;height:64px;flex-shrink:0;" : `width:100%;height:${Math.min(110, d.image_height)}px;`
-            }background:#e2e8f0;border-radius:${Math.max(4, d.border_radius - 6)}px;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:12px;">Rasm yo‘q</div>`
+            }background:#EADFCD;border-radius:${Math.max(4, d.border_radius - 6)}px;display:flex;align-items:center;justify-content:center;color:#746767;font-size:12px;">Rasm yo‘q</div>`
         : "";
 
     const bodyBlock = `
       <div style="display:flex;flex-direction:column;gap:3px;min-width:0;">
         ${titleHtml}
-        ${desc ? `<div style="font-size:12px;color:#64748b;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${desc}</div>` : ""}
-        ${countText ? `<div style="font-size:11px;font-weight:700;color:#15803d;margin-top:2px;">${countText}</div>` : ""}
+        ${desc ? `<div style="font-size:12px;color:#746767;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${desc}</div>` : ""}
+        ${countText ? `<div style="font-size:11px;font-weight:700;color:#00774A;margin-top:2px;">${countText}</div>` : ""}
       </div>
     `;
 
     return `
-      <div style="display:flex;flex-direction:${isLeft ? "row" : "column"};align-items:${isLeft ? "center" : "stretch"};gap:8px;padding:${pad};border-radius:${radius};background:${d.card_bg};border:1px solid #e2e8f0;box-sizing:border-box;">
+      <div style="display:flex;flex-direction:${isLeft ? "row" : "column"};align-items:${isLeft ? "center" : "stretch"};gap:8px;padding:${pad};border-radius:${radius};background:${d.card_bg};border:1px solid #EADFCD;box-sizing:border-box;">
         ${d.title_position === "top" && !isLeft ? bodyBlock + imgBlock : imgBlock + bodyBlock}
       </div>
     `;

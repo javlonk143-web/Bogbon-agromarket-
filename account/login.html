@@ -3,25 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kirish — Bog‘bon Agromarket</title>
+    <title>Kirish — Bog‘Bon Agromarket</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/js/brand-tailwind.js?v=20261223"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css?v=20261223">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
         :root {
-            --bg-deep: #060b0a;
-            --emerald: #10b981;
-            --emerald-bright: #34d399;
-            --teal: #2dd4bf;
-            --brand-dark: #174c35;
+            --bg-deep: #2B1416;
+            --emerald: #FF6800;
+            --emerald-bright: #FF8F29;
+            --teal: #FF8F29;
+            --brand-dark: #FF6800;
             --danger: #f43f5e;
             --danger-soft: rgba(244, 63, 94, 0.24);
-            --text-main: #f8fafc;
-            --text-muted: rgba(203, 219, 213, 0.68);
+            --text-main: #F2E9DB;
+            --text-muted: rgba(242, 233, 219, 0.68);
             --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
@@ -35,7 +36,7 @@
             min-height: 100%;
             background: var(--bg-deep);
             color: var(--text-main);
-            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -50,9 +51,9 @@
             justify-content: center;
             padding: 24px 16px 36px;
             background:
-                radial-gradient(circle at 22% 18%, rgba(16, 185, 129, 0.16), transparent 42%),
-                radial-gradient(circle at 78% 82%, rgba(20, 184, 166, 0.14), transparent 45%),
-                radial-gradient(circle at 50% 50%, rgba(23, 76, 53, 0.22), transparent 60%),
+                radial-gradient(circle at 22% 18%, rgba(255, 104, 0, 0.16), transparent 42%),
+                radial-gradient(circle at 78% 82%, rgba(255, 143, 41, 0.14), transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(255, 143, 41, 0.22), transparent 60%),
                 var(--bg-deep);
         }
 
@@ -71,7 +72,7 @@
             height: 340px;
             top: 12%;
             left: calc(50% - 310px);
-            background: radial-gradient(circle, rgba(16, 185, 129, 0.28), transparent 70%);
+            background: radial-gradient(circle, rgba(255, 104, 0, 0.28), transparent 70%);
         }
 
         .orb-2 {
@@ -79,7 +80,7 @@
             height: 360px;
             bottom: 10%;
             right: calc(50% - 320px);
-            background: radial-gradient(circle, rgba(45, 212, 191, 0.20), transparent 70%);
+            background: radial-gradient(circle, rgba(255, 143, 41, 0.20), transparent 70%);
         }
 
         .scene.state-error .orb-1,
@@ -89,7 +90,7 @@
 
         .scene.state-success .orb-1,
         .scene.state-success .orb-2 {
-            background: radial-gradient(circle, rgba(16, 185, 129, 0.42), transparent 68%);
+            background: radial-gradient(circle, rgba(136, 212, 158, 0.42), transparent 68%);
             transform: scale(1.12);
         }
 
@@ -114,11 +115,11 @@
             border-radius: 22px;
             pointer-events: none;
             z-index: 1;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(16, 28, 25, 0.45) 55%, rgba(8, 14, 13, 0.65) 100%);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(40, 18, 20, 0.45) 55%, rgba(40, 18, 20, 0.65) 100%);
             border: 1px solid rgba(255, 255, 255, 0.14);
             box-shadow:
                 inset 0 1px 0 rgba(255, 255, 255, 0.25),
-                inset 0 -10px 24px rgba(16, 185, 129, 0.08),
+                inset 0 -10px 24px rgba(255, 104, 0, 0.08),
                 0 24px 60px rgba(0, 0, 0, 0.55);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
@@ -160,10 +161,10 @@
         }
 
         .scene.state-success .glass-cube {
-            border-color: rgba(52, 211, 153, 0.36);
+            border-color: rgba(136, 212, 158, 0.36);
             box-shadow:
                 inset 0 1px 0 rgba(255, 255, 255, 0.28),
-                inset 0 -10px 28px rgba(16, 185, 129, 0.24),
+                inset 0 -10px 28px rgba(136, 212, 158, 0.24),
                 0 24px 60px rgba(0, 0, 0, 0.55);
         }
 
@@ -210,7 +211,7 @@
             gap: 7px;
             font-size: 12.5px;
             font-weight: 700;
-            color: rgba(226, 232, 240, 0.72);
+            color: rgba(242, 233, 219, 0.72);
             text-decoration: none;
             transition: color 0.18s ease, transform 0.18s ease;
         }
@@ -232,8 +233,8 @@
             gap: 6px;
             padding: 5px 12px;
             border-radius: 999px;
-            background: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(52, 211, 153, 0.25);
+            background: rgba(255, 104, 0, 0.12);
+            border: 1px solid rgba(255, 143, 41, 0.25);
             color: var(--emerald-bright);
             font-size: 11px;
             font-weight: 800;
@@ -243,8 +244,8 @@
         }
 
         .brand-pill:hover {
-            background: rgba(16, 185, 129, 0.2);
-            border-color: rgba(52, 211, 153, 0.42);
+            background: rgba(255, 104, 0, 0.2);
+            border-color: rgba(255, 143, 41, 0.42);
         }
 
         .sound-btn {
@@ -253,7 +254,7 @@
             border-radius: 999px;
             border: 1px solid rgba(255, 255, 255, 0.14);
             background: rgba(255, 255, 255, 0.05);
-            color: rgba(226, 232, 240, 0.72);
+            color: rgba(242, 233, 219, 0.72);
             display: grid;
             place-items: center;
             font-size: 11px;
@@ -263,8 +264,8 @@
 
         .sound-btn:hover {
             color: #fff;
-            border-color: rgba(52, 211, 153, 0.4);
-            background: rgba(16, 185, 129, 0.14);
+            border-color: rgba(255, 143, 41, 0.4);
+            background: rgba(255, 104, 0, 0.14);
         }
 
         /* Main Glass Card */
@@ -274,13 +275,13 @@
             border-radius: 30px;
             padding: 32px 28px 26px;
             overflow: hidden;
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.075) 0%, rgba(16, 26, 24, 0.72) 48%, rgba(8, 14, 13, 0.84) 100%);
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.075) 0%, rgba(40, 18, 20, 0.72) 48%, rgba(40, 18, 20, 0.84) 100%);
             border: 1px solid rgba(255, 255, 255, 0.13);
             box-shadow:
                 inset 0 1px 0 rgba(255, 255, 255, 0.22),
-                inset 0 -1px 0 rgba(16, 185, 129, 0.10),
+                inset 0 -1px 0 rgba(255, 104, 0, 0.10),
                 0 30px 70px rgba(0, 0, 0, 0.62),
-                0 0 0 1px rgba(16, 185, 129, 0.06);
+                0 0 0 1px rgba(255, 104, 0, 0.06);
             backdrop-filter: blur(26px) saturate(145%);
             -webkit-backdrop-filter: blur(26px) saturate(145%);
             transition: border-color 0.45s ease, box-shadow 0.55s ease, transform 0.2s ease;
@@ -298,13 +299,13 @@
             filter: blur(55px);
             pointer-events: none;
             z-index: 0;
-            background: radial-gradient(circle, rgba(16, 185, 129, 0.14), transparent 72%);
+            background: radial-gradient(circle, rgba(255, 104, 0, 0.14), transparent 72%);
             transition: background 0.5s ease, transform 0.6s ease, opacity 0.5s ease;
             opacity: 0.9;
         }
 
         .scene.state-verifying .card-glow {
-            background: radial-gradient(circle, rgba(45, 212, 191, 0.28), transparent 68%);
+            background: radial-gradient(circle, rgba(255, 143, 41, 0.28), transparent 68%);
             transform: translate(-50%, -50%) scale(1.1);
         }
 
@@ -322,15 +323,15 @@
         }
 
         .scene.state-success .glass-card {
-            border-color: rgba(52, 211, 153, 0.48);
+            border-color: rgba(136, 212, 158, 0.48);
             box-shadow:
                 inset 0 1px 0 rgba(255, 255, 255, 0.25),
                 0 30px 70px rgba(0, 0, 0, 0.62),
-                0 0 50px rgba(16, 185, 129, 0.24);
+                0 0 50px rgba(136, 212, 158, 0.24);
         }
 
         .scene.state-success .card-glow {
-            background: radial-gradient(circle, rgba(16, 185, 129, 0.40), transparent 65%);
+            background: radial-gradient(circle, rgba(136, 212, 158, 0.40), transparent 65%);
             transform: translate(-50%, -50%) scale(1.22);
         }
 
@@ -375,7 +376,7 @@
         .mode-tab {
             border: 0;
             background: transparent;
-            color: rgba(203, 219, 213, 0.65);
+            color: rgba(242, 233, 219, 0.65);
             font-size: 12px;
             font-weight: 700;
             padding: 8px 6px;
@@ -393,9 +394,9 @@
         }
 
         .mode-tab.is-active {
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(45, 212, 191, 0.16));
-            color: #ecfdf5;
-            border: 1px solid rgba(52, 211, 153, 0.35);
+            background: linear-gradient(135deg, rgba(255, 104, 0, 0.28), rgba(255, 143, 41, 0.16));
+            color: #F2E9DB;
+            border: 1px solid rgba(255, 143, 41, 0.35);
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
         }
 
@@ -404,7 +405,7 @@
             display: block;
             font-size: 12px;
             font-weight: 700;
-            color: rgba(226, 238, 233, 0.85);
+            color: rgba(242, 233, 219, 0.85);
             margin-bottom: 7px;
         }
 
@@ -418,7 +419,7 @@
             top: 50%;
             transform: translateY(-50%);
             font-size: 14px;
-            color: rgba(148, 179, 166, 0.72);
+            color: rgba(242, 233, 219, 0.72);
             pointer-events: none;
             transition: color 0.18s ease;
         }
@@ -428,9 +429,9 @@
             height: 48px;
             padding: 0 42px 0 42px;
             border-radius: 14px;
-            background: rgba(5, 11, 10, 0.56);
+            background: rgba(40, 18, 20, 0.56);
             border: 1px solid rgba(255, 255, 255, 0.12);
-            color: #f8fafc;
+            color: #F2E9DB;
             font-size: 14.5px;
             font-weight: 600;
             outline: none;
@@ -438,14 +439,14 @@
         }
 
         .glass-input::placeholder {
-            color: rgba(148, 163, 184, 0.45);
+            color: rgba(242, 233, 219, 0.45);
             font-weight: 500;
         }
 
         .glass-input:focus {
-            border-color: rgba(45, 212, 191, 0.75);
-            background: rgba(6, 15, 13, 0.78);
-            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18), 0 0 18px rgba(45, 212, 191, 0.16);
+            border-color: rgba(255, 143, 41, 0.75);
+            background: rgba(40, 18, 20, 0.78);
+            box-shadow: 0 0 0 3px rgba(255, 104, 0, 0.18), 0 0 18px rgba(255, 143, 41, 0.16);
         }
 
         .input-wrap:focus-within .input-icon {
@@ -459,7 +460,7 @@
             transform: translateY(-50%);
             border: 0;
             background: transparent;
-            color: rgba(148, 179, 166, 0.72);
+            color: rgba(242, 233, 219, 0.72);
             cursor: pointer;
             padding: 4px;
             font-size: 13px;
@@ -475,7 +476,7 @@
             height: 48px;
             border: 0;
             border-radius: 14px;
-            background: linear-gradient(135deg, #10b981 0%, #059669 55%, #174c35 100%);
+            background: linear-gradient(135deg, #FF6800 0%, #FF6800 55%, #FF6800 100%);
             color: #ffffff;
             font-size: 14px;
             font-weight: 800;
@@ -483,7 +484,7 @@
             cursor: pointer;
             box-shadow:
                 inset 0 1px 0 rgba(255, 255, 255, 0.28),
-                0 12px 26px rgba(16, 185, 129, 0.28);
+                0 12px 26px rgba(255, 104, 0, 0.28);
             transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
             display: inline-flex;
             align-items: center;
@@ -495,7 +496,7 @@
             transform: translateY(-1px);
             box-shadow:
                 inset 0 1px 0 rgba(255, 255, 255, 0.35),
-                0 16px 32px rgba(16, 185, 129, 0.38);
+                0 16px 32px rgba(255, 104, 0, 0.38);
         }
 
         .btn-emerald:active:not(:disabled) {
@@ -536,7 +537,7 @@
         .edit-contact-btn {
             border: 1px solid rgba(255, 255, 255, 0.1);
             background: rgba(255, 255, 255, 0.04);
-            color: rgba(203, 219, 213, 0.78);
+            color: rgba(242, 233, 219, 0.78);
             font-size: 11.5px;
             font-weight: 600;
             padding: 4px 11px;
@@ -551,7 +552,7 @@
         .edit-contact-btn:hover {
             background: rgba(255, 255, 255, 0.09);
             color: #fff;
-            border-color: rgba(52, 211, 153, 0.35);
+            border-color: rgba(255, 143, 41, 0.35);
         }
 
         .otp-title {
@@ -572,7 +573,7 @@
         }
 
         .otp-subtitle strong {
-            color: #e2f1eb;
+            color: #F2E9DB;
             font-weight: 700;
         }
 
@@ -625,7 +626,7 @@
             font-size: 22px;
             font-weight: 800;
             color: #ffffff;
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.085), rgba(13, 22, 20, 0.82));
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.085), rgba(40, 18, 20, 0.82));
             border: 1.5px solid rgba(255, 255, 255, 0.14);
             box-shadow:
                 inset 0 1px 0 rgba(255, 255, 255, 0.18),
@@ -638,40 +639,40 @@
 
         .otp-tile.is-filled {
             border-color: rgba(255, 255, 255, 0.24);
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.11), rgba(15, 27, 24, 0.88));
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.11), rgba(40, 18, 20, 0.88));
         }
 
         .otp-tile.is-active {
-            border-color: #2dd4bf;
+            border-color: #FF8F29;
             box-shadow:
-                inset 0 0 14px rgba(45, 212, 191, 0.18),
-                0 0 0 3px rgba(45, 212, 191, 0.16),
-                0 0 22px rgba(16, 185, 129, 0.34);
+                inset 0 0 14px rgba(255, 143, 41, 0.18),
+                0 0 0 3px rgba(255, 143, 41, 0.16),
+                0 0 22px rgba(255, 104, 0, 0.34);
         }
 
         .otp-tile.is-orbit {
-            border-color: rgba(52, 211, 153, 0.55);
+            border-color: rgba(255, 143, 41, 0.55);
             box-shadow:
-                inset 0 0 12px rgba(52, 211, 153, 0.18),
-                0 0 20px rgba(16, 185, 129, 0.32);
+                inset 0 0 12px rgba(255, 143, 41, 0.18),
+                0 0 20px rgba(255, 104, 0, 0.32);
         }
 
         .otp-tile.is-error {
             border-color: #fb7185;
             color: #ffe4e6;
-            background: linear-gradient(155deg, rgba(244, 63, 94, 0.22), rgba(32, 11, 17, 0.88));
+            background: linear-gradient(155deg, rgba(244, 63, 94, 0.22), rgba(40, 18, 20, 0.88));
             box-shadow:
                 inset 0 0 14px rgba(244, 63, 94, 0.28),
                 0 0 24px rgba(244, 63, 94, 0.42);
         }
 
         .otp-tile.is-success {
-            border-color: #34d399;
-            color: #ecfdf5;
-            background: linear-gradient(155deg, rgba(16, 185, 129, 0.32), rgba(8, 33, 24, 0.90));
+            border-color: #88D49E;
+            color: #F2E9DB;
+            background: linear-gradient(155deg, rgba(136, 212, 158, 0.32), rgba(40, 18, 20, 0.90));
             box-shadow:
-                inset 0 0 16px rgba(52, 211, 153, 0.32),
-                0 0 26px rgba(16, 185, 129, 0.52);
+                inset 0 0 16px rgba(136, 212, 158, 0.32),
+                0 0 26px rgba(136, 212, 158, 0.52);
         }
 
         /* Subtle blink caret inside active empty box */
@@ -680,7 +681,7 @@
             width: 2px;
             height: 20px;
             border-radius: 2px;
-            background: #2dd4bf;
+            background: #FF8F29;
             animation: caretBlink 1s steps(1) infinite;
         }
 
@@ -701,7 +702,7 @@
             pointer-events: none;
             z-index: 3;
             transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-            filter: drop-shadow(0 0 20px rgba(16, 185, 129, 0.65));
+            filter: drop-shadow(0 0 20px rgba(136, 212, 158, 0.65));
         }
 
         .success-mark.is-visible {
@@ -710,8 +711,8 @@
         }
 
         .success-ring-circle {
-            fill: rgba(16, 185, 129, 0.14);
-            stroke: #34d399;
+            fill: rgba(136, 212, 158, 0.14);
+            stroke: #88D49E;
             stroke-width: 3.5;
             stroke-linecap: round;
             stroke-dasharray: 245;
@@ -722,7 +723,7 @@
 
         .success-check-path {
             fill: none;
-            stroke: #a7f3d0;
+            stroke: #88D49E;
             stroke-width: 4.5;
             stroke-linecap: round;
             stroke-linejoin: round;
@@ -759,7 +760,7 @@
         }
 
         .otp-status.is-verifying {
-            color: #99f6e4;
+            color: #FF8F29;
         }
 
         .otp-status.is-error {
@@ -767,7 +768,7 @@
         }
 
         .otp-status.is-success {
-            color: #6ee7b7;
+            color: #88D49E;
         }
 
         /* Floating SMS / Email Auto-fill Pill (exact video replica) */
@@ -808,8 +809,8 @@
             flex-shrink: 0;
             display: grid;
             place-items: center;
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(45, 212, 191, 0.15));
-            border: 1px solid rgba(52, 211, 153, 0.3);
+            background: linear-gradient(135deg, rgba(255, 104, 0, 0.25), rgba(255, 143, 41, 0.15));
+            border: 1px solid rgba(255, 143, 41, 0.3);
             color: var(--emerald-bright);
             font-size: 14px;
         }
@@ -823,7 +824,7 @@
         .sms-pill-meta {
             font-size: 10.5px;
             font-weight: 700;
-            color: rgba(167, 243, 208, 0.72);
+            color: rgba(242, 233, 219, 0.72);
             text-transform: uppercase;
             letter-spacing: 0.04em;
         }
@@ -831,7 +832,7 @@
         .sms-pill-text {
             font-size: 12.5px;
             font-weight: 600;
-            color: #f1f5f9;
+            color: #F6EFE3;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -850,7 +851,7 @@
             border: 0;
             border-radius: 999px;
             background: #ffffff;
-            color: #0f172a;
+            color: #402022;
             font-size: 12.5px;
             font-weight: 800;
             cursor: pointer;
@@ -860,7 +861,7 @@
 
         .fill-btn:hover:not(:disabled) {
             transform: scale(1.04);
-            background: #ecfdf5;
+            background: #F2E9DB;
         }
 
         .fill-btn:disabled {
@@ -891,7 +892,7 @@
         }
 
         .resend-btn:disabled {
-            color: rgba(203, 219, 213, 0.55);
+            color: rgba(242, 233, 219, 0.55);
             cursor: default;
         }
 
@@ -915,7 +916,7 @@
             border-radius: 999px;
             border: 1px solid rgba(255, 255, 255, 0.14);
             background: rgba(255, 255, 255, 0.05);
-            color: rgba(226, 232, 240, 0.85);
+            color: rgba(242, 233, 219, 0.85);
             font-size: 12.5px;
             font-weight: 700;
             cursor: pointer;
@@ -924,8 +925,8 @@
         }
 
         .replay-btn:hover {
-            background: rgba(16, 185, 129, 0.18);
-            border-color: rgba(52, 211, 153, 0.42);
+            background: rgba(255, 104, 0, 0.18);
+            border-color: rgba(255, 143, 41, 0.42);
             color: #ffffff;
         }
 
@@ -956,7 +957,7 @@
         .demo-hint {
             text-align: center;
             font-size: 11.5px;
-            color: rgba(148, 179, 166, 0.56);
+            color: rgba(242, 233, 219, 0.56);
             line-height: 1.5;
             max-width: 400px;
             padding: 0 8px;
@@ -986,6 +987,9 @@
             }
         }
     </style>
+    <link rel="icon" type="image/svg+xml" href="/images/brand/favicon.svg">
+    <meta name="theme-color" content="#FF6800">
+    <link rel="stylesheet" href="/css/brand.css?v=20261223">
 </head>
 <body>
     <main id="scene" class="scene state-idle">
@@ -1009,7 +1013,7 @@
                         <i class="fa-solid fa-volume-high"></i>
                     </button>
                     <a href="/index.html" class="brand-pill">
-                        <i class="fa-solid fa-seedling"></i> Bog‘bon Kabinet
+                        <i class="fa-solid fa-seedling"></i> Bog‘Bon Kabinet
                     </a>
                 </div>
             </div>
@@ -1149,7 +1153,7 @@
                                 <i id="smsPillIcon" class="fa-solid fa-comment-sms"></i>
                             </div>
                             <div class="sms-pill-body">
-                                <div id="smsPillMeta" class="sms-pill-meta">Bog‘bon • Demo SMS</div>
+                                <div id="smsPillMeta" class="sms-pill-meta">Bog‘Bon • Demo SMS</div>
                                 <div class="sms-pill-text"><strong id="smsPillCode">------</strong> — tasdiqlash kodingiz</div>
                             </div>
                             <button type="button" id="fillCodeBtn" class="fill-btn">To‘ldirish</button>
@@ -1185,7 +1189,7 @@
         </div>
     </main>
 
-    <script src="/js/account/auth.js"></script>
+    <script src="/js/account/auth.js?v=20261223"></script>
     <script>
         /**
          * Sozlamalar:
@@ -1736,12 +1740,12 @@
                     otpTitle.textContent = 'Emailingizni tasdiqlang';
                     otpSubtitle.innerHTML = `<strong>${masked}</strong> manziliga yuborilgan 6 xonali kodni kiriting`;
                     smsPillIcon.className = 'fa-solid fa-envelope-open-text';
-                    smsPillMeta.textContent = 'Bog‘bon • Demo Email';
+                    smsPillMeta.textContent = 'Bog‘Bon • Demo Email';
                 } else {
                     otpTitle.textContent = 'Raqamingizni tasdiqlang';
                     otpSubtitle.innerHTML = `<strong>${masked}</strong> raqamiga yuborilgan 6 xonali kodni kiriting`;
                     smsPillIcon.className = 'fa-solid fa-comment-sms';
-                    smsPillMeta.textContent = 'Bog‘bon • Demo SMS';
+                    smsPillMeta.textContent = 'Bog‘Bon • Demo SMS';
                 }
 
                 smsPillCode.textContent = expectedCode;

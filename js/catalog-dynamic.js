@@ -1,5 +1,5 @@
 // js/catalog-dynamic.js
-// Bog'bon Agromarket — Dinamik katalog joylashuvlari, 6 ta dizayn, qurilma filtri va Realtime sinxronizatsiya
+// Bog'Bon Agromarket — Dinamik katalog joylashuvlari, 6 ta dizayn, qurilma filtri va Realtime sinxronizatsiya
 
 (function (global) {
   "use strict";
@@ -139,7 +139,7 @@
       container.querySelectorAll("[data-cat-slug]").forEach((b) => {
         b.style.outline = "none";
       });
-      node.style.outline = "2px solid #ea580c";
+      node.style.outline = "2px solid #FF6800";
 
       applyCategoryFilter(cat);
     });
@@ -193,7 +193,7 @@
       headerEl.innerHTML = headerCats
         .map((c, idx) => {
           const key = escapeHtml(c.slug || c.id || idx);
-          return `<button type="button" data-cat-slug="${key}" class="px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:text-[#198754] transition shrink-0">${escapeHtml(c.name || "")}</button>`;
+          return `<button type="button" data-cat-slug="${key}" class="px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:text-[#FF6800] transition shrink-0">${escapeHtml(c.name || "")}</button>`;
         })
         .join("");
       bindCardClicks(headerEl, headerCats);

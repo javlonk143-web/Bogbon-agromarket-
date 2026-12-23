@@ -106,9 +106,9 @@
         }
 
         grid.innerHTML = selectedPhotos.map((p, idx) => `
-            <div class="relative group rounded-2xl overflow-hidden border-2 border-[#EADCC5] bg-white aspect-square shadow-2xs">
+            <div class="relative group rounded-2xl overflow-hidden border-2 border-[#EADFCD] bg-white aspect-square shadow-2xs">
                 <img src="${p.dataUrl}" alt="${p.name}" class="w-full h-full object-cover">
-                <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-[#431407]/85 text-white text-[10px] font-black">
+                <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-[#402022]/85 text-white text-[10px] font-black">
                     #${idx + 1}
                 </span>
                 <button type="button" onclick="window.removeScannerPhoto('${p.id}')"
@@ -144,10 +144,10 @@
             camModal.id = 'bgLiveCameraModal';
             camModal.className = 'fixed inset-0 z-[99999] bg-black/80 backdrop-blur-xs flex items-center justify-center p-4';
             camModal.innerHTML = `
-                <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-[#EADCC5]">
-                    <div class="px-5 py-3.5 bg-[#431407] text-white flex items-center justify-between">
+                <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-[#EADFCD]">
+                    <div class="px-5 py-3.5 bg-[#402022] text-white flex items-center justify-between">
                         <span class="text-sm font-black flex items-center gap-2">
-                            <i class="fa-solid fa-camera text-[#FF6400]"></i> Kamera orqali rasmga olish
+                            <i class="fa-solid fa-camera text-[#FF6800]"></i> Kamera orqali rasmga olish
                         </span>
                         <button type="button" onclick="window.closeLiveScannerCamera()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
                             <i class="fa-solid fa-xmark"></i>
@@ -156,15 +156,15 @@
                     <div class="relative bg-black aspect-[4/3] flex items-center justify-center overflow-hidden">
                         <video id="bgCameraVideoEl" autoplay playsinline class="w-full h-full object-cover"></video>
                     </div>
-                    <div class="p-4 flex items-center justify-between gap-3 bg-[#FBF8F1]">
-                        <span id="bgCamCountInfo" class="text-xs font-extrabold text-[#431407]">${selectedPhotos.length} / ${MAX_IMAGES} rasm</span>
+                    <div class="p-4 flex items-center justify-between gap-3 bg-[#FBF7F0]">
+                        <span id="bgCamCountInfo" class="text-xs font-extrabold text-[#402022]">${selectedPhotos.length} / ${MAX_IMAGES} rasm</span>
                         <div class="flex items-center gap-2">
                             <button type="button" onclick="window.captureLiveCameraFrame()"
-                                    class="px-5 py-2.5 rounded-full bg-[#FF6400] hover:bg-[#D95500] text-white text-xs font-black flex items-center gap-2 shadow">
+                                    class="px-5 py-2.5 rounded-full bg-[#FF6800] hover:bg-[#FF8F29] text-white text-xs font-black flex items-center gap-2 shadow">
                                 <i class="fa-solid fa-camera"></i> Suratga olish
                             </button>
                             <button type="button" onclick="window.closeLiveScannerCamera()"
-                                    class="px-4 py-2.5 rounded-full bg-[#431407] text-white text-xs font-extrabold">
+                                    class="px-4 py-2.5 rounded-full bg-[#402022] text-white text-xs font-extrabold">
                                 Tayyor
                             </button>
                         </div>
@@ -305,10 +305,10 @@
         box.innerHTML = `
             <div id="bgMultiScannerRoot" class="w-full space-y-3 p-2 text-left">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs font-extrabold text-[#431407]">
+                    <span class="text-xs font-extrabold text-[#402022]">
                         1. O‘simlik rasmlarini kiriting (ixtiyoriy 1–4 ta):
                     </span>
-                    <span id="bgPhotoCounterBadge" class="px-2.5 py-0.5 rounded-full bg-[#FFF3E6] text-[#FF6400] text-[11px] font-black">
+                    <span id="bgPhotoCounterBadge" class="px-2.5 py-0.5 rounded-full bg-[#FFF1E3] text-[#FF6800] text-[11px] font-black">
                         0 / 4 ta rasm
                     </span>
                 </div>
@@ -316,14 +316,14 @@
                 <!-- 2 TA TUGMA: KAMERA VA UPLOAD FILE -->
                 <div class="grid grid-cols-2 gap-2.5 w-full">
                     <button type="button" onclick="window.openLiveScannerCamera()"
-                            class="w-full py-3 px-4 rounded-2xl bg-[#431407] hover:bg-[#7C2D12] text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shadow-xs transition">
-                        <i class="fa-solid fa-camera text-[#FB923C]"></i>
+                            class="w-full py-3 px-4 rounded-2xl bg-[#402022] hover:bg-[#402022] text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shadow-xs transition">
+                        <i class="fa-solid fa-camera text-[#FF8F29]"></i>
                         <span>Kamera</span>
                     </button>
 
                     <button type="button" onclick="document.getElementById('bgMultiUploadInput').click()"
-                            class="w-full py-3 px-4 rounded-2xl bg-white hover:bg-[#FFF3E6] text-[#431407] border-2 border-[#FF6400] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shadow-xs transition">
-                        <i class="fa-solid fa-cloud-arrow-up text-[#FF6400]"></i>
+                            class="w-full py-3 px-4 rounded-2xl bg-white hover:bg-[#FFF1E3] text-[#402022] border-2 border-[#FF6800] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shadow-xs transition">
+                        <i class="fa-solid fa-cloud-arrow-up text-[#FF6800]"></i>
                         <span>Fayl yuklash</span>
                     </button>
                 </div>
@@ -354,12 +354,12 @@
 
         box.addEventListener('dragover', (e) => {
             e.preventDefault();
-            box.classList.add('border-[#FF6400]');
+            box.classList.add('border-[#FF6800]');
         });
-        box.addEventListener('dragleave', () => box.classList.remove('border-[#FF6400]'));
+        box.addEventListener('dragleave', () => box.classList.remove('border-[#FF6800]'));
         box.addEventListener('drop', (e) => {
             e.preventDefault();
-            box.classList.remove('border-[#FF6400]');
+            box.classList.remove('border-[#FF6800]');
             if (e.dataTransfer && e.dataTransfer.files) {
                 handleIncomingFiles(e.dataTransfer.files);
             }

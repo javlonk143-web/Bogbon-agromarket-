@@ -1,4 +1,4 @@
-// Bog'bon Agromarket — "Biz haqimizda", Video va UI animatsiyalari (js/about-ui.js)
+// Bog'Bon Agromarket — "Biz haqimizda", Video va UI animatsiyalari (js/about-ui.js)
 
 window.playAboutYoutubeVideo = function () {
     const box = document.getElementById('aboutVideoContainer');
@@ -9,7 +9,7 @@ window.playAboutYoutubeVideo = function () {
         <iframe
             class="w-full h-full border-0"
             src="https://www.youtube.com/embed/Jy9BrseE8y0?autoplay=1&rel=0&modestbranding=1"
-            title="Bog‘bon Agromarket video"
+            title="Bog‘Bon Agromarket video"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen>
         </iframe>
@@ -48,10 +48,10 @@ window.selectAboutStep = function (idx) {
         const titleSpan = node.querySelectorAll('span')[0];
 
         if (i === idx) {
-            iconBox.className = 'w-12 h-12 rounded-2xl bg-[#FF6400] text-white flex items-center justify-center text-lg shadow-md scheme-node-active transition-transform group-hover:scale-105';
-            titleSpan.className = 'mt-2 text-[11px] sm:text-xs font-extrabold text-[#431407]';
+            iconBox.className = 'w-12 h-12 rounded-2xl bg-[#FF6800] text-white flex items-center justify-center text-lg shadow-md scheme-node-active transition-transform group-hover:scale-105';
+            titleSpan.className = 'mt-2 text-[11px] sm:text-xs font-extrabold text-[#402022]';
         } else {
-            iconBox.className = 'w-12 h-12 rounded-2xl bg-white text-[#FF6400] border-2 border-[#FDBA74] flex items-center justify-center text-lg shadow-sm transition-transform group-hover:scale-105';
+            iconBox.className = 'w-12 h-12 rounded-2xl bg-white text-[#FF6800] border-2 border-[#FF8F29] flex items-center justify-center text-lg shadow-sm transition-transform group-hover:scale-105';
             titleSpan.className = 'mt-2 text-[11px] sm:text-xs font-extrabold text-slate-700';
         }
     }
@@ -62,10 +62,10 @@ window.selectAboutStep = function (idx) {
         detailBox.classList.add('about-tab-animate');
         detailBox.innerHTML = `
             <div class="space-y-0.5">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#FF6400]">${stepData.badge}</span>
-                <p class="text-xs sm:text-sm font-bold text-[#431407]">${stepData.text}</p>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#FF6800]">${stepData.badge}</span>
+                <p class="text-xs sm:text-sm font-bold text-[#402022]">${stepData.text}</p>
             </div>
-            <span class="shrink-0 px-2.5 py-1 rounded-full bg-[#FFF3E6] text-[#FF6400] text-[11px] font-black">${stepData.num}</span>
+            <span class="shrink-0 px-2.5 py-1 rounded-full bg-[#FFF1E3] text-[#FF6800] text-[11px] font-black">${stepData.num}</span>
         `;
     }
 };
@@ -132,26 +132,26 @@ window.renderAboutDirection = function (key) {
 
     display.innerHTML = `
         <div class="lg:col-span-5">
-            <div class="h-56 sm:h-64 rounded-2xl overflow-hidden border border-[#EADCC5] shadow-sm bg-[#FBF8F1]">
+            <div class="h-56 sm:h-64 rounded-2xl overflow-hidden border border-[#EADFCD] shadow-sm bg-[#FBF7F0]">
                 <img src="${item.image}" loading="lazy" onerror="this.onerror=null;this.src='${item.fallback}'" alt="${item.title}" class="w-full h-full object-cover ken-burns-img">
             </div>
         </div>
         <div class="lg:col-span-7 space-y-3.5">
-            <h4 class="text-xl sm:text-2xl font-extrabold text-[#431407]">${item.title}</h4>
+            <h4 class="text-xl sm:text-2xl font-extrabold text-[#402022]">${item.title}</h4>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${item.desc}</p>
             <div>
-                <span class="block text-[11px] font-extrabold uppercase tracking-wider text-[#FF6400] mb-2">Afzalliklari:</span>
+                <span class="block text-[11px] font-extrabold uppercase tracking-wider text-[#FF6800] mb-2">Afzalliklari:</span>
                 <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     ${item.advantages.map(adv => `
-                        <li class="flex items-start gap-2 text-xs font-bold text-slate-800 bg-[#FBF8F1] px-3 py-2 rounded-xl border border-[#EADCC5]/70">
-                            <i class="fa-solid fa-check text-[#FF6400] mt-0.5"></i>
+                        <li class="flex items-start gap-2 text-xs font-bold text-slate-800 bg-[#FBF7F0] px-3 py-2 rounded-xl border border-[#EADFCD]/70">
+                            <i class="fa-solid fa-check text-[#FF6800] mt-0.5"></i>
                             <span>${adv}</span>
                         </li>
                     `).join('')}
                 </ul>
             </div>
             <div class="pt-1">
-                <button type="button" onclick="switchMainView('${item.catalogKey}')" class="spring-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FF6400] hover:bg-[#D95500] text-white text-xs font-extrabold shadow-sm transition">
+                <button type="button" onclick="switchMainView('${item.catalogKey}')" class="spring-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FF6800] hover:bg-[#FF8F29] text-white text-xs font-extrabold shadow-sm transition">
                     <span>Katalogda ko‘rish</span>
                     <i class="fa-solid fa-arrow-right"></i>
                 </button>
@@ -183,13 +183,13 @@ document.addEventListener('DOMContentLoaded', () => {
     dirButtons.forEach(btn => {
         btn.addEventListener('click', () => {
             dirButtons.forEach(b => {
-                b.className = 'about-dir-btn spring-btn px-4 py-2.5 rounded-full text-xs font-extrabold flex items-center gap-2 transition bg-[#FBF8F1] hover:bg-[#FFF3E6] text-[#431407] border border-[#EADCC5]';
+                b.className = 'about-dir-btn spring-btn px-4 py-2.5 rounded-full text-xs font-extrabold flex items-center gap-2 transition bg-[#FBF7F0] hover:bg-[#FFF1E3] text-[#402022] border border-[#EADFCD]';
                 const icon = b.querySelector('i');
-                if (icon) icon.classList.add('text-[#FF6400]');
+                if (icon) icon.classList.add('text-[#FF6800]');
             });
-            btn.className = 'about-dir-btn spring-btn px-4 py-2.5 rounded-full text-xs font-extrabold flex items-center gap-2 transition bg-[#FF6400] text-white shadow-sm';
+            btn.className = 'about-dir-btn spring-btn px-4 py-2.5 rounded-full text-xs font-extrabold flex items-center gap-2 transition bg-[#FF6800] text-white shadow-sm';
             const activeIcon = btn.querySelector('i');
-            if (activeIcon) activeIcon.classList.remove('text-[#FF6400]');
+            if (activeIcon) activeIcon.classList.remove('text-[#FF6800]');
             renderAboutDirection(btn.dataset.dir);
         });
     });

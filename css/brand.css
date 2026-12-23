@@ -1,0 +1,240 @@
+/* ==========================================================================
+   BOG'BON — BREND QATLAMI (oxirgi ulanadi, boshqa uslublardan ustun turadi)
+   Manba: brend-gayd, 45–49-betlar.
+   ========================================================================== */
+@font-face {
+    font-family: "Loos Wide";
+    src: url("/fonts/loos-wide-bold.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+}
+:root {
+    --brand-orange: #ff6800;
+    --brand-orange-light: #ff8f29;
+    --brand-cream: #f2e9db;
+    --brand-header: #fff1de;
+    --brand-field: #e4d8c5;
+    --brand-paper: #fbf7f0;
+    --brand-brown: #402022;
+    --brand-taupe: #746767;
+    --font-display: "Loos Wide", "Montserrat", Arial, sans-serif;
+    --font-body: "Montserrat", Arial, sans-serif;
+}
+
+body, button, input, select, textarea { font-family: var(--font-body); }
+
+h1, h2, .font-display {
+    font-family: var(--font-display) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em;
+}
+
+/* Tugma va maydonlar — gayd bo'yicha yumaloq */
+button.rounded-xl[class*="px-"], a.rounded-xl[class*="px-"],
+button.rounded-xl.w-full, button.rounded-xl[class*="py-3"], a.rounded-xl[class*="py-3"],
+button.rounded-lg[class*="px-"], input.rounded-xl, select.rounded-xl,
+button.w-9.rounded-xl, button.w-8.rounded-xl { border-radius: 999px !important; }
+
+:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 2px; }
+
+/* ---------- Shapka ---------- */
+#mainHeader.brand-header,
+#mainHeader.brand-header > div {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+.brand-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 64px;
+    padding: 10px 14px 10px 24px;
+    border-radius: 999px;
+    background: var(--brand-header);
+    box-shadow: 0 10px 28px -14px rgba(64, 32, 34, 0.35);
+}
+.brand-logo { display: block; height: 27px; width: auto; }
+.brand-search { position: relative; flex: 1 1 auto; min-width: 0; }
+.brand-search input {
+    width: 100%;
+    height: 40px;
+    padding: 0 44px 0 18px;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    background: var(--brand-field);
+    color: var(--brand-brown);
+    font-size: 14px;
+    font-weight: 500;
+    outline: none;
+}
+.brand-search input::placeholder { color: var(--brand-taupe); opacity: 1; }
+.brand-search input:focus { border-color: var(--brand-orange); background: #fff; }
+.brand-search i { position: absolute; right: 17px; top: 50%; transform: translateY(-50%); color: var(--brand-taupe); font-size: 15px; pointer-events: none; }
+.brand-link { font-size: 13px; font-weight: 600; color: var(--brand-taupe); white-space: nowrap; transition: color .2s; }
+.brand-link:hover { color: var(--brand-orange); }
+.brand-icon {
+    position: relative;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--brand-orange);
+    border-radius: 50%;
+    color: var(--brand-orange);
+    font-size: 15px;
+    transition: background .2s, color .2s;
+}
+.brand-icon:hover { background: var(--brand-orange); color: var(--brand-cream); }
+.brand-icon--solid { background: var(--brand-orange); color: #fff; }
+.brand-icon--solid:hover { background: var(--brand-orange-light); border-color: var(--brand-orange-light); color: #fff; }
+#cartCountBadge {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border: 2px solid var(--brand-header);
+    border-radius: 999px;
+    background: var(--brand-brown);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+}
+#headerCategoriesMenu:empty { display: none; }
+#bogbonLogoPopup { background: #fff !important; border-color: #eadfcd !important; }
+#bogbonLogoPopup > .menu-row:hover { background: var(--brand-paper); }
+
+/* ---------- Tugmalar ---------- */
+.brand-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 6px 24px;
+    border: 2px solid var(--brand-orange);
+    border-radius: 999px;
+    background: var(--brand-orange);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s;
+}
+.brand-btn:hover { background: var(--brand-orange-light); border-color: var(--brand-orange-light); }
+.brand-btn--arrow { padding-right: 8px; }
+.brand-btn--arrow i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    font-size: 12px;
+}
+.brand-btn--ghost { background: transparent; border-color: var(--brand-cream); color: var(--brand-cream); }
+.brand-btn--ghost:hover { background: var(--brand-cream); border-color: var(--brand-cream); color: var(--brand-brown); }
+
+/* ---------- Bosh banner ---------- */
+.hero-agro-card {
+    min-height: clamp(440px, 40vw, 560px) !important;
+    border: 0 !important;
+    border-radius: 28px !important;
+    background: var(--brand-brown) !important;
+}
+.hero-agro-overlay {
+    background: linear-gradient(90deg, rgba(43, 20, 22, 0.72) 0%, rgba(43, 20, 22, 0.34) 52%, rgba(43, 20, 22, 0) 100%) !important;
+}
+.hero-title {
+    margin: 0;
+    max-width: 15em;
+    color: var(--brand-cream);
+    font-size: clamp(30px, 4.3vw, 60px);
+    line-height: 0.98;
+    text-wrap: balance;
+}
+.hero-desc { margin: 18px 0 0; max-width: 32em; color: var(--brand-cream); font-size: clamp(15px, 1.5vw, 20px); font-weight: 500; line-height: 1.3; }
+.hero-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--brand-cream); transition: background .2s, transform .2s; }
+.hero-dot.is-active { background: var(--brand-orange); transform: scale(1.5); }
+
+/* ---------- Agro xizmatlar ---------- */
+.agro-modules-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 14px !important; height: auto !important; }
+.agro-module-card {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    min-height: 0 !important;
+    padding: 16px !important;
+    border: 0 !important;
+    border-radius: 22px !important;
+    background: var(--brand-cream) !important;
+    box-shadow: none !important;
+}
+.agro-module-card:hover { background: #ffe3c8 !important; transform: translateY(-2px); }
+.brand-tile {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--brand-brown);
+    color: var(--brand-orange);
+    font-size: 23px;
+}
+
+/* ---------- Katalog ---------- */
+.agro-cat-card { border: 0 !important; border-radius: 22px !important; background: var(--brand-cream) !important; box-shadow: none !important; }
+.agro-cat-card > div { background: transparent !important; }
+.agro-cat-card img { mix-blend-mode: multiply; }
+.agro-cat-card:hover { background: #ffe3c8 !important; box-shadow: none !important; }
+#catalogStageView { background: transparent !important; }
+#catalogProductGrid article { border-radius: 22px; }
+#catalogProductGrid button[onclick*="addCardQtyToCart"] {
+    height: 40px;
+    border: 0;
+    background: var(--brand-orange);
+    color: #fff;
+    font-weight: 600;
+}
+#catalogProductGrid button[onclick*="addCardQtyToCart"]:hover { background: var(--brand-orange-light); }
+
+/* ---------- Naqshli bo'lak ---------- */
+.brand-band {
+    border-radius: 28px;
+    background: var(--brand-orange) url("/images/brand/pattern-orange.svg") center / cover;
+}
+
+/* ---------- Moslashuv ---------- */
+@media (max-width: 1023px) {
+    .agro-modules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 767px) {
+    .brand-bar { flex-wrap: wrap; gap: 10px; padding: 12px 14px; border-radius: 26px; }
+    .brand-bar .brand-search { order: 9; flex-basis: 100%; }
+    .brand-logo { height: 23px; }
+    .hero-agro-card { min-height: 430px !important; border-radius: 24px !important; }
+    .hero-agro-overlay { background: linear-gradient(180deg, rgba(43, 20, 22, 0.2) 0%, rgba(43, 20, 22, 0.8) 100%) !important; }
+    .agro-modules-grid { gap: 10px !important; }
+    .agro-module-card { gap: 10px !important; padding: 12px !important; }
+    .brand-tile { width: 42px; height: 42px; border-radius: 12px; font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+.lang-pill { padding: 6px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--brand-taupe); }
+.lang-pill.is-active { color: var(--brand-orange); }

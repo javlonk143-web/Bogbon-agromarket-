@@ -144,7 +144,7 @@
     // Aloqa modalining ichini Supabase chat bilan boyitish
     function enhanceContactModalUI() {
         const modal = document.getElementById('contactModal') || Array.from(document.querySelectorAll('div')).find(
-            el => el.textContent && el.textContent.includes('Bog‘bon Agromarketi — Aloqa') && el.querySelector('textarea')
+            el => el.textContent && el.textContent.includes('Bog‘Bon Agromarketi — Aloqa') && el.querySelector('textarea')
         );
         if (!modal || modal.dataset.sbEnhanced === '1') return;
         modal.dataset.sbEnhanced = '1';
@@ -169,7 +169,7 @@
         if (textarea && !document.getElementById('bogbonContactThread')) {
             const threadBox = document.createElement('div');
             threadBox.id = 'bogbonContactThread';
-            threadBox.className = 'mb-3 max-h-52 overflow-y-auto rounded-2xl bg-[#FBF8F1] border border-[#EADCC5] p-3 space-y-2.5 text-xs hidden';
+            threadBox.className = 'mb-3 max-h-52 overflow-y-auto rounded-2xl bg-[#FBF7F0] border border-[#EADFCD] p-3 space-y-2.5 text-xs hidden';
             textarea.parentElement.insertBefore(threadBox, textarea);
         }
 
@@ -267,7 +267,7 @@
             <div class="space-y-1.5">
                 <!-- Foydalanuvchi yuborgan xabar -->
                 <div class="flex justify-end">
-                    <div class="max-w-[85%] rounded-2xl rounded-br-sm bg-[#FF6400] text-white px-3 py-2 shadow-2xs">
+                    <div class="max-w-[85%] rounded-2xl rounded-br-sm bg-[#FF6800] text-white px-3 py-2 shadow-2xs">
                         <p class="leading-relaxed font-medium">${escapeHtml(row.message)}</p>
                         <span class="block text-[9px] text-white/80 text-right mt-0.5">${formatTime(row.created_at)}</span>
                     </div>
@@ -276,7 +276,7 @@
                 <!-- Agronom javobi (Supabase admin_reply ustunidan keladi) -->
                 ${row.admin_reply ? `
                     <div class="flex justify-start">
-                        <div class="max-w-[88%] rounded-2xl rounded-bl-sm bg-white border border-emerald-200 text-[#431407] px-3 py-2 shadow-2xs">
+                        <div class="max-w-[88%] rounded-2xl rounded-bl-sm bg-white border border-emerald-200 text-[#402022] px-3 py-2 shadow-2xs">
                             <span class="block text-[10px] font-black text-emerald-700 mb-0.5">
                                 <i class="fa-solid fa-user-check mr-1"></i> Javlon Kamolov (Agronom)
                             </span>

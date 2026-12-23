@@ -1,39 +1,39 @@
 /* ==========================================================================
    BOG‘BON AGROMARKET — ASOSIY DIZAYN TIZIMI (css/main.css)
-   Light Blue Glass + Och yashil/Oq + Apelsin (#FF6400) | Mobil-birinchi
+   Light Blue Glass + Och yashil/Oq + Apelsin (#FF6800) | Mobil-birinchi
    ========================================================================== */
 
 :root {
     --bg-white: #FFFFFF;
-    --bg-soft: #F5F7F5;
-    --bg-cream: #FBF8F1;
-    --border-soft: #E2E8E4;
+    --bg-soft: #FBF7F0;
+    --bg-cream: #FBF7F0;
+    --border-soft: #EADFCD;
 
     /* Light Blue Glass o‘zgaruvchilari */
-    --glass-sky-50: rgba(240, 249, 255, 0.92);
-    --glass-sky-100: rgba(224, 242, 254, 0.80);
-    --glass-sky-200: rgba(186, 230, 253, 0.72);
-    --glass-border: rgba(186, 230, 253, 0.88);
-    --glass-shadow: 0 10px 30px -12px rgba(14, 165, 233, 0.16);
+    --glass-sky-50: rgba(251, 247, 240, 0.92);
+    --glass-sky-100: rgba(242, 233, 219, 0.80);
+    --glass-sky-200: rgba(234, 223, 205, 0.72);
+    --glass-border: rgba(234, 223, 205, 0.88);
+    --glass-shadow: 0 10px 30px -12px rgba(64, 32, 34, 0.16);
 
-    --green-900: #14532D;
-    --green-700: #15803D;
-    --green-600: #16A34A;
-    --green-50: #F0FDF4;
+    --green-900: #144835;
+    --green-700: #00774A;
+    --green-600: #00774A;
+    --green-50: #E6F4EA;
 
-    --orange-700: #D95500;
-    --orange-600: #FF6400;
-    --orange-500: #F97316;
-    --orange-100: #FFEDD5;
-    --orange-50: #FFF7ED;
+    --orange-700: #FF8F29;
+    --orange-600: #FF6800;
+    --orange-500: #FF8F29;
+    --orange-100: #FFF1E3;
+    --orange-50: #FFF1E3;
 
-    --ink-900: #0F172A;
-    --ink-700: #334155;
-    --ink-500: #64748B;
+    --ink-900: #402022;
+    --ink-700: #5A3E3F;
+    --ink-500: #746767;
 
     --radius-card: 18px;
-    --shadow-card: 0 8px 24px -10px rgba(15, 23, 42, 0.08);
-    --shadow-orange: 0 12px 26px -10px rgba(255, 100, 0, 0.32);
+    --shadow-card: 0 8px 24px -10px rgba(64, 32, 34, 0.08);
+    --shadow-orange: 0 12px 26px -10px rgba(255, 104, 0, 0.32);
 }
 
 /* Asosiy bloklarni yashirmaslik */
@@ -81,8 +81,8 @@
     z-index: 99999 !important;
     background: linear-gradient(
         180deg,
-        rgba(240, 249, 255, 0.96) 0%,
-        rgba(224, 242, 254, 0.94) 100%
+        rgba(251, 247, 240, 0.96) 0%,
+        rgba(242, 233, 219, 0.94) 100%
     ) !important;
     backdrop-filter: blur(18px) !important;
     -webkit-backdrop-filter: blur(18px) !important;
@@ -103,7 +103,7 @@
     min-height: 360px;
     border-radius: 22px;
     overflow: hidden;
-    background: #0F172A;
+    background: #402022;
     border: 1px solid var(--glass-border);
     box-shadow: var(--shadow-card);
 }
@@ -114,9 +114,9 @@
     inset: 0;
     background: linear-gradient(
         90deg,
-        rgba(15, 23, 42, 0.50) 0%,
-        rgba(15, 23, 42, 0.16) 46%,
-        rgba(15, 23, 42, 0) 100%
+        rgba(64, 32, 34, 0.50) 0%,
+        rgba(64, 32, 34, 0.16) 46%,
+        rgba(64, 32, 34, 0) 100%
     ) !important;
     pointer-events: none;
 }
@@ -161,7 +161,7 @@
 }
 
 .agro-module-card {
-    background: linear-gradient(135deg, rgba(224, 242, 254, 0.76) 0%, rgba(226, 232, 240, 0.70) 100%) !important;
+    background: linear-gradient(135deg, rgba(242, 233, 219, 0.76) 0%, rgba(242, 233, 219, 0.70) 100%) !important;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--glass-border) !important;
@@ -171,20 +171,20 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 10px;
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 6px 18px rgba(64, 32, 34, 0.06);
     transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
 }
 
 .agro-module-card:hover {
-    background: linear-gradient(135deg, rgba(224, 242, 254, 0.94) 0%, rgba(241, 245, 249, 0.94) 100%) !important;
+    background: linear-gradient(135deg, rgba(242, 233, 219, 0.94) 0%, rgba(241, 245, 249, 0.94) 100%) !important;
     transform: translateY(-2px);
     border-color: var(--orange-500) !important;
-    box-shadow: 0 10px 22px rgba(255, 100, 0, 0.14);
+    box-shadow: 0 10px 22px rgba(255, 104, 0, 0.14);
 }
 
 .agro-module-card.is-accent {
-    background: linear-gradient(160deg, rgba(224, 242, 254, 0.85) 0%, var(--orange-50) 100%) !important;
-    border-color: rgba(255, 100, 0, 0.35) !important;
+    background: linear-gradient(160deg, rgba(242, 233, 219, 0.85) 0%, var(--orange-50) 100%) !important;
+    border-color: rgba(255, 104, 0, 0.35) !important;
 }
 
 .agro-module-img {
@@ -194,7 +194,7 @@
     object-fit: cover;
     background: rgba(255, 255, 255, 0.7) !important;
     border: 1px solid rgba(255, 255, 255, 0.85);
-    box-shadow: 0 8px 16px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 8px 16px rgba(64, 32, 34, 0.12);
     transform: perspective(500px) rotateY(-8deg) rotateX(4deg);
     transition: transform 0.25s ease;
 }
@@ -249,7 +249,7 @@
     background-color: var(--orange-600) !important;
     color: #FFFFFF !important;
     border-radius: 12px !important;
-    box-shadow: 0 6px 16px -6px rgba(255, 100, 0, 0.45);
+    box-shadow: 0 6px 16px -6px rgba(255, 104, 0, 0.45);
 }
 
 #catalogProductGrid button[onclick*="addToCart"]:hover {
@@ -309,7 +309,7 @@
     transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
     background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, var(--orange-50) 75%, var(--green-50) 150%);
     border: 1.5px solid var(--border-soft);
-    box-shadow: 0 22px 42px -16px rgba(20, 83, 45, 0.18);
+    box-shadow: 0 22px 42px -16px rgba(20, 72, 53, 0.18);
     cursor: grab;
     user-select: none;
 }
@@ -321,7 +321,7 @@
 .spatial-3d-img {
     transform: translateZ(44px) scale(1.03);
     transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
-    filter: drop-shadow(0 20px 22px rgba(15, 23, 42, 0.2));
+    filter: drop-shadow(0 20px 22px rgba(64, 32, 34, 0.2));
     pointer-events: none;
 }
 
@@ -333,7 +333,7 @@
     width: 68%;
     height: 16px;
     border-radius: 999px;
-    background: radial-gradient(ellipse at center, rgba(20, 83, 45, 0.22) 0%, transparent 72%);
+    background: radial-gradient(ellipse at center, rgba(20, 72, 53, 0.22) 0%, transparent 72%);
     transform: translateZ(10px);
 }
 
@@ -393,7 +393,7 @@
     border: 1px solid var(--border-soft);
     border-radius: 22px;
     padding: 12px;
-    box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.24);
+    box-shadow: 0 24px 50px -12px rgba(64, 32, 34, 0.24);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
@@ -503,5 +503,5 @@
 }
 
 .spatial-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
-.spatial-scroll::-webkit-scrollbar-thumb { background: rgba(255, 100, 0, 0.35); border-radius: 999px; }
+.spatial-scroll::-webkit-scrollbar-thumb { background: rgba(255, 104, 0, 0.35); border-radius: 999px; }
 .spatial-scroll::-webkit-scrollbar-track { background: transparent; }

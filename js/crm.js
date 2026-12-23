@@ -1,4 +1,4 @@
-// Bog'bon Agromarket — Ishonchli CRM ulagich (js/crm.js v2)
+// Bog'Bon Agromarket — Ishonchli CRM ulagich (js/crm.js v2)
 (function () {
     const SB_URL = "https://alacbszhbnddzfzwtbuy.supabase.co";
     const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFsYWNic3poYm5kZHpmend0YnV5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwODk4NTMsImV4cCI6MjExMDY2NTg1M30.3jxofoKuW8gYjKSo2NQTvy2_POvieY-aNMh_7Iv4I6c";

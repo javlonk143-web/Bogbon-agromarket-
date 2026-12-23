@@ -1,4 +1,4 @@
-// Bog'bon Agromarket — AI Agronom Chat va Tavsiyalar (js/agro-chat.js)
+// Bog'Bon Agromarket — AI Agronom Chat va Tavsiyalar (js/agro-chat.js)
 (function () {
     let agroChatHistory = [];
 
@@ -8,7 +8,7 @@
             .replace(/&/g, '&amp;')
             .replace(/</g, '&lt;')
             .replace(/>/g, '&gt;')
-            .replace(/^#{1,4}\s+(.*)$/gm, '<div style="font-weight:800; color:#431407; margin-top:6px;">$1</div>')
+            .replace(/^#{1,4}\s+(.*)$/gm, '<div style="font-weight:800; color:#402022; margin-top:6px;">$1</div>')
             .replace(/\*\*(.*?)\*\*/g, '<strong class="agro-bold">$1</strong>')
             .replace(/\*(.*?)\*/g, '<em>$1</em>')
             .replace(/^\s*[-•]\s+/gm, '• ')
@@ -26,7 +26,7 @@
             chatSec.classList.remove('hidden');
             scanSec.classList.add('hidden');
             if (chatBtn) {
-                chatBtn.className = 'spring-btn bogbon-ai-tab-active py-2.5 px-3 rounded-xl bg-[#FF6400] text-white border text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm transition';
+                chatBtn.className = 'spring-btn bogbon-ai-tab-active py-2.5 px-3 rounded-xl bg-[#FF6800] text-white border text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm transition';
             }
             if (scanBtn) {
                 scanBtn.className = 'spring-btn bogbon-ai-tab-inactive py-2.5 px-3 rounded-xl text-slate-700 hover:bg-white/60 border text-xs font-extrabold flex items-center justify-center gap-1.5 transition';
@@ -35,7 +35,7 @@
             chatSec.classList.add('hidden');
             scanSec.classList.remove('hidden');
             if (scanBtn) {
-                scanBtn.className = 'spring-btn bogbon-ai-tab-active py-2.5 px-3 rounded-xl bg-[#FF6400] text-white border text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm transition';
+                scanBtn.className = 'spring-btn bogbon-ai-tab-active py-2.5 px-3 rounded-xl bg-[#FF6800] text-white border text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm transition';
             }
             if (chatBtn) {
                 chatBtn.className = 'spring-btn bogbon-ai-tab-inactive py-2.5 px-3 rounded-xl text-slate-700 hover:bg-white/60 border text-xs font-extrabold flex items-center justify-center gap-1.5 transition';
@@ -48,12 +48,12 @@
         if (!box) return;
         const div = document.createElement('div');
         if (sender === 'user') {
-            div.className = 'self-end bg-[#FF6400] text-white px-3.5 py-2.5 rounded-2xl rounded-br-sm max-w-[85%] text-xs leading-relaxed shadow-sm whitespace-pre-wrap font-medium about-tab-animate';
+            div.className = 'self-end bg-[#FF6800] text-white px-3.5 py-2.5 rounded-2xl rounded-br-sm max-w-[85%] text-xs leading-relaxed shadow-sm whitespace-pre-wrap font-medium about-tab-animate';
             div.textContent = text;
         } else {
             div.className = 'self-start ai-chat-card about-tab-animate';
             div.innerHTML = `
-                <div class="ai-chat-badge"><i class="fa-solid fa-circle-check text-[#FF6400]"></i> Bog‘bon AI Agronom • Ilmiy tahlil</div>
+                <div class="ai-chat-badge"><i class="fa-solid fa-circle-check text-[#FF6800]"></i> Bog‘Bon AI Agronom • Ilmiy tahlil</div>
                 <div>${window.formatAgroBold(text)}</div>
                 <div class="ai-chat-footer">
                     <span>Yakuniy qarorni agronom bilan tasdiqlang</span>
@@ -157,7 +157,7 @@
                 <div class="diag-prod-box">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <strong style="font-size: 14px; color: #9A3412;">🛒 ${window.formatAgroBold(p.name)}</strong>
+                            <strong style="font-size: 14px; color: #FF6800;">🛒 ${window.formatAgroBold(p.name)}</strong>
                             <span class="diag-prod-group">${window.formatAgroBold(p.group || 'Agropreparat')}</span>
                         </div>
                         <span class="text-[11px] font-extrabold text-slate-600 bg-white px-2 py-0.5 rounded-lg border border-slate-200">${priceLabel}</span>
@@ -167,7 +167,7 @@
                     <div style="margin-top: 3px;">• <b>Qo'llash me'yori:</b> ${window.formatAgroBold(p.dosage)}</div>
                     <div class="mt-2.5 flex items-center gap-2">
                         <button type="button" onclick="addAiRecommendedToCart('${safeName}', this)"
-                            class="spring-btn px-3 py-1.5 rounded-xl bg-[#FF6400] hover:bg-[#D95500] text-white text-[11px] font-extrabold inline-flex items-center gap-1.5 shadow-xs transition">
+                            class="spring-btn px-3 py-1.5 rounded-xl bg-[#FF6800] hover:bg-[#FF8F29] text-white text-[11px] font-extrabold inline-flex items-center gap-1.5 shadow-xs transition">
                             <i class="fa-solid fa-cart-plus"></i> Savatga qo‘shish
                         </button>
                     </div>
@@ -178,7 +178,7 @@
         containerElement.innerHTML = `
             <div class="diag-card about-tab-animate">
                 <div class="diag-header">
-                    <span class="diag-badge">✓ ${window.formatAgroBold(data.source || "Bog'bon AI Kompleks Diagnostika")}</span>
+                    <span class="diag-badge">✓ ${window.formatAgroBold(data.source || "Bog'Bon AI Kompleks Diagnostika")}</span>
                     <span class="diag-badge">📊 Ishonchlilik: ${window.formatAgroBold(data.confidence || 'Yuqori')}</span>
                 </div>
                 <div class="diag-section">🌿 <b>Ekin / O'simlik:</b> ${window.formatAgroBold(data.crop)}</div>
@@ -186,8 +186,8 @@
                 <div class="diag-section">⚠️ <b>Sabablari:</b> ${window.formatAgroBold(data.causes)}</div>
                 <div class="diag-section">💊 <b>Davolash rejasi:</b> ${window.formatAgroBold(data.treatment)}</div>
                 <div style="margin-top: 12px;">
-                    <strong style="color: #431407;">📦 Bog'bon Agromarket tavsiya etgan vositalar:</strong>
-                    ${productsHTML || '<div style="color:#64748b; margin-top:6px;">Ombordan mos mahsulot topilmadi. Mutaxassis bilan bog‘laning: <b>+998 93 889 88 08</b></div>'}
+                    <strong style="color: #402022;">📦 Bog'Bon Agromarket tavsiya etgan vositalar:</strong>
+                    ${productsHTML || '<div style="color:#746767; margin-top:6px;">Ombordan mos mahsulot topilmadi. Mutaxassis bilan bog‘laning: <b>+998 93 889 88 08</b></div>'}
                 </div>
                 <div class="ai-chat-footer">
                     <span>Yakuniy qarorni agronom bilan tasdiqlang</span>
@@ -216,7 +216,7 @@
 
             const typing = document.createElement('div');
             typing.className = 'self-start text-[11px] font-bold text-slate-500 flex items-center gap-1.5 px-2';
-            typing.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-[#FF6400]"></i> AI Agronom tahlil qilmoqda...';
+            typing.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-[#FF6800]"></i> AI Agronom tahlil qilmoqda...';
             box.appendChild(typing);
             box.scrollTop = box.scrollHeight;
 

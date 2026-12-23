@@ -1,4 +1,4 @@
-// Bog'bon Agromarket — 50/50 Split Katalog (Desktop + Mobil Modal & Live Qidiruv — js/spatial-catalog.js)
+// Bog'Bon Agromarket — 50/50 Split Katalog (Desktop + Mobil Modal & Live Qidiruv — js/spatial-catalog.js)
 (function () {
     let spatialCurrentCat = 'fertilizers';
     let spatialSearchQuery = '';
@@ -176,11 +176,11 @@
         stage.innerHTML = `
             <div class="max-w-[1520px] mx-auto space-y-4">
                 <!-- 4-rasmdagidek yuqori kategoriya va qidiruv paneli -->
-                <div id="spatialTopToolbar" class="bg-white/95 backdrop-blur-md border border-[#EADCC5] rounded-full px-3 py-2 shadow-sm flex flex-wrap xl:flex-nowrap items-center justify-between gap-2">
+                <div id="spatialTopToolbar" class="bg-white/95 backdrop-blur-md border border-[#EADFCD] rounded-full px-3 py-2 shadow-sm flex flex-wrap xl:flex-nowrap items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5 flex-wrap">
                         <button type="button" id="spatialBackHomeBtn" onclick="window.closeSpatialCatalogToHome()"
-                                class="px-3.5 py-2 rounded-full bg-[#431407] hover:bg-[#FF6400] text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-2xs transition cursor-pointer">
-                            <i class="fa-solid fa-arrow-left text-[#FB923C]"></i>
+                                class="px-3.5 py-2 rounded-full bg-[#402022] hover:bg-[#FF6800] text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-2xs transition cursor-pointer">
+                            <i class="fa-solid fa-arrow-left text-[#FF8F29]"></i>
                             <span>Bosh sahifa</span>
                         </button>
                         <div id="spatialCatPills" class="flex items-center gap-1.5 flex-wrap"></div>
@@ -189,19 +189,19 @@
                     <div class="relative w-full xl:w-64 shrink-0">
                         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                         <input type="text" id="spatialSearchInput" placeholder="Mahsulotni qidiring..."
-                               class="w-full pl-9 pr-3.5 py-2 rounded-full bg-[#FBF8F1] border border-[#EADCC5] text-xs font-semibold text-[#431407] outline-none focus:border-[#FF6400] focus:bg-white transition">
+                               class="w-full pl-9 pr-3.5 py-2 rounded-full bg-[#FBF7F0] border border-[#EADFCD] text-xs font-semibold text-[#402022] outline-none focus:border-[#FF6800] focus:bg-white transition">
                     </div>
                 </div>
 
                 <!-- 3-rasmdagidek 50/50 split vitrina -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                    <section id="spatialLeftDetailStage" class="lg:col-span-6 bg-white rounded-[28px] border border-[#EADCC5] p-5 flex flex-col justify-between shadow-sm"></section>
+                    <section id="spatialLeftDetailStage" class="lg:col-span-6 bg-white rounded-[28px] border border-[#EADFCD] p-5 flex flex-col justify-between shadow-sm"></section>
 
-                    <aside class="lg:col-span-6 bg-white/90 rounded-[28px] border border-[#EADCC5] p-5 flex flex-col shadow-sm">
-                        <div class="space-y-2.5 pb-3 border-b border-[#EADCC5]/80 shrink-0">
+                    <aside class="lg:col-span-6 bg-white/90 rounded-[28px] border border-[#EADFCD] p-5 flex flex-col shadow-sm">
+                        <div class="space-y-2.5 pb-3 border-b border-[#EADFCD]/80 shrink-0">
                             <div class="flex items-center justify-between">
-                                <span id="spatialListHeading" class="text-sm font-black uppercase tracking-wider text-[#431407]">Katalog</span>
-                                <span id="spatialListCount" class="px-3 py-0.5 rounded-full bg-[#FFF3E6] text-[#FF6400] text-xs font-black">0 ta</span>
+                                <span id="spatialListHeading" class="text-sm font-black uppercase tracking-wider text-[#402022]">Katalog</span>
+                                <span id="spatialListCount" class="px-3 py-0.5 rounded-full bg-[#FFF1E3] text-[#FF6800] text-xs font-black">0 ta</span>
                             </div>
                             <div id="spatialSubFilterRow" class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar pb-0.5"></div>
                         </div>
@@ -272,8 +272,8 @@
                 const active = key === spatialCurrentCat;
                 return `
                     <button type="button" onclick="window.setSpatialCategory('${key}')"
-                            class="px-3.5 py-2 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 transition cursor-pointer ${active ? 'bg-[#FF6400] text-white shadow-sm' : 'bg-[#FFFDF9] hover:bg-[#FFF3E6] text-[#431407] border border-[#EADCC5]'}">
-                        <i class="fa-solid ${meta.icon} ${active ? 'text-white' : 'text-[#FF6400]'}"></i>
+                            class="px-3.5 py-2 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 transition cursor-pointer ${active ? 'bg-[#FF6800] text-white shadow-sm' : 'bg-[#FBF7F0] hover:bg-[#FFF1E3] text-[#402022] border border-[#EADFCD]'}">
+                        <i class="fa-solid ${meta.icon} ${active ? 'text-white' : 'text-[#FF6800]'}"></i>
                         <span>${meta.label}</span>
                     </button>
                 `;
@@ -295,7 +295,7 @@
                     const label = grp === 'all' ? 'Barchasi' : grp;
                     return `
                         <button type="button" onclick="window.setSpatialSubCategory('${String(grp).replace(/'/g, "\\'")}')"
-                                class="shrink-0 px-3 py-1 rounded-full text-[11px] font-extrabold transition cursor-pointer ${active ? 'bg-emerald-700 text-white' : 'bg-[#FBF8F1] text-slate-700 hover:bg-[#FFF3E6] border border-[#EADCC5]'}">
+                                class="shrink-0 px-3 py-1 rounded-full text-[11px] font-extrabold transition cursor-pointer ${active ? 'bg-emerald-700 text-white' : 'bg-[#FBF7F0] text-slate-700 hover:bg-[#FFF1E3] border border-[#EADFCD]'}">
                             ${escapeStr(label)}
                         </button>
                     `;
@@ -334,9 +334,9 @@
             if (leftDetailEl) {
                 leftDetailEl.innerHTML = `
                     <div class="m-auto text-center space-y-3 py-12">
-                        <i class="fa-solid fa-box-open text-4xl text-[#FF6400]/60"></i>
-                        <h3 class="text-base font-black text-[#431407]">Ushbu bo‘limda mos mahsulot topilmadi</h3>
-                        <button type="button" onclick="window.setSpatialCategory('fertilizers')" class="px-4 py-2 rounded-full bg-[#FF6400] text-white text-xs font-extrabold">Barchasini ko‘rish</button>
+                        <i class="fa-solid fa-box-open text-4xl text-[#FF6800]/60"></i>
+                        <h3 class="text-base font-black text-[#402022]">Ushbu bo‘limda mos mahsulot topilmadi</h3>
+                        <button type="button" onclick="window.setSpatialCategory('fertilizers')" class="px-4 py-2 rounded-full bg-[#FF6800] text-white text-xs font-extrabold">Barchasini ko‘rish</button>
                     </div>
                 `;
             }
@@ -358,7 +358,7 @@
 
             const mainPrice = mainNumPrice > 0
                 ? `${mainNumPrice.toLocaleString('uz-UZ')} <span class="text-xs font-bold text-slate-500">so‘m / ${escapeStr(unitLabel)}</span>`
-                : `<span class="text-lg font-black text-[#FF6400]">Narxi kelishiladi</span>`;
+                : `<span class="text-lg font-black text-[#FF6800]">Narxi kelishiladi</span>`;
 
             const desc = pickField(selectedItem, [
                 'desc', 'description', 'description_uz', 'tavsif', 'info', 'info_uz', 'details', 'note'
@@ -374,8 +374,8 @@
             leftDetailEl.innerHTML = `
                 <div class="flex flex-col justify-between h-full gap-4">
                     <!-- Rasm bloki -->
-                    <div class="relative w-full h-[280px] sm:h-[310px] rounded-2xl bg-[#FBF8F1] border border-[#EADCC5]/80 p-4 flex items-center justify-center overflow-hidden">
-                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#FF6400] text-white text-[11px] font-extrabold inline-flex items-center gap-1.5 shadow-xs">
+                    <div class="relative w-full h-[280px] sm:h-[310px] rounded-2xl bg-[#FBF7F0] border border-[#EADFCD]/80 p-4 flex items-center justify-center overflow-hidden">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#FF6800] text-white text-[11px] font-extrabold inline-flex items-center gap-1.5 shadow-xs">
                             <i class="fa-solid fa-leaf text-[10px]"></i>
                             ${escapeStr(badgeLabel)}
                         </span>
@@ -391,18 +391,18 @@
                     <div class="space-y-2.5">
                         <div class="flex flex-wrap items-baseline justify-between gap-2">
                             <h2 class="text-lg sm:text-xl font-black text-slate-900 leading-snug">${escapeStr(mainName)}</h2>
-                            <div class="text-xl sm:text-2xl font-black text-[#FF6400]">${mainPrice}</div>
+                            <div class="text-xl sm:text-2xl font-black text-[#FF6800]">${mainPrice}</div>
                         </div>
 
                         <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">${escapeStr(desc)}</p>
 
                         <div class="flex flex-wrap items-center gap-2 pt-0.5">
-                            <span class="px-3 py-1 rounded-full bg-[#FFF3E6] border border-[#FDBA74]/70 text-[11px] font-bold text-[#431407] inline-flex items-center gap-1.5">
-                                <i class="fa-solid fa-certificate text-[#FF6400]"></i>
+                            <span class="px-3 py-1 rounded-full bg-[#FFF1E3] border border-[#FF8F29]/70 text-[11px] font-bold text-[#402022] inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-certificate text-[#FF6800]"></i>
                                 <span>Xususiyati: <strong>${escapeStr(specValue)}</strong></span>
                             </span>
-                            <span class="px-3 py-1 rounded-full bg-[#FFF3E6] border border-[#FDBA74]/70 text-[11px] font-bold text-[#431407] inline-flex items-center gap-1.5">
-                                <i class="fa-solid fa-box text-[#FF6400]"></i>
+                            <span class="px-3 py-1 rounded-full bg-[#FFF1E3] border border-[#FF8F29]/70 text-[11px] font-bold text-[#402022] inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-box text-[#FF6800]"></i>
                                 <span>Birlik: <strong>${escapeStr(unitLabel)}</strong></span>
                             </span>
                         </div>
@@ -411,26 +411,26 @@
                     <!-- Miqdor, To'q sariq Savatga qo'shish va Yurakcha -->
                     <div class="space-y-3 pt-1">
                         <div class="flex items-center gap-2.5">
-                            <div class="flex items-center bg-[#FBF8F1] rounded-full border border-[#EADCC5] px-1.5 py-1">
+                            <div class="flex items-center bg-[#FBF7F0] rounded-full border border-[#EADFCD] px-1.5 py-1">
                                 <button type="button" onclick="window.changeSpatialQty(-1)" class="w-8 h-8 rounded-full hover:bg-white text-slate-700 font-black text-sm cursor-pointer">−</button>
                                 <span id="spatialQtyVal" class="px-3.5 text-sm font-black text-slate-900">${spatialQty}</span>
                                 <button type="button" onclick="window.changeSpatialQty(1)" class="w-8 h-8 rounded-full hover:bg-white text-slate-700 font-black text-sm cursor-pointer">+</button>
                             </div>
 
                             <button type="button" onclick="window.addSpatialSelectedToCart()"
-                                    class="flex-1 py-3 px-5 rounded-full bg-[#FF6400] hover:bg-[#e55a00] text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shadow-md transition cursor-pointer">
+                                    class="flex-1 py-3 px-5 rounded-full bg-[#FF6800] hover:bg-[#FF6800] text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shadow-md transition cursor-pointer">
                                 <i class="fa-solid fa-cart-shopping"></i>
                                 <span>Savatga qo‘shish</span>
                             </button>
 
                             <button type="button" onclick="if(typeof showToast==='function') showToast('Istaklarga qo‘shildi')" aria-label="Istaklarga"
-                                    class="w-11 h-11 rounded-full bg-[#FBF8F1] hover:bg-rose-50 border border-[#EADCC5] text-slate-600 hover:text-rose-500 flex items-center justify-center transition cursor-pointer shrink-0">
+                                    class="w-11 h-11 rounded-full bg-[#FBF7F0] hover:bg-rose-50 border border-[#EADFCD] text-slate-600 hover:text-rose-500 flex items-center justify-center transition cursor-pointer shrink-0">
                                 <i class="fa-regular fa-heart text-sm"></i>
                             </button>
                         </div>
 
                         <!-- 3-rasm ostidagi 3 ta kafolat nishoni -->
-                        <div class="grid grid-cols-3 gap-2 pt-2.5 border-t border-[#EADCC5]/80 text-[11px] font-bold text-slate-600">
+                        <div class="grid grid-cols-3 gap-2 pt-2.5 border-t border-[#EADFCD]/80 text-[11px] font-bold text-slate-600">
                             <div class="flex items-center gap-1.5">
                                 <i class="fa-solid fa-shield-halved text-emerald-600"></i>
                                 <span class="truncate">Sifat kafolati</span>
@@ -465,15 +465,15 @@
 
                 return `
                     <button type="button" onclick="window.selectSpatialProduct('${String(item.id).replace(/'/g, "\\'")}')"
-                            class="text-left p-3 rounded-2xl border-2 transition flex items-center gap-3 bg-white hover:bg-[#FFF3E6]/70 min-h-[112px] cursor-pointer ${isSel ? 'border-[#FF6400] bg-[#FFF3E6]/60 shadow-sm' : 'border-[#EADCC5]/80'}">
-                        <div class="w-20 h-20 rounded-xl bg-[#FBF8F1] border border-[#EADCC5]/60 p-1.5 flex items-center justify-center shrink-0">
+                            class="text-left p-3 rounded-2xl border-2 transition flex items-center gap-3 bg-white hover:bg-[#FFF1E3]/70 min-h-[112px] cursor-pointer ${isSel ? 'border-[#FF6800] bg-[#FFF1E3]/60 shadow-sm' : 'border-[#EADFCD]/80'}">
+                        <div class="w-20 h-20 rounded-xl bg-[#FBF7F0] border border-[#EADFCD]/60 p-1.5 flex items-center justify-center shrink-0">
                             <img src="${escapeStr(img)}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" alt="${escapeStr(pName)}"
                                  class="w-full h-full object-contain">
                         </div>
                         <div class="min-w-0 flex-1 space-y-1">
                             <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 truncate">${escapeStr(subTxt)}</span>
                             <p class="text-xs sm:text-sm font-black text-slate-900 leading-snug line-clamp-2">${escapeStr(pName)}</p>
-                            <span class="inline-block text-xs sm:text-sm font-extrabold text-[#FF6400]">${escapeStr(priceTxt)}</span>
+                            <span class="inline-block text-xs sm:text-sm font-extrabold text-[#FF6800]">${escapeStr(priceTxt)}</span>
                         </div>
                     </button>
                 `;
@@ -598,12 +598,12 @@
                 const img = it.image_url || FALLBACK_IMG;
                 return `
                     <div class="live-search-row" data-cat="${it._catKey}" data-id="${escapeStr(it.id)}">
-                        <img src="${escapeStr(img)}" onerror="this.src='${FALLBACK_IMG}'" class="w-11 h-11 rounded-xl object-contain bg-[#FBF8F1] border border-[#EADCC5] p-1 shrink-0">
+                        <img src="${escapeStr(img)}" onerror="this.src='${FALLBACK_IMG}'" class="w-11 h-11 rounded-xl object-contain bg-[#FBF7F0] border border-[#EADFCD] p-1 shrink-0">
                         <div class="min-w-0 flex-1">
                             <div class="text-xs font-extrabold text-slate-900 truncate">${escapeStr(it.name)}</div>
                             <div class="text-[11px] font-semibold text-slate-500 truncate">${escapeStr(it._catLabel)} • ${escapeStr(it.category || '')}</div>
                         </div>
-                        <div class="text-xs font-black text-[#FF6400] whitespace-nowrap">${priceText}</div>
+                        <div class="text-xs font-black text-[#FF6800] whitespace-nowrap">${priceText}</div>
                     </div>
                 `;
             }).join('');

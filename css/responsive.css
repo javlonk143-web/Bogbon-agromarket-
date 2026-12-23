@@ -1,4 +1,4 @@
-/* Bog‘bon Agromarket — 3 qurilmaga moslashuv (css/responsive.css) */
+/* Bog‘Bon Agromarket — 3 qurilmaga moslashuv (css/responsive.css) */
 :root {
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -24,7 +24,7 @@ html, body {
 }
 
 .btn-morphed-ok {
-  background-color: #198754 !important;
+  background-color: #FF6800 !important;
   color: #FFFFFF !important;
 }
 
@@ -53,8 +53,8 @@ html, body {
   .hero-agro-overlay {
     background: linear-gradient(
       180deg,
-      rgba(15, 23, 42, 0.14) 0%,
-      rgba(15, 23, 42, 0.62) 100%
+      rgba(64, 32, 34, 0.14) 0%,
+      rgba(64, 32, 34, 0.62) 100%
     ) !important;
   }
 

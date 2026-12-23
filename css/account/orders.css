@@ -1,18 +1,18 @@
 /* =========================================================
    BOGBON SMART FARMER — BUYURTMALARIM (MODUL UI)
-   Palitra: #1639A2 (Primary) | #21C44A (Green) | #C42121 (Red)
+   Palitra: #144835 (Primary) | #00774A (Green) | #C42121 (Red)
    Uslub: Light Glassmorphism & Minimalist E-commerce
    ========================================================= */
 
 :root {
-  --bo-primary: #1639a2;
-  --bo-primary-dark: #102b7d;
-  --bo-primary-soft: rgba(22, 57, 162, 0.08);
-  --bo-primary-border: rgba(22, 57, 162, 0.16);
+  --bo-primary: #144835;
+  --bo-primary-dark: #402022;
+  --bo-primary-soft: rgba(20, 72, 53, 0.08);
+  --bo-primary-border: rgba(20, 72, 53, 0.16);
 
-  --bo-green: #21c44a;
-  --bo-green-dark: #15803d;
-  --bo-green-soft: rgba(33, 196, 74, 0.12);
+  --bo-green: #00774A;
+  --bo-green-dark: #00774A;
+  --bo-green-soft: rgba(0, 119, 74, 0.12);
 
   --bo-red: #c42121;
   --bo-red-dark: #991b1b;
@@ -21,14 +21,14 @@
   --bo-amber: #d97706;
   --bo-amber-soft: rgba(217, 119, 6, 0.12);
 
-  --bo-bg: #f4f7fb;
+  --bo-bg: #F6EFE3;
   --bo-surface: rgba(255, 255, 255, 0.86);
   --bo-surface-solid: #ffffff;
   --bo-text: #182230;
   --bo-muted: #5c6b7f;
-  --bo-border: rgba(22, 57, 162, 0.1);
-  --bo-shadow: 0 8px 28px rgba(22, 57, 162, 0.06);
-  --bo-shadow-hover: 0 12px 32px rgba(22, 57, 162, 0.11);
+  --bo-border: rgba(20, 72, 53, 0.1);
+  --bo-shadow: 0 8px 28px rgba(20, 72, 53, 0.06);
+  --bo-shadow-hover: 0 12px 32px rgba(20, 72, 53, 0.11);
   --bo-radius: 18px;
 }
 
@@ -66,7 +66,7 @@
   width: 46px;
   height: 46px;
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(22, 57, 162, 0.12), rgba(33, 196, 74, 0.12));
+  background: linear-gradient(135deg, rgba(20, 72, 53, 0.12), rgba(0, 119, 74, 0.12));
   border: 1px solid var(--bo-primary-border);
   color: var(--bo-primary);
   display: flex;
@@ -155,7 +155,7 @@
 .bo-btn-primary {
   background: var(--bo-primary);
   color: #ffffff;
-  box-shadow: 0 6px 16px rgba(22, 57, 162, 0.22);
+  box-shadow: 0 6px 16px rgba(20, 72, 53, 0.22);
 }
 
 .bo-btn-primary:hover {
@@ -169,13 +169,13 @@
 }
 
 .bo-btn-soft:hover {
-  background: rgba(22, 57, 162, 0.14);
+  background: rgba(20, 72, 53, 0.14);
 }
 
 .bo-btn-green {
   background: var(--bo-green-soft);
   color: var(--bo-green-dark);
-  border-color: rgba(33, 196, 74, 0.28);
+  border-color: rgba(0, 119, 74, 0.28);
 }
 
 .bo-btn-red {
@@ -360,11 +360,11 @@
   white-space: nowrap;
 }
 
-.bo-badge.st-new { background: rgba(22, 57, 162, 0.1); color: #1639a2; }
+.bo-badge.st-new { background: rgba(20, 72, 53, 0.1); color: #144835; }
 .bo-badge.st-confirmed { background: rgba(14, 116, 144, 0.12); color: #0e7490; }
 .bo-badge.st-processing { background: rgba(217, 119, 6, 0.14); color: #b45309; }
-.bo-badge.st-shipped { background: rgba(22, 57, 162, 0.14); color: #102b7d; }
-.bo-badge.st-delivered { background: rgba(33, 196, 74, 0.14); color: #15803d; }
+.bo-badge.st-shipped { background: rgba(20, 72, 53, 0.14); color: #402022; }
+.bo-badge.st-delivered { background: rgba(0, 119, 74, 0.14); color: #00774A; }
 .bo-badge.st-cancelled { background: rgba(196, 33, 33, 0.12); color: #c42121; }
 
 .bo-pay-dot {
@@ -382,8 +382,8 @@
   border-radius: 50%;
 }
 
-.bo-pay-dot.paid { color: #15803d; }
-.bo-pay-dot.paid::before { background: #21c44a; }
+.bo-pay-dot.paid { color: #00774A; }
+.bo-pay-dot.paid::before { background: #00774A; }
 .bo-pay-dot.pending { color: #b45309; }
 .bo-pay-dot.pending::before { background: #d97706; }
 .bo-pay-dot.failed,
@@ -403,7 +403,7 @@
   border: 1px solid var(--bo-border);
   border-radius: 16px;
   padding: 16px 18px;
-  box-shadow: 0 4px 16px rgba(22, 57, 162, 0.04);
+  box-shadow: 0 4px 16px rgba(20, 72, 53, 0.04);
   transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   display: grid;
   grid-template-columns: 1.2fr 2fr 1.1fr 1.1fr auto;
@@ -453,7 +453,7 @@
   height: 42px;
   border-radius: 10px;
   object-fit: cover;
-  background: #f1f5f9;
+  background: #F6EFE3;
   border: 2px solid #ffffff;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
   margin-left: -10px;
@@ -583,7 +583,7 @@
 }
 
 .bo-skeleton {
-  background: linear-gradient(90deg, #e8eef7 25%, #f4f7fb 50%, #e8eef7 75%);
+  background: linear-gradient(90deg, #EADFCD 25%, #F6EFE3 50%, #EADFCD 75%);
   background-size: 200% 100%;
   animation: boShimmer 1.4s infinite linear;
   border-radius: 12px;
@@ -598,7 +598,7 @@
 .bo-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.48);
+  background: rgba(64, 32, 34, 0.48);
   backdrop-filter: blur(4px);
   z-index: 9990;
   display: flex;
@@ -617,8 +617,8 @@
   width: 100%;
   max-width: 680px;
   height: 100%;
-  background: #f4f7fb;
-  box-shadow: -12px 0 40px rgba(22, 57, 162, 0.16);
+  background: #F6EFE3;
+  box-shadow: -12px 0 40px rgba(20, 72, 53, 0.16);
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
@@ -671,7 +671,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 10px 0;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #F6EFE3;
 }
 
 .bo-detail-item:last-child {
@@ -726,7 +726,7 @@
   top: 28px;
   bottom: -14px;
   width: 2px;
-  background: #e2e8f0;
+  background: #EADFCD;
 }
 
 .bo-tl-step.done:not(:last-child)::before {
@@ -737,8 +737,8 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #f1f5f9;
-  color: #94a3b8;
+  background: #F6EFE3;
+  color: #A39A97;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -785,7 +785,7 @@
   .bo-actions {
     grid-column: 1 / -1;
     justify-content: flex-end;
-    border-top: 1px solid #f1f5f9;
+    border-top: 1px solid #F6EFE3;
     padding-top: 10px;
   }
 }

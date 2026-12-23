@@ -359,8 +359,8 @@ function switchCatalogTab(tab, subCategory = 'Barchasi') {
         const btn = document.getElementById(btnId);
         if (!btn) return;
         btn.className = key === tab
-            ? "px-3.5 py-2 rounded-full text-xs font-extrabold bg-[#16A34A] text-white shadow-sm transition shrink-0"
-            : "px-3.5 py-2 rounded-full text-xs font-extrabold bg-white text-slate-700 border border-slate-200 hover:border-[#16A34A] transition shrink-0";
+            ? "px-3.5 py-2 rounded-full text-xs font-extrabold bg-[#FF6800] text-white shadow-sm transition shrink-0"
+            : "px-3.5 py-2 rounded-full text-xs font-extrabold bg-white text-slate-700 border border-slate-200 hover:border-[#00774A] transition shrink-0";
     });
 
     renderCatalogCategories();
@@ -417,7 +417,7 @@ function renderCatalogCategories() {
         return `
             <button type="button" data-cat="${safeEscapeHTML(cat)}" onclick="selectCatalogCategory(this.dataset.cat)"
                     class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold border transition inline-flex items-center gap-1.5 ${
-                        active ? 'bg-[#16A34A] text-white border-[#16A34A]' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#16A34A]'
+                        active ? 'bg-[#FF6800] text-white border-[#00774A]' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#00774A]'
                     }">
                 <span>${safeEscapeHTML(label)}</span>
                 <span class="px-1.5 py-0.5 rounded-md text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-white text-slate-600'}">${count}</span>
@@ -592,10 +592,10 @@ function renderCatalogGrid() {
         const qtyInputId = `qty_card_${safeEscapeHTML(item.id).replace(/[^a-zA-Z0-9_-]/g, '_')}_${idx}`;
 
         return `
-            <article class="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-lg hover:border-[#FF6400]/50 transition-all duration-200 overflow-hidden flex flex-col justify-between group">
+            <article class="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-lg hover:border-[#FF6800]/50 transition-all duration-200 overflow-hidden flex flex-col justify-between group">
                 <div onclick="openProductDetail('${safeEscapeHTML(item.id)}', '${itemTab}')" class="cursor-pointer">
                     <div class="relative h-44 sm:h-48 w-full bg-slate-50 border-b border-slate-100 flex items-center justify-center p-2.5 overflow-hidden">
-                        ${badgeLabel ? '<span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full ' + (isSale ? 'bg-[#E11D48]' : 'bg-[#FF6400]') + ' text-white text-[10px] font-extrabold shadow-xs">' + safeEscapeHTML(badgeLabel) + '</span>' : ''}
+                        ${badgeLabel ? '<span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full ' + (isSale ? 'bg-[#E11D48]' : 'bg-[#FF6800]') + ' text-white text-[10px] font-extrabold shadow-xs">' + safeEscapeHTML(badgeLabel) + '</span>' : ''}
                         <button type="button" data-fav-btn="${safeEscapeHTML(item.id)}" aria-pressed="false" onclick="event.stopPropagation()" aria-label="Istaklarga"
                                 class="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-white/95 hover:bg-rose-50 text-slate-500 hover:text-rose-500 border border-slate-200/80 flex items-center justify-center shadow-xs transition">
                             <i class="fa-regular fa-heart text-xs"></i>
@@ -608,14 +608,14 @@ function renderCatalogGrid() {
                     </div>
 
                     <div class="p-3.5 pb-2 space-y-1">
-                        <p class="text-[10px] font-extrabold uppercase tracking-wide text-[#198754] truncate">
+                        <p class="text-[10px] font-extrabold uppercase tracking-wide text-[#FF6800] truncate">
                             ${safeEscapeHTML(displayCat)}
                         </p>
-                        <h3 class="font-extrabold text-slate-900 text-xs sm:text-sm leading-snug line-clamp-2 min-h-[2.4rem] group-hover:text-[#126B43] transition">
+                        <h3 class="font-extrabold text-slate-900 text-xs sm:text-sm leading-snug line-clamp-2 min-h-[2.4rem] group-hover:text-[#FF8F29] transition">
                             ${safeEscapeHTML(displayName)}
                         </h3>
                         <div class="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 pt-0.5">
-                            <span class="text-sm sm:text-base font-black text-[#123A7B]">
+                            <span class="text-sm sm:text-base font-black text-[#402022]">
                                 ${safeEscapeHTML(displayPrice)}
                             </span>
                             ${priceNum > 0 ? `<span class="text-[11px] font-bold text-slate-500">/ ${safeEscapeHTML(unitText)}</span>` : ''}
@@ -646,7 +646,7 @@ function renderCatalogGrid() {
                     </div>
 
                     <button type="button" onclick="addCardQtyToCart('${safeEscapeHTML(item.id)}', '${itemTab}', '${qtyInputId}')"
-                            class="w-full h-9 px-3 rounded-xl border border-slate-200 bg-white hover:bg-[#198754] hover:text-white hover:border-[#198754] text-[#123A7B] text-xs font-extrabold transition flex items-center justify-center gap-1.5">
+                            class="w-full h-9 px-3 rounded-xl border border-slate-200 bg-white hover:bg-[#FF6800] hover:text-white hover:border-[#FF6800] text-[#402022] text-xs font-extrabold transition flex items-center justify-center gap-1.5">
                         <i class="fa-solid fa-cart-shopping text-[11px]"></i>
                         <span>Savatga qo‘shish</span>
                     </button>
@@ -684,7 +684,7 @@ function openProductDetail(id, type) {
     const box = document.getElementById('productDetailContent');
     if (!modal || !box) return;
     box.innerHTML = `
-        <div class="h-20 bg-gradient-to-r from-[#14532D] to-[#16A34A] flex items-center justify-between px-6 text-white">
+        <div class="h-20 bg-gradient-to-r from-[#144835] to-[#00774A] flex items-center justify-between px-6 text-white">
             <div>
                 <span class="text-xs uppercase font-bold text-emerald-100">${safeEscapeHTML(item.brand || item.origin || 'Bog‘bon')}</span>
                 <h4 class="font-extrabold text-base">${safeEscapeHTML(displayCat)}</h4>
@@ -694,12 +694,12 @@ function openProductDetail(id, type) {
         ${detailImage}
         <div class="p-6 space-y-4">
             <h3 class="text-xl font-extrabold text-slate-900">${safeEscapeHTML(displayName)}</h3>
-            ${item.composition ? `<p class="p-3 rounded-xl bg-emerald-50 text-xs font-bold text-[#14532D]">${safeEscapeHTML(dict.comp_label)} ${safeEscapeHTML(item.composition)}</p>` : ''}
+            ${item.composition ? `<p class="p-3 rounded-xl bg-emerald-50 text-xs font-bold text-[#144835]">${safeEscapeHTML(dict.comp_label)} ${safeEscapeHTML(item.composition)}</p>` : ''}
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${safeEscapeHTML(displayDesc)}</p>
             <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-500">${safeEscapeHTML(dict.price_label)}</span>
                 <div class="text-right">
-                    <span class="text-base font-extrabold text-[#16A34A]">${safeEscapeHTML(displayPrice)}</span>
+                    <span class="text-base font-extrabold text-[#00774A]">${safeEscapeHTML(displayPrice)}</span>
                     ${item.priceNum > 0 ? `<span class="text-xs font-bold text-slate-500"> / ${safeEscapeHTML(unitText)}</span>` : ''}
                     ${item.oldPriceNum > item.priceNum ? `<span class="block text-xs text-slate-400 line-through">${item.oldPriceNum.toLocaleString('uz-UZ')} so‘m</span>` : ''}
                 </div>
@@ -715,7 +715,7 @@ function openProductDetail(id, type) {
                 <span class="text-xs font-bold text-slate-600">${safeEscapeHTML(unitText)}</span>
             </div>
             <div class="grid grid-cols-2 gap-2.5">
-                <button type="button" onclick="addCardQtyToCart('${safeEscapeHTML(item.id)}', '${resolvedTab}', '${detailQtyId}'); closeProductDetail();" class="py-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold text-xs flex items-center justify-center gap-1.5">
+                <button type="button" onclick="addCardQtyToCart('${safeEscapeHTML(item.id)}', '${resolvedTab}', '${detailQtyId}'); closeProductDetail();" class="py-3 rounded-xl bg-[#FF6800] hover:bg-[#FF8F29] text-white font-extrabold text-xs flex items-center justify-center gap-1.5">
                     <i class="fa-solid fa-cart-plus"></i> ${safeEscapeHTML(dict.add_to_cart)}
                 </button>
                 <a href="https://t.me/Mr_kamolov_571?text=${encodeURIComponent(`Assalomu alaykum, Javlon Kamolov! "${item.name}" mahsuloti bo‘yicha ma'lumot olmoqchi edim.`)}" target="_blank" rel="noopener" class="py-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs flex items-center justify-center gap-1.5">
@@ -796,7 +796,7 @@ function checkoutTelegram() {
     const name = document.getElementById('custName')?.value.trim() || "Mijoz";
     const phone = document.getElementById('custPhone')?.value.trim() || "Ko‘rsatilmagan";
     const itemsText = cart.map((x, i) => `${i + 1}. ${x.name} (${x.category}) — ${x.qty} ${x.unit || x.weight || 'dona'}`).join('\n');
-    const msg = `Assalomu alaykum, Javlon Kamolov!\nBog‘bon Agromarket saytidan yangi buyurtma:\nMijoz: ${name}\nTelefon: ${phone}\n\nMahsulotlar:\n${itemsText}`;
+    const msg = `Assalomu alaykum, Javlon Kamolov!\nBog‘Bon Agromarket saytidan yangi buyurtma:\nMijoz: ${name}\nTelefon: ${phone}\n\nMahsulotlar:\n${itemsText}`;
     window.open(`https://t.me/Mr_kamolov_571?text=${encodeURIComponent(msg)}`, '_blank');
 }
 function openCartModal() { renderCartDrawer(); document.getElementById('cartModal')?.classList.remove('hidden'); }
@@ -891,14 +891,14 @@ window.injectCatalogProductSchema = function(products) {
         "item": {
             "@type": "Product",
             "name": p.name || "Agro mahsulot",
-            "description": p.description || p.desc || `${p.name} — Bog‘bon Agromarketi (Samarqand, Jomboy)`,
+            "description": p.description || p.desc || `${p.name} — Bog‘Bon Agromarketi (Samarqand, Jomboy)`,
             "category": p.category || "Qishloq xo‘jaligi mahsuloti",
             "offers": {
                 "@type": "Offer",
                 "priceCurrency": "UZS",
                 "price": Number(p.price) > 0 ? Number(p.price) : 0,
                 "availability": "https://schema.org/InStock",
-                "seller": { "@type": "Organization", "name": "Bog‘bon Agromarketi" }
+                "seller": { "@type": "Organization", "name": "Bog‘Bon Agromarketi" }
             }
         }
     }));
@@ -909,7 +909,7 @@ window.injectCatalogProductSchema = function(products) {
     schemaScript.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "ItemList",
-        "name": "Bog‘bon Agromarketi Katalogi",
+        "name": "Bog‘Bon Agromarketi Katalogi",
         "itemListElement": itemList
     });
 

@@ -43,7 +43,7 @@ const FALLBACK_AGRO_NEWS = [
         pubDate: "2026-12-10",
         description: "Timiryazevka 150, Alekseyvich va Graf navlarida ildiz tizimini mustahkamlash uchun fosforli va mikroelementli o‘g‘itlash me'yorlari.",
         image: AGRO_IMAGES_POOL[1],
-        source: "Bog‘bon Agromarket"
+        source: "Bog‘Bon Agromarket"
     },
     {
         title: "Issiqxona ekinlarini zamburug‘li kasalliklar va zararkunandalardan himoya qilish sxemasi",
@@ -67,7 +67,7 @@ const FALLBACK_AGRO_NEWS = [
         pubDate: "2026-12-07",
         description: "Ertagi karam, pomidor va bulg‘or qalampiri ko‘chatlarini sog‘lom o‘stirish uchun professional substrat va biostimulyatorlar.",
         image: AGRO_IMAGES_POOL[4],
-        source: "Bog‘bon Agromarket"
+        source: "Bog‘Bon Agromarket"
     },
     {
         title: "O‘zbekistonda mineral o‘g‘itlar zaxirasini shakllantirish va fermerlarga yetkazib berish tizimi",
@@ -126,7 +126,7 @@ function renderAgroNewsGrid(list) {
                     <img src="${item.image}" alt="${item.title}" loading="lazy"
                          onerror="this.src='${AGRO_IMAGES_POOL[idx % AGRO_IMAGES_POOL.length]}'"
                          class="w-full h-full object-cover">
-                    <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-[#FF6400] text-white text-[10px] font-extrabold">${item.source}</span>
+                    <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-[#FF6800] text-white text-[10px] font-extrabold">${item.source}</span>
                 </div>
                 <div class="p-4 space-y-2">
                     <span class="text-[11px] font-bold text-slate-400">${item.pubDate}</span>
@@ -135,7 +135,7 @@ function renderAgroNewsGrid(list) {
                 </div>
             </div>
             <div class="px-4 pb-4 pt-2 flex items-center justify-between border-t border-slate-100">
-                <button type="button" onclick="openNewsDetailByIndex(${idx})" class="text-xs font-extrabold text-[#FF6400] hover:underline">Batafsil o‘qish →</button>
+                <button type="button" onclick="openNewsDetailByIndex(${idx})" class="text-xs font-extrabold text-[#FF6800] hover:underline">Batafsil o‘qish →</button>
                 <a href="${item.link}" target="_blank" rel="noopener" class="text-[11px] font-bold text-slate-400 hover:text-slate-700"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
             </div>
         </article>
@@ -151,7 +151,7 @@ async function loadAgroNews(force = false) {
 
     isNewsLoading = true;
     const badge = document.getElementById('newsUpdatedBadge');
-    if (badge) badge.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-[#FF6400]"></i> Yuklanmoqda...`;
+    if (badge) badge.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-[#FF6800]"></i> Yuklanmoqda...`;
 
     const feeds = [
         { url: 'https://kun.uz/news/rss', name: 'Kun.uz • Agro' },
@@ -202,14 +202,14 @@ function openNewsDetailByIndex(idx) {
         <div class="relative h-52 bg-slate-900">
             <img src="${item.image}" class="w-full h-full object-cover opacity-85" alt="${item.title}">
             <button type="button" onclick="closeNewsModal()" class="absolute top-3 right-3 w-9 h-9 rounded-xl bg-black/60 text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-            <span class="absolute bottom-3 left-4 px-3 py-1 rounded-lg bg-[#FF6400] text-white text-xs font-extrabold">${item.source} • ${item.pubDate}</span>
+            <span class="absolute bottom-3 left-4 px-3 py-1 rounded-lg bg-[#FF6800] text-white text-xs font-extrabold">${item.source} • ${item.pubDate}</span>
         </div>
         <div class="p-6 space-y-4">
             <h3 class="text-lg font-extrabold text-slate-900 leading-snug">${item.title}</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${item.description}</p>
             <div class="flex justify-end gap-2 pt-2">
                 <button type="button" onclick="closeNewsModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-extrabold text-slate-700">Yopish</button>
-                <a href="${item.link}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-[#FF6400] text-white text-xs font-extrabold">Asl manbada o‘qish</a>
+                <a href="${item.link}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-[#FF6800] text-white text-xs font-extrabold">Asl manbada o‘qish</a>
             </div>
         </div>
     `;
