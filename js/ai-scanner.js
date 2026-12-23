@@ -1330,6 +1330,8 @@ function enhanceDiagnosisWithQuantities(data, containerEl) {
         ? data.treatments
         : [];
 
+  if (data?.aiAvailable === false) return;
+
   if (!info.conditionType || !(Number(info.areaSqm) > 0)) {
     const contextNotice = document.createElement('div');
     contextNotice.className = 'mt-3 p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold leading-relaxed';

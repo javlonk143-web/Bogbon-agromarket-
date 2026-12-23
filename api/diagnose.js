@@ -304,7 +304,7 @@ async function tryGeminiVision(apiKey, promptText, parsedImages, errors) {
             generationConfig: { temperature: 0.2 },
           }),
         },
-        5500
+        15000
       );
 
       const data = await response.json();
@@ -329,9 +329,8 @@ async function tryGeminiVision(apiKey, promptText, parsedImages, errors) {
 async function tryOpenRouterVision(apiKey, promptText, parsedImages, errors) {
   if (!apiKey || !parsedImages.length) return null;
   const models = [
-    'google/gemma-3-27b-it:free',
-    'qwen/qwen2.5-vl-72b-instruct:free',
     'openrouter/free',
+    'nvidia/nemotron-3.5-super-vl:free',
   ];
 
   const content = [
@@ -355,10 +354,11 @@ async function tryOpenRouterVision(apiKey, promptText, parsedImages, errors) {
           body: JSON.stringify({
             model,
             temperature: 0.2,
+            max_tokens: 2200,
             messages: [{ role: 'user', content }],
           }),
         },
-        5500
+        18000
       );
 
       const data = await response.json();
@@ -413,7 +413,7 @@ async function tryClaudeVision(apiKey, promptText, parsedImages, errors) {
           messages: [{ role: 'user', content }],
         }),
       },
-      5000
+      10000
     );
 
     const data = await response.json();
@@ -704,11 +704,11 @@ ${storeProductsList || 'Bo‘sh'}`;
       } else {
         parsedResult = {
           source: 'Bog‘bon 199+ Agro-Baza + Agronom',
-          confidence: 'Dastlabki ko‘rik',
+          confidence: 'Tashxis aniqlanmadi',
           crop: cleanPlantName || (notes ? notes.slice(0, 40) : 'Aniqlanmoqda'),
-          problem: 'Rasmingiz Agronom Javlon Kamolovga yuborildi',
-          causes: `**Texnik holat:** ${errors.join(' | ') || 'Server band'}`,
-          treatment: 'Ekin nomi va belgilarni yozib qayta bosing yoki agronomga bog‘laning (**+998 93 889 88 08**).',
+          problem: 'Rasmni hozir tahlil qilib bo‘lmadi',
+          causes: 'AI tahlil xizmati hozir javob bermadi. Bir ozdan so‘ng qayta urinib ko‘ring.',
+          treatment: 'Aniq xulosa olinmagani uchun o‘simlikka dori yoki o‘g‘it tavsiya qilinmadi. Muammo davom etsa agronomga murojaat qiling: **+998 93 889 88 08**.',
           products: [],
         };
       }
@@ -781,7 +781,11 @@ ${storeProductsList || 'Bo‘sh'}`;
     }
 
     const telegramNotification = { sent: false, photosSent: 0, error: '' };
-    if (!BOT_TOKEN || !ADMIN_ID) {
+    const hasUsableDiagnosis = Boolean(aiResponse || directKbMatch);
+    if (!hasUsableDiagnosis) {
+      console.error('[AI Agronom] Barcha tahlil provayderlari xato berdi:', errors.join(' | '));
+      telegramNotification.error = 'Tashxis aniqlanmagani uchun xulosa yuborilmadi.';
+    } else if (!BOT_TOKEN || !ADMIN_ID) {
       telegramNotification.error = 'Telegram bot muhiti sozlanmagan.';
     } else {
       const productsReport = productsArr.length
@@ -856,6 +860,7 @@ ${storeProductsList || 'Bo‘sh'}`;
       }
     }
     return res.status(200).json({
+      aiAvailable: hasUsableDiagnosis,
       source: parsedResult.source || 'Bog‘bon AI Kompleks Diagnostika',
       confidence: parsedResult.confidence || 'Yuqori',
       crop: parsedResult.crop,
