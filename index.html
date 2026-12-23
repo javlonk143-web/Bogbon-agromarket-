@@ -69,9 +69,9 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
-    <script src="/js/brand-tailwind.js?v=20261223-3"></script>
-    <link rel="stylesheet" href="/css/main.css?v=20261223-3">
-    <link rel="stylesheet" href="/css/responsive.css?v=20261223-3">
+    <script src="/js/brand-tailwind.js?v=20261223-4"></script>
+    <link rel="stylesheet" href="/css/main.css?v=20261223-4">
+    <link rel="stylesheet" href="/css/responsive.css?v=20261223-4">
 
     <style>
         /* Headerda ortiqcha Kabinet va mini ob-havo vidjetini yashirish */
@@ -165,7 +165,7 @@
     </style>
     <link rel="icon" type="image/svg+xml" href="/images/brand/favicon.svg">
     <meta name="theme-color" content="#FF6800">
-    <link rel="stylesheet" href="/css/brand.css?v=20261223-3">
+    <link rel="stylesheet" href="/css/brand.css?v=20261223-4">
 </head>
 <body class="min-h-screen flex flex-col bg-white text-[#402022] antialiased selection:bg-[#FF6800] selection:text-white">
 
@@ -500,18 +500,8 @@
                         class="catalog-feed-btn shrink-0 px-3.5 py-2 rounded-xl bg-white border border-[#E2E8E2] text-[#202820] text-xs font-extrabold hover:border-[#198754] transition">Yangi</button>
             </div>
 
-            <!-- FILTR PANELI: 6 OTA KATEGORIYA (DEMO KATEGORIYALARSIZ) -->
+            <!-- Filtr panelida faqat joriy bo‘lim ichidagi kategoriya tanlanadi. -->
             <div id="catalogFilterDrawer" class="hidden space-y-2.5 bg-white p-3.5 rounded-2xl border border-[#EADFCD]">
-                <div class="text-[11px] font-extrabold text-[#746767] uppercase tracking-wider">Asosiy katalog bo‘limlari</div>
-                <div class="flex items-center gap-1.5 flex-wrap">
-                    <button type="button" id="tabBtnFert" data-parent-tab="fertilizers" onclick="selectParentCategory('fertilizers', false)" class="spring-btn px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-[#FF6800] text-white transition" data-i18n="tab_fert">Mineral o‘g‘itlar</button>
-                    <button type="button" id="tabBtnChem" data-parent-tab="chem" onclick="selectParentCategory('chem', false)" class="spring-btn px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-[#FBF7F0] border border-[#EADFCD] text-[#402022] hover:border-[#FF6800] transition" data-i18n="tab_chem">Himoya vositalari</button>
-                    <button type="button" id="tabBtnSeeds" data-parent-tab="seeds" onclick="selectParentCategory('seeds', false)" class="spring-btn px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-[#FBF7F0] border border-[#EADFCD] text-[#402022] hover:border-[#FF6800] transition" data-i18n="tab_seeds">Elita urug‘lar</button>
-                    <button type="button" id="tabBtnIrr" data-parent-tab="irrigation" onclick="selectParentCategory('irrigation', false)" class="spring-btn px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-[#FBF7F0] border border-[#EADFCD] text-[#402022] hover:border-[#FF6800] transition" data-i18n="tab_irr">Sug‘orish</button>
-                    <button type="button" id="tabBtnFlow" data-parent-tab="flowers" onclick="selectParentCategory('flowers', false)" class="spring-btn px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-[#FBF7F0] border border-[#EADFCD] text-[#402022] hover:border-[#FF6800] transition" data-i18n="tab_flow">Bog‘bon gullari</button>
-                    <button type="button" id="tabBtnGoods" data-parent-tab="agrogoods" onclick="selectParentCategory('agrogoods', false)" class="spring-btn px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-[#FBF7F0] border border-[#EADFCD] text-[#402022] hover:border-[#FF6800] transition" data-i18n="tab_goods">Q/X tovarlari</button>
-                </div>
-
                 <div id="catalogCategoryBar" class="flex items-center gap-1.5 flex-wrap pt-1 border-t border-[#F6EFE3]"></div>
             </div>
 
@@ -810,22 +800,22 @@
     </div>
 
     <!-- MODULLASHTIRILGAN JS FAYLLAR -->
-    <script src="/js/config.js?v=20261223-3"></script>
-    <script src="/js/shared/category-renderer.js?v=20261223-3"></script>
-    <script src="/js/catalog-dynamic.js?v=20261223-3"></script>
-    <script src="/js/ai-scanner.js?v=20261223-3"></script>
-    <script src="/js/news.js?v=20261223-3"></script>
-    <script src="/js/app.js?v=20261223-3"></script>
-    <script src="/js/about-ui.js?v=20261223-3"></script>
-    <script src="/js/agro-chat.js?v=20261223-3"></script>
-    <script src="/js/crm.js?v=20261223-3"></script>
-    <script src="/js/scanner-multi-camera.js?v=20261223-3"></script>
-    <script src="/js/contact-chat.js?v=20261223-3"></script>
-    <script src="/js/fertilizer-calc.js?v=20261223-3"></script>
-    <script src="/js/agro-calendar.js?v=20261223-3"></script>
-    <script src="/js/account/auth.js?v=20261223-3"></script>
-    <script src="/js/favorites.js?v=20261223-3"></script>
-    <script src="/js/cart-checkout.js?v=20261223-3"></script>
+    <script src="/js/config.js?v=20261223-4"></script>
+    <script src="/js/shared/category-renderer.js?v=20261223-4"></script>
+    <script src="/js/catalog-dynamic.js?v=20261223-4"></script>
+    <script src="/js/ai-scanner.js?v=20261223-4"></script>
+    <script src="/js/news.js?v=20261223-4"></script>
+    <script src="/js/app.js?v=20261223-4"></script>
+    <script src="/js/about-ui.js?v=20261223-4"></script>
+    <script src="/js/agro-chat.js?v=20261223-4"></script>
+    <script src="/js/crm.js?v=20261223-4"></script>
+    <script src="/js/scanner-multi-camera.js?v=20261223-4"></script>
+    <script src="/js/contact-chat.js?v=20261223-4"></script>
+    <script src="/js/fertilizer-calc.js?v=20261223-4"></script>
+    <script src="/js/agro-calendar.js?v=20261223-4"></script>
+    <script src="/js/account/auth.js?v=20261223-4"></script>
+    <script src="/js/favorites.js?v=20261223-4"></script>
+    <script src="/js/cart-checkout.js?v=20261223-4"></script>
 
     <script>
         // 1. AGRO HUB (Faqat header tozalash + asl agro-calendar.js va ob-havo modullarini chaqirish)
@@ -1138,7 +1128,7 @@
     </script>
 
   <!-- Bog‘Bon Agromarket — Supabase-only katalog skriptlari -->
-    <script src="/js/catalog.js?v=20261223-3"></script>
+    <script src="/js/catalog.js?v=20261223-4"></script>
     <script>
     (() => {
       const getSearchEls = () => ({

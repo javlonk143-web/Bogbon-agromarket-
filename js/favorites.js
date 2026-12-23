@@ -606,6 +606,7 @@
           }
 
           const remoteItems = dedupeItems(remoteRaw);
+          const latestLocal = dedupeItems(readLocal());
           const isFirstSyncForUser = syncedUserId !== user.id;
           syncedUserId = user.id;
 
@@ -613,12 +614,17 @@
           let shouldPushBack = false;
 
           if (isFirstSyncForUser && prevLocal.length > 0) {
-            merged = dedupeItems([...remoteItems, ...prevLocal]);
+            merged = dedupeItems([...remoteItems, ...latestLocal]);
+            const locallyRemoved = new Set(prevLocal.map((x) => x.id).filter((id) => !latestLocal.some((x) => x.id === id)));
+            if (locallyRemoved.size) merged = merged.filter((x) => !locallyRemoved.has(x.id));
             const remoteIdSet = new Set(remoteItems.map((x) => x.id));
-            shouldPushBack = prevLocal.some((x) => !remoteIdSet.has(x.id));
+            shouldPushBack = latestLocal.some((x) => !remoteIdSet.has(x.id)) || [...locallyRemoved].some((id) => remoteIdSet.has(id));
+          } else if (JSON.stringify(latestLocal) !== JSON.stringify(prevLocal)) {
+            merged = latestLocal;
+            shouldPushBack = true;
           }
 
-          const changed = JSON.stringify(prevLocal) !== JSON.stringify(merged);
+          const changed = JSON.stringify(latestLocal) !== JSON.stringify(merged);
           if (changed) writeLocal(merged, true);
           if (shouldPushBack) await pushToSupabase(user.id, merged);
           return merged;

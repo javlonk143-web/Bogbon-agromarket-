@@ -389,7 +389,7 @@ window.setBogbonCatalogSearch = function (query, { searchAllCategories = true } 
 function renderCatalogCategories() {
     const bar = document.getElementById('catalogCategoryBar');
     if (!bar) return;
-    bar.className = "flex flex-wrap items-center gap-1.5 pt-1";
+    bar.className = "pt-1 border-t border-[#F6EFE3]";
 
     const source = (catalogSearch && catalogSearchAll) ? DB_PRODUCTS : getActiveDataSource();
     const counts = {};
@@ -410,20 +410,16 @@ function renderCatalogCategories() {
         catalogCategory = 'Barchasi';
     }
 
-    bar.innerHTML = cats.map(cat => {
-        const count = cat === 'Barchasi' ? source.length : (counts[cat] || 0);
-        const active = normalizeName(catalogCategory) === normalizeName(cat);
-        const label = typeof translateCategory === 'function' ? translateCategory(cat) : cat;
-        return `
-            <button type="button" data-cat="${safeEscapeHTML(cat)}" onclick="selectCatalogCategory(this.dataset.cat)"
-                    class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold border transition inline-flex items-center gap-1.5 ${
-                        active ? 'bg-[#FF6800] text-white border-[#FF6800]' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#FF6800]'
-                    }">
-                <span>${safeEscapeHTML(label)}</span>
-                <span class="px-1.5 py-0.5 rounded-md text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-white text-slate-600'}">${count}</span>
-            </button>
-        `;
-    }).join('');
+    bar.innerHTML = `
+        <label for="catalogSubcategorySelect" class="block text-[11px] font-extrabold text-[#746767] mb-1.5">Mahsulot turini tanlang</label>
+        <select id="catalogSubcategorySelect" onchange="selectCatalogCategory(this.value)"
+                class="w-full sm:max-w-xl py-2.5 px-3.5 rounded-xl border border-[#EADFCD] bg-[#FBF7F0] text-xs sm:text-sm font-bold text-[#402022] outline-none focus:border-[#FF6800] focus:ring-2 focus:ring-orange-100">
+            ${cats.map(cat => {
+                const count = cat === 'Barchasi' ? source.length : (counts[cat] || 0);
+                const label = typeof translateCategory === 'function' ? translateCategory(cat) : cat;
+                return `<option value="${safeEscapeHTML(cat)}" ${normalizeName(catalogCategory) === normalizeName(cat) ? 'selected' : ''}>${safeEscapeHTML(label)} (${count})</option>`;
+            }).join('')}
+        </select>`;
 }
 
 function selectCatalogCategory(cat) {

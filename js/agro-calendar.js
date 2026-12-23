@@ -1447,8 +1447,8 @@
             }
 
             @media (max-width: 640px) {
-                #bogbonAgroPopupBackdrop { align-items: flex-start; padding: 6px; }
-                #bogbonAgroCalRoot { border-radius: 18px; padding: 10px; max-height: 95vh; }
+                #bogbonAgroPopupBackdrop { align-items: flex-start; justify-content: center; padding: 4px; overflow-y: auto; }
+                #bogbonAgroCalRoot { width: 100%; border-radius: 16px; padding: 10px; height: auto; max-height: calc(100dvh - 8px); overflow-y: auto; overscroll-behavior: contain; }
                 .bac-top-grid, .bac-bottom-grid { gap: 10px; margin-bottom: 10px; }
                 .bac-hero-card { min-height: 175px; padding: 15px; }
                 .bac-hero-card h2 { font-size: 23px !important; }
@@ -1457,6 +1457,11 @@
                 .bac-cal-day { height: 33px; font-size: 11px; border-radius: 8px; }
                 .bac-full-bottom-banner { flex-direction: column; align-items: flex-start; padding: 14px; }
                 .bac-task-thumb { width: 52px; height: 52px; }
+                #bogbonAgroCalRoot [style*="grid-template-columns:repeat(5,1fr)"] { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+                #bogbonAgroCalRoot [style*="grid-template-columns:1fr 1fr"] { grid-template-columns: minmax(0, 1fr) !important; }
+                #bogbonAgroCalRoot button, #bogbonAgroCalRoot select, #bogbonAgroCalRoot input { touch-action: manipulation; }
+                #bogbonAgroCalRoot button { min-height: 36px; }
+                #bogbonAgroCalRoot .bac-cal-day { min-height: 33px; }
             }
         `;
         document.head.appendChild(style);

@@ -8,9 +8,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css?v=20261223">
-    <link rel="stylesheet" href="/css/account/orders.css?v=20261223-3" />
+    <link rel="stylesheet" href="/css/account/orders.css?v=20261223-4" />
       <script src="https://cdn.tailwindcss.com"></script>
-    <script src="/js/brand-tailwind.js?v=20261223-3"></script>
+    <script src="/js/brand-tailwind.js?v=20261223-4"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <!-- 1. ASOSIY CSS -->
@@ -793,8 +793,8 @@
         /* HERO BANNER: jigarrang fon */
         .sf-hero {
             background:
-                linear-gradient(120deg, rgba(64, 32, 34, 0.96) 0%, rgba(64, 32, 34, 0.84) 50%, rgba(64, 32, 34, 0.52) 100%),
-                url("/images/forest-bg.webp") center / cover no-repeat !important;
+                linear-gradient(120deg, rgba(64, 32, 34, 0.68) 0%, rgba(64, 32, 34, 0.48) 50%, rgba(64, 32, 34, 0.28) 100%),
+                url("/images/calendar%20home.png") center / cover no-repeat !important;
             border: 1px solid rgba(255, 255, 255, 0.34) !important;
             backdrop-filter: blur(18px) saturate(150%) !important;
             -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
@@ -954,7 +954,7 @@
     </style>
     <link rel="icon" type="image/svg+xml" href="/images/brand/favicon.svg">
     <meta name="theme-color" content="#FF6800">
-    <link rel="stylesheet" href="/css/brand.css?v=20261223-3">
+    <link rel="stylesheet" href="/css/brand.css?v=20261223-4">
 </head>
 <body>
 
@@ -1730,25 +1730,25 @@
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/js/config.js?v=20261223-3"></script>
-<script src="/js/account/auth.js?v=20261223-3"></script>
-<script src="/js/ai-scanner.js?v=20261223-3"></script>
-<script src="/js/agro-chat.js?v=20261223-3"></script>
-<script src="/js/fertilizer-calc.js?v=20261223-3"></script>
-<script src="/js/agro-calendar.js?v=20261223-3"></script>
-<script src="/js/app.js?v=20261223-3"></script>
-<script src="/js/scanner-multi-camera.js?v=20261223-3"></script>
-<script type="module" src="/js/account/orders.js?v=20261223-3"></script>
-<script src="/js/favorites.js?v=20261223-3"></script>
+<script src="/js/config.js?v=20261223-4"></script>
+<script src="/js/account/auth.js?v=20261223-4"></script>
+<script src="/js/ai-scanner.js?v=20261223-4"></script>
+<script src="/js/agro-chat.js?v=20261223-4"></script>
+<script src="/js/fertilizer-calc.js?v=20261223-4"></script>
+<script src="/js/agro-calendar.js?v=20261223-4"></script>
+<script src="/js/app.js?v=20261223-4"></script>
+<script src="/js/scanner-multi-camera.js?v=20261223-4"></script>
+<script type="module" src="/js/account/orders.js?v=20261223-4"></script>
+<script src="/js/favorites.js?v=20261223-4"></script>
 
 <!-- Bog'bon Sozlamalar modullari (tartib muhim) -->
-<link rel="stylesheet" href="/css/account-settings.css?v=20261223-3" />
-<link rel="stylesheet" href="/css/account/brand-account.css?v=20261223-3" />
-<script src="/js/account/settings-profile.js?v=20261223-3"></script>
-<script src="/js/account/settings-appearance.js?v=20261223-3"></script>
-<script src="/js/account/settings-security.js?v=20261223-3"></script>
-<script src="/js/account/settings-account.js?v=20261223-3"></script>
-<script src="/js/account/settings-controller.js?v=20261223-3"></script>
+<link rel="stylesheet" href="/css/account-settings.css?v=20261223-4" />
+<link rel="stylesheet" href="/css/account/brand-account.css?v=20261223-4" />
+<script src="/js/account/settings-profile.js?v=20261223-4"></script>
+<script src="/js/account/settings-appearance.js?v=20261223-4"></script>
+<script src="/js/account/settings-security.js?v=20261223-4"></script>
+<script src="/js/account/settings-account.js?v=20261223-4"></script>
+<script src="/js/account/settings-controller.js?v=20261223-4"></script>
 
 <script>
     const DASH_PROFILE_KEY = 'bogbon_user_profile_v1';
@@ -3175,6 +3175,10 @@
 
     // SEVIMLILAR + TAVSIYA ETILGAN MAHSULOTLAR
     function getFavoritesArray() {
+        if (window.BogbonFavorites?.getAll) {
+            const canonical = window.BogbonFavorites.getAll();
+            if (Array.isArray(canonical) && (canonical.length || !Array.isArray(activeDbProfile?.favorites) || !activeDbProfile.favorites.length)) return canonical;
+        }
         const src = (activeAuthUser && Array.isArray(activeDbProfile?.favorites))
             ? activeDbProfile.favorites
             : safeParseArray('bogbon_favorites');
@@ -3339,6 +3343,10 @@
         ]);
 
         if (profRes.status === 'fulfilled' && !profRes.value.error) activeDbProfile = profRes.value.data;
+        if (window.BogbonFavorites?.sync) {
+            await window.BogbonFavorites.sync(true).catch(err => console.warn('[Dashboard] Sevimlilarni sinxronlash xatosi:', err));
+            if (activeDbProfile) activeDbProfile.favorites = window.BogbonFavorites.getAll();
+        }
         if (custRes.status === 'fulfilled' && !custRes.value.error) activeCustomerId = custRes.value.data?.id || null;
         if (fpRes.status === 'fulfilled' && !fpRes.value.error) activeFarmerProfile = fpRes.value.data || null;
         if (fieldsRes.status === 'fulfilled' && !fieldsRes.value.error) dbFields = fieldsRes.value.data || [];
@@ -3453,6 +3461,11 @@
 
     window.addEventListener('storage', e => {
         if (!e.key) return;
+        if (['bogbon_favorites_v1', 'bogbon_favorites', 'favorites'].includes(e.key)) {
+            if (activeDbProfile && window.BogbonFavorites?.getAll) activeDbProfile.favorites = window.BogbonFavorites.getAll();
+            renderRecommendedProducts();
+            renderFavorites();
+        }
         if (DASH_CART_KEYS.includes(e.key)) {
             syncCartBadges();
             const cartModal = document.getElementById('dashCartModal');
@@ -3551,7 +3564,7 @@
     window.renderDashFavorites = renderFavs;
   })();
 </script>
-<script src="/js/account/notifications.js?v=20261223-3"></script>
-<script src="/js/account/notifications-sync.js?v=20261223-3"></script>
+<script src="/js/account/notifications.js?v=20261223-4"></script>
+<script src="/js/account/notifications-sync.js?v=20261223-4"></script>
 </body>
 </html>
