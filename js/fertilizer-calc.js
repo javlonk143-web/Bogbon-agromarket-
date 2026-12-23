@@ -1178,8 +1178,5 @@
       modal.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
     }
-    if (document.getElementById("homeStageView") && typeof window.switchMainView === "function") {
-      window.switchMainView("home");
-    }
   };
 })();

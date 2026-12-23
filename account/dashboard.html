@@ -8,9 +8,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css?v=20261223">
-    <link rel="stylesheet" href="/css/account/orders.css?v=20261223-4" />
+    <link rel="stylesheet" href="/css/account/orders.css?v=20261223-5" />
       <script src="https://cdn.tailwindcss.com"></script>
-    <script src="/js/brand-tailwind.js?v=20261223-4"></script>
+    <script src="/js/brand-tailwind.js?v=20261223-5"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <!-- 1. ASOSIY CSS -->
@@ -661,6 +661,13 @@
         }
         .sf-prod-fav-btn:hover { transform: scale(1.06); color: #E11D48; }
         .sf-prod-fav-btn.is-fav { color: #E11D48; background: #FFF1F2; border-color: #FECDD3; }
+        .sf-prod-cart-btn {
+            position: absolute; top: 10px; right: 52px; width: 34px; height: 34px;
+            border-radius: 50%; border: 1px solid var(--sf-border); background: rgba(255,255,255,.96);
+            color: #C24E00; display: grid; place-items: center; cursor: pointer;
+            box-shadow: var(--sf-shadow-sm); transition: transform .16s ease, background .16s ease;
+        }
+        .sf-prod-cart-btn:hover { transform: scale(1.06); background: #FFF1DE; }
         .sf-prod-badge {
             position: absolute;
             top: 10px;
@@ -954,7 +961,7 @@
     </style>
     <link rel="icon" type="image/svg+xml" href="/images/brand/favicon.svg">
     <meta name="theme-color" content="#FF6800">
-    <link rel="stylesheet" href="/css/brand.css?v=20261223-4">
+    <link rel="stylesheet" href="/css/brand.css?v=20261223-5">
 </head>
 <body>
 
@@ -1729,26 +1736,70 @@
     };
 </script>
 
+    <div id="scannerModal" onclick="if(event.target===this) closeScannerModal()" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl animate-modal space-y-4 max-h-[92vh] overflow-y-auto custom-scroll">
+            <div class="flex items-center justify-between border-b border-[#EADFCD] pb-3">
+                <div>
+                    <h3 class="font-extrabold text-[#402022] text-base sm:text-lg flex items-center gap-2"><i class="fa-solid fa-robot text-[#FF6800]"></i> AI Agronom Markazi</h3>
+                    <p class="text-[11px] text-[#746767] font-semibold">Jonli maslahat chati • Kasallik diagnostikasi • O‘g‘itlash dasturi</p>
+                </div>
+                <button type="button" onclick="closeScannerModal()" class="w-8 h-8 rounded-xl bg-[#FBF7F0] text-[#402022] flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-[#F2E9DB] p-3 rounded-2xl border border-[#B7D8C5]">
+                <input type="text" id="aiClientName" required placeholder="Ismingiz *" class="w-full px-3.5 py-2 rounded-xl border border-[#EADFCD] bg-white text-xs font-semibold outline-none focus:border-[#FF6800]">
+                <input type="tel" id="aiClientPhone" required placeholder="Telefon raqamingiz (+998...) *" class="w-full px-3.5 py-2 rounded-xl border border-[#EADFCD] bg-white text-xs font-semibold outline-none focus:border-[#FF6800]">
+            </div>
+            <div class="grid grid-cols-2 gap-2 bg-[#FBF7F0] p-1 rounded-2xl border border-[#EADFCD]">
+                <button type="button" id="aiTabChatBtn" onclick="switchAiAgronomTab('chat')" class="py-2.5 px-3 rounded-xl bg-[#FF6800] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition"><i class="fa-solid fa-comments"></i> AI Agronom Chat</button>
+                <button type="button" id="aiTabScanBtn" onclick="switchAiAgronomTab('scan')" class="py-2.5 px-3 rounded-xl text-[#402022] hover:bg-white text-xs font-bold flex items-center justify-center gap-1.5 transition"><i class="fa-solid fa-camera"></i> Rasm orqali tahlil</button>
+            </div>
+            <div id="aiChatSection" class="space-y-3">
+                <div id="agroChatMessages" class="h-72 overflow-y-auto custom-scroll p-3.5 rounded-2xl bg-[#FBF7F0] border border-[#EADFCD] flex flex-col gap-3">
+                    <div class="self-start ai-chat-card">
+                        <div class="ai-chat-badge"><i class="fa-solid fa-circle-check text-[#FF6800]"></i> Bog‘Bon AI Agronom • Tayyor</div>
+                        <div>Assalomu alaykum! Ekin kasalliklari, zararkunandalar, o‘g‘itlash me’yorlari yoki sug‘orish bo‘yicha savolingizni yozing.</div>
+                    </div>
+                </div>
+                <form id="agroChatForm" class="flex items-center gap-2">
+                    <input type="text" id="agroChatInput" placeholder="Savolingizni yozing..." required class="flex-1 px-3.5 py-2.5 rounded-xl border border-[#EADFCD] bg-white text-xs font-semibold outline-none focus:border-[#FF6800]">
+                    <button type="submit" id="agroChatSendBtn" class="px-4 py-2.5 rounded-xl bg-[#FF6800] hover:bg-[#FF8F29] text-white text-xs font-bold flex items-center gap-1.5 transition shrink-0"><span>Yuborish</span> <i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+            <div id="aiScanSection" class="hidden space-y-3">
+                <label class="flex flex-col items-center justify-center p-4 border-2 border-dashed border-[#B7D8C5] hover:border-[#FF6800] rounded-2xl cursor-pointer bg-[#FBF7F0] transition">
+                    <img id="leafPreviewImg" class="hidden max-h-44 rounded-xl mb-2 object-contain" alt="Yuklangan rasm">
+                    <i id="leafUploadIcon" class="fa-solid fa-cloud-arrow-up text-2xl text-[#FF6800] mb-1"></i>
+                    <span id="leafFileName" class="text-xs font-bold text-[#746767]">Rasm tanlash yoki suratga olish</span>
+                    <input type="file" accept="image/*" class="hidden" onchange="handleLeafUpload(this)">
+                </label>
+                <textarea id="aiUserNotes" rows="2" placeholder="Ekin nomi va belgilarni yozing..." class="w-full p-3 rounded-2xl border border-[#EADFCD] text-xs font-semibold outline-none focus:border-[#FF6800] resize-none"></textarea>
+                <button type="button" id="aiAnalyzeBtn" onclick="analyzePlantAI()" class="w-full py-3 rounded-2xl bg-[#FF6800] hover:bg-[#FF8F29] text-white font-bold text-sm transition"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Tahlil Qilish</button>
+                <div id="aiDiagnosisOutput" class="hidden p-2 rounded-2xl text-xs space-y-3"></div>
+            </div>
+        </div>
+    </div>
+
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/js/config.js?v=20261223-4"></script>
-<script src="/js/account/auth.js?v=20261223-4"></script>
-<script src="/js/ai-scanner.js?v=20261223-4"></script>
-<script src="/js/agro-chat.js?v=20261223-4"></script>
-<script src="/js/fertilizer-calc.js?v=20261223-4"></script>
-<script src="/js/agro-calendar.js?v=20261223-4"></script>
-<script src="/js/app.js?v=20261223-4"></script>
-<script src="/js/scanner-multi-camera.js?v=20261223-4"></script>
-<script type="module" src="/js/account/orders.js?v=20261223-4"></script>
-<script src="/js/favorites.js?v=20261223-4"></script>
+<script src="/js/config.js?v=20261223-5"></script>
+<script src="/js/account/auth.js?v=20261223-5"></script>
+<script src="/js/ai-scanner.js?v=20261223-5"></script>
+<script src="/js/agro-chat.js?v=20261223-5"></script>
+<script src="/js/fertilizer-calc.js?v=20261223-5"></script>
+<script src="/js/agro-calendar.js?v=20261223-5"></script>
+<script src="/js/app.js?v=20261223-5"></script>
+<script src="/js/scanner-multi-camera.js?v=20261223-5"></script>
+<script type="module" src="/js/account/orders.js?v=20261223-5"></script>
+<script src="/js/favorites.js?v=20261223-5"></script>
 
 <!-- Bog'bon Sozlamalar modullari (tartib muhim) -->
-<link rel="stylesheet" href="/css/account-settings.css?v=20261223-4" />
-<link rel="stylesheet" href="/css/account/brand-account.css?v=20261223-4" />
-<script src="/js/account/settings-profile.js?v=20261223-4"></script>
-<script src="/js/account/settings-appearance.js?v=20261223-4"></script>
-<script src="/js/account/settings-security.js?v=20261223-4"></script>
-<script src="/js/account/settings-account.js?v=20261223-4"></script>
-<script src="/js/account/settings-controller.js?v=20261223-4"></script>
+<link rel="stylesheet" href="/css/account-settings.css?v=20261223-5" />
+<link rel="stylesheet" href="/css/account/brand-account.css?v=20261223-5" />
+<script src="/js/account/settings-profile.js?v=20261223-5"></script>
+<script src="/js/account/settings-appearance.js?v=20261223-5"></script>
+<script src="/js/account/settings-security.js?v=20261223-5"></script>
+<script src="/js/account/settings-account.js?v=20261223-5"></script>
+<script src="/js/account/settings-controller.js?v=20261223-5"></script>
 
 <script>
     const DASH_PROFILE_KEY = 'bogbon_user_profile_v1';
@@ -3245,6 +3296,9 @@
                     <button type="button" data-fav-toggle="${esc(p.id)}" class="sf-prod-fav-btn ${isFav ? 'is-fav' : ''}" title="${isFav ? 'Sevimlilardan o‘chirish' : 'Sevimlilarga qo‘shish'}" aria-label="Sevimli">
                         <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
                     </button>
+                    <button type="button" data-cart-add="${esc(p.id)}" class="sf-prod-cart-btn" title="Savatga qo‘shish" aria-label="Savatga qo‘shish">
+                        <i class="fa-solid fa-cart-plus"></i>
+                    </button>
                 </div>
                 <div class="sf-prod-body">
                     <div class="sf-prod-cat">${esc(p.category || p.brand || 'Agro mahsulot')}</div>
@@ -3299,6 +3353,7 @@
                         ${price ? `<div class="text-[11.5px] font-bold text-[#402022]">${esc(price)}</div>` : ''}
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" data-cart-add="${esc(key)}" class="w-8 h-8 rounded-xl bg-orange-50 text-[#C24E00] flex items-center justify-center" title="Savatga qo‘shish" aria-label="Savatga qo‘shish"><i class="fa-solid fa-cart-plus"></i></button>
                         <button type="button" data-fav-toggle="${esc(key)}" class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center" title="O‘chirish"><i class="fa-solid fa-heart"></i></button>
                         <a href="/" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-[11px] font-extrabold text-slate-700 hover:border-[#FF6800]">Ko‘rish</a>
                     </div>
@@ -3306,6 +3361,56 @@
             `;
         }).join('') + `</div>`;
         refreshLucide();
+    }
+
+    function addProductToDashboardCart(productId) {
+        let product = dbProductsById[String(productId)];
+        if (!product) {
+            const saved = getFavoritesArray().find(item => getFavKey(item) === String(productId));
+            if (saved && typeof saved === 'object') {
+                product = {
+                    id: saved.id || saved.product_id,
+                    name: saved.name || saved.title || 'Mahsulot',
+                    category: saved.category || '',
+                    price: saved.price || saved.priceNum || 0,
+                    discount_price: saved.discount_price || 0,
+                    unit: saved.unit || 'dona',
+                    image_url: saved.image_url || saved.image || null
+                };
+            }
+        }
+        if (!product) {
+            window.showToast('Mahsulot ma’lumoti topilmadi. Katalogni yangilang.');
+            return;
+        }
+        const items = getDashCartItems();
+        const id = String(product.id);
+        const existing = items.find(item => String(item.product_id ?? item.id ?? '') === id);
+        const unitPrice = Number(product.discount_price) > 0 && Number(product.discount_price) < Number(product.price)
+            ? Number(product.discount_price)
+            : Number(product.price || 0);
+        if (existing) {
+            const nextQty = getCartItemQty(existing) + 1;
+            existing.qty = nextQty;
+            if ('quantity' in existing) existing.quantity = nextQty;
+        } else {
+            items.push({
+                id: product.id,
+                product_id: product.id,
+                name: product.name || 'Mahsulot',
+                category: product.category || product.section || '',
+                price: Number(product.price || unitPrice),
+                priceNum: unitPrice,
+                discount_price: unitPrice,
+                unit: product.unit || 'dona',
+                image_url: product.image_url || null,
+                qty: 1
+            });
+        }
+        saveDashCartItems(items);
+        syncCartBadges();
+        openAccountCartDrawer();
+        window.showToast('Mahsulot savatga qo‘shildi.');
     }
 
     function logoutDashboardUser() {
@@ -3434,6 +3539,9 @@
 
         const favBtn = e.target.closest('[data-fav-toggle]');
         if (favBtn) { toggleFavoriteProduct(favBtn.getAttribute('data-fav-toggle')); return; }
+
+        const addCartBtn = e.target.closest('[data-cart-add]');
+        if (addCartBtn) { addProductToDashboardCart(addCartBtn.getAttribute('data-cart-add')); return; }
 
         const delFieldBtn = e.target.closest('[data-del-field]');
         if (delFieldBtn) { deleteDbField(delFieldBtn.getAttribute('data-del-field')); return; }
@@ -3564,7 +3672,7 @@
     window.renderDashFavorites = renderFavs;
   })();
 </script>
-<script src="/js/account/notifications.js?v=20261223-4"></script>
-<script src="/js/account/notifications-sync.js?v=20261223-4"></script>
+<script src="/js/account/notifications.js?v=20261223-5"></script>
+<script src="/js/account/notifications-sync.js?v=20261223-5"></script>
 </body>
 </html>
