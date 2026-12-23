@@ -1163,6 +1163,7 @@
     const modal = document.getElementById("fc-modal-backdrop");
     if (modal) {
       modal.classList.add("open");
+      modal.style.display = "flex";
       modal.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
     }
@@ -1175,6 +1176,7 @@
     const modal = document.getElementById("fc-modal-backdrop");
     if (modal) {
       modal.classList.remove("open");
+      modal.style.display = "none";
       modal.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
     }
